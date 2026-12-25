@@ -3,10 +3,11 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://generativelanguage.googleapis.com; form-action 'self' https://formspree.io; frame-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nyay Sahayak — AI Legal Rights Assistant</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf-4.2.1.umd.min.js"></script>
 <style>
   :root {
     --ink: #1a1a1a; --paper: #faf8f3; --cream: #f0ead8;
@@ -181,9 +182,9 @@
   <span class="banner-text">
     Get your <strong>free</strong> Google Gemini API key →
     <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com</a>
-    <span class="banner-steps">&nbsp;(Sign in with Google → "Get API Key" → Create → Copy)</span>
+    <span class="banner-steps">&nbsp;(Sign in with Google → "Get API Key" → Create → Copy). Your key is sent only to Google, and is forgotten when you close or reload this tab.</span>
   </span>
-  <input id="api-key-input" type="password" placeholder="Paste your AIzaSy... key here" />
+  <input id="api-key-input" type="password" autocomplete="off" aria-label="Google Gemini API key" placeholder="Paste your AIzaSy... key here" />
   <button class="btn-save-key" onclick="saveApiKey()">Activate Free AI</button>
 </div>
 
@@ -317,7 +318,8 @@
 </div>
 
 <script>
-let apiKey = (function(){ try { return localStorage.getItem('nyay_gemini_key') || ''; } catch (e) { return ''; } })();
+let apiKey = ''; // kept in memory only: closing or reloading the tab forgets it
+try { localStorage.removeItem('nyay_gemini_key'); } catch (e) {} // clear keys saved by the old version
 let currentTopic = null;
 let currentLang = 'en';
 let messages = [];
@@ -325,8 +327,7 @@ let selectedLetterType = 'consumer';
 let generatedLetter = '';
 let isLoading = false;
 
-const GEMINI_URL = key =>
-  `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`;
+const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
 
 const topics = {
   tenant: {
@@ -381,7 +382,6 @@ const topics = {
 };
 
 window.onload = () => {
-  document.getElementById('api-banner').classList.add('hidden');
   updateLang();
 };
 
@@ -389,7 +389,7 @@ function saveApiKey() {
   const val = document.getElementById('api-key-input').value.trim();
   if (!val || val.length < 15) { alert('Please paste a valid Google Gemini API key.'); return; }
   apiKey = val;
-  localStorage.setItem('nyay_gemini_key', apiKey);
+  document.getElementById('api-key-input').value = '';
   document.getElementById('api-banner').classList.add('hidden');
 }
 
@@ -516,9 +516,9 @@ Instructions:
   }));
 
   try {
-    const resp = await fetch(GEMINI_URL(apiKey), {
+    const resp = await fetch(GEMINI_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: JSON.stringify({
         system_instruction: { parts: [{ text: sysText }] },
         contents,
@@ -533,7 +533,7 @@ Instructions:
     addBotMessage(reply);
   } catch (e) {
     document.getElementById('typing')?.remove();
-    addBotMessage(`**Error:** ${escHtml(e.message)}<br><br>Please check your Gemini API key. Get a free key at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--teal)">aistudio.google.com</a>`);
+    addBotMessage(`**Error:** ${e.message}\n\nPlease check your Gemini API key. You can get a free one at aistudio.google.com.`); document.getElementById('api-banner').classList.remove('hidden');
   }
   isLoading = false;
   document.getElementById('send-btn').disabled = false;
@@ -598,9 +598,9 @@ REQUIREMENTS:
 - Length: 350-450 words`;
 
   try {
-    const resp = await fetch(GEMINI_URL(apiKey), {
+    const resp = await fetch(GEMINI_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: { maxOutputTokens: 2048, temperature: 0.4 }

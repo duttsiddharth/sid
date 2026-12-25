@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; form-action 'self' https://formspree.io; frame-src 'self'; object-src 'none'; base-uri 'self'">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -1412,12 +1413,12 @@ function renderAIResult(r, ticketId) {
         </div>
         <div class="ai-result-item">
           <div class="ai-result-label">AI Reasoning</div>
-          <div class="ai-result-value" style="font-size:12px;color:var(--text2);">${r.reasoning.substring(0, 60)}...</div>
+          <div class="ai-result-value" style="font-size:12px;color:var(--text2);">${esc(r.reasoning.substring(0, 60))}...</div>
         </div>
       </div>
     </div>
     <div class="card-title">Auto-Response Drafted for User</div>
-    <div class="ai-response-box">${r.autoResponse.replace(/\n/g, '<br>')}</div>
+    <div class="ai-response-box">${esc(r.autoResponse).replace(/\n/g, '<br>')}</div>
   `;
 }
 
@@ -1438,12 +1439,12 @@ function renderQueue() {
         <div class="ticket-item ${t.isNew ? 'new-ticket' : ''}" onclick="showTicketModal('${t.id}')">
           <div class="ticket-icon ${catClass[t.category]}">${catIcons[t.category] || '🎫'}</div>
           <div class="ticket-info">
-            <div class="ticket-id">${t.id} · ${t.dept}</div>
-            <div class="ticket-title">${t.title}</div>
+            <div class="ticket-id">${t.id} · ${esc(t.dept)}</div>
+            <div class="ticket-title">${esc(t.title)}</div>
             <div class="ticket-meta">
               <span class="badge badge-${t.priority.toLowerCase()}">${t.priority}</span>
               <span class="badge ${t.route === 'Auto-Resolve' ? 'badge-auto' : t.route === 'L1' ? 'badge-l1' : t.route === 'L2' ? 'badge-l2' : 'badge-escalated'}">${t.route}</span>
-              <span class="ticket-user">👤 ${t.user}</span>
+              <span class="ticket-user">👤 ${esc(t.user)}</span>
               <span class="ticket-time">${timeAgo(t.time)}</span>
             </div>
           </div>
@@ -1464,7 +1465,7 @@ function showTicketModal(id) {
     <div class="modal-header">
       <div>
         <div style="font-family:var(--mono);font-size:12px;color:var(--text3);margin-bottom:4px;">${t.id}</div>
-        <div style="font-size:18px;font-weight:600;">${t.title}</div>
+        <div style="font-size:18px;font-weight:600;">${esc(t.title)}</div>
       </div>
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
@@ -1475,11 +1476,11 @@ function showTicketModal(id) {
     </div>
     <div class="modal-section">
       <div class="modal-section-label">Submitted By</div>
-      <div class="modal-section-value">${t.user} · ${t.dept} · ${t.time.toLocaleString()}</div>
+      <div class="modal-section-value">${esc(t.user)} · ${esc(t.dept)} · ${t.time.toLocaleString()}</div>
     </div>
     <div class="modal-section">
       <div class="modal-section-label">Ticket Description</div>
-      <div class="modal-section-value" style="color:var(--text2);">${t.body}</div>
+      <div class="modal-section-value" style="color:var(--text2);">${esc(t.body)}</div>
     </div>
     <div class="divider"></div>
     <div class="modal-section">
@@ -1497,7 +1498,7 @@ function showTicketModal(id) {
     </div>
     <div class="modal-section">
       <div class="modal-section-label">AI Reasoning</div>
-      <div class="modal-section-value" style="color:var(--text2);">${t.reasoning}</div>
+      <div class="modal-section-value" style="color:var(--text2);">${esc(t.reasoning)}</div>
     </div>
     <div class="modal-section">
       <div class="modal-section-label">Auto-Response Sent to User</div>
@@ -1565,8 +1566,8 @@ function updateDashboard() {
         ${tickets.slice(0, 20).map(t => `
           <tr>
             <td style="font-family:var(--mono);font-size:11px;color:var(--text3);">${t.id}</td>
-            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.title}</td>
-            <td style="color:var(--text2);">${t.user}</td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t.title)}</td>
+            <td style="color:var(--text2);">${esc(t.user)}</td>
             <td style="color:var(--text2);">${t.category}</td>
             <td><span class="badge badge-${t.priority.toLowerCase()}">${t.priority}</span></td>
             <td><span class="badge ${t.route==='Auto-Resolve'?'badge-auto':t.route==='L1'?'badge-l1':t.route==='L2'?'badge-l2':'badge-escalated'}">${t.route}</span></td>
@@ -1610,10 +1611,14 @@ function timeAgo(date) {
   return Math.floor(diff / 3600) + 'h ago';
 }
 
+function esc(v) {
+  return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 function showToast(icon, title, subtitle) {
   const t = document.createElement('div');
   t.className = 'toast';
-  t.innerHTML = `<div class="toast-icon">${icon}</div><div class="toast-text"><strong>${title}</strong><span>${subtitle}</span></div>`;
+  t.innerHTML = `<div class="toast-icon">${icon}</div><div class="toast-text"><strong>${esc(title)}</strong><span>${esc(subtitle)}</span></div>`;
   document.getElementById('toastContainer').appendChild(t);
   setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, 4000);
 }
