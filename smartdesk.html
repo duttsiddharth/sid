@@ -961,7 +961,7 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
     <div class="stat-card">
       <div class="stat-value" style="color:var(--amber)" id="stat-avg-time">—</div>
       <div class="stat-label">Avg Triage Time</div>
-      <div class="stat-trend">vs 45 min manual</div>
+      <div class="stat-trend">Benchmark, vs ~8 min</div>
     </div>
     <div class="stat-card">
       <div class="stat-value" style="color:var(--red)" id="stat-critical">0</div>
@@ -1056,7 +1056,7 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
             <div class="step-circle done">🤖</div>
             <div class="step-content">
               <div class="step-title">Step 2 — AI Analysis (Claude API)</div>
-              <div class="step-desc">n8n sends ticket body to Claude with a strict JSON prompt. AI returns category, priority, route, confidence score and a draft response. Takes ~2 seconds.</div>
+              <div class="step-desc">n8n sends ticket body to Claude with a strict JSON prompt. AI returns category, priority, route, confidence score and a draft response.</div>
             </div>
           </div>
           <div class="workflow-step">
@@ -1172,7 +1172,7 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
           </div>
           <div style="display:flex; justify-content:space-between; font-size:13px; padding:8px 0; border-bottom:1px solid var(--border);">
             <span style="color:var(--text2);">Avg triage time (AI vs manual)</span>
-            <span style="color:var(--green); font-weight:500;">3 sec vs 45 min</span>
+            <span style="color:var(--green); font-weight:500;">~90 sec vs ~8 min</span>
           </div>
           <div style="display:flex; justify-content:space-between; font-size:13px; padding:8px 0; border-bottom:1px solid var(--border);">
             <span style="color:var(--text2);">Misrouted tickets</span>
@@ -1379,7 +1379,7 @@ function renderAIResult(r, ticketId) {
     <div style="margin-bottom:16px;">
       <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
         <span style="font-family:var(--mono);font-size:12px;color:var(--text3);">${ticketId}</span>
-        <span style="color:var(--green);font-size:12px;">✓ Simulated triage complete in 2.2s</span>
+        <span style="color:var(--green);font-size:12px;">✓ Simulated triage complete</span>
       </div>
       <div class="ai-result-grid">
         <div class="ai-result-item">
@@ -1518,7 +1518,7 @@ function updateDashboard() {
   document.getElementById('stat-total').textContent = total;
   document.getElementById('stat-auto').textContent = autoResolved;
   document.getElementById('stat-auto-pct').textContent = total ? Math.round(autoResolved / total * 100) + '% of total' : '0% of total';
-  document.getElementById('stat-avg-time').textContent = '3s';
+  document.getElementById('stat-avg-time').textContent = '~90s';
   document.getElementById('stat-critical').textContent = critical;
 
   // Category chart
@@ -1764,7 +1764,7 @@ loadScenario(1);
       box(x,y+7,4,ch-14,2,PILE[i][1]); icon('mail',x+24,y+ch/2,s?13:16,PILE[i][1]);
       txt(PILE[i][0],x+42,y+ch/2+1,s?13:14,INK,'left',500,cw-120); txt('Unsorted',x+cw-26,y+ch/2+1,12,DIM,'right'); ctx.restore();
     }
-    const st=[['50+','tickets a day',BLUE,ICE],['45 min','manual triage',HOTT,PEACH],['SLA breach','when a ticket is misrouted',REDT,ROSE],['2.5 hrs','wasted by engineers daily',HOTT,PEACH]];
+    const st=[['50+','tickets a day',BLUE,ICE],['~8 min','to triage each by hand',HOTT,PEACH],['SLA breach','when a ticket is misrouted',REDT,ROSE],['2.5 hrs','wasted by engineers daily',HOTT,PEACH]];
     const sx=s?p:p+cw+28, sw=s?(W-p*2-10)/2:W-p-sx, sh=s?76:66, sy=s?top+n*(ch+gap)+14:116;
     st.forEach((m,i)=>show(reveal(t,0.3+i*0.12,0.12),()=>{
       const x=s?sx+(i%2)*(sw+10):sx, y=s?sy+(i>>1)*(sh+10):sy+i*(sh+10);
@@ -1852,7 +1852,7 @@ loadScenario(1);
   function scene4(t){
     clr(); title('The impact','Before and after, from prototype benchmarks.');
     const s=small(), p=pad(), w=W-p*2;
-    const M=[['Triage time','45 min','3 sec'],['Auto-resolved','0%','~40%'],['Misrouted tickets','~15%','Reduced'],['Engineer hours saved','0 hrs','2.5 hrs a day']];
+    const M=[['Triage time','~8 min','~90 sec'],['Auto-resolved','0%','~40%'],['Misrouted tickets','~15%','Reduced'],['Engineer hours saved','0 hrs','2.5 hrs a day']];
     const top=s?76:132, rh=s?72:54, g=s?8:9, bw=s?(w-24-26)/2:w*0.24, ax=s?p+w-12-bw:p+w-14-bw, bx=s?p+12:ax-bw-44;
     if(!s){ txt('Before',bx+bw/2,116,13.5,DIM,'center',500); txt('After',ax+bw/2,116,13.5,TEALT,'center',600); }
     M.forEach((m,i)=>show(reveal(t,0.04+i*0.13,0.12),()=>{
@@ -1863,7 +1863,7 @@ loadScenario(1);
       flow(bx+bw+(s?4:8),py+ph/2,ax-(s?4:8),py+ph/2,TEAL,a);
       ctx.globalAlpha*=a; box(ax,py,bw,ph,8,AQUA); txt(m[2],ax+bw/2,py+ph/2+1,14.5,TEALT,'center',600,bw-10);
     }));
-    show(reveal(t,0.66,0.14),()=>{ const y=top+4*(rh+g)+(s?2:6), h=s?44:46; box(p,y,w,h,12,BLUE); txt('AI triage in 3 seconds, not 45 minutes',W/2,y+h/2+1,s?14.5:16,'#fff','center',600,w-24); });
+    show(reveal(t,0.66,0.14),()=>{ const y=top+4*(rh+g)+(s?2:6), h=s?44:46; box(p,y,w,h,12,BLUE); txt('AI triage in about 90 seconds, not 8 minutes',W/2,y+h/2+1,s?14.5:16,'#fff','center',600,w-24); });
   }
 
   const SCENES=[scene0,scene1,scene2,scene3,scene4];
@@ -1968,9 +1968,9 @@ loadScenario(1);
     "Hi! I am Alex, your SmartDesk guide. Let me show you how AI solves a real IT problem.",
     "The problem: IT teams waste over two hours daily just sorting tickets. There had to be a smarter way.",
     "Step one — Ticket Intake. Employee submits a ticket. n8n captures it instantly. No manual work needed.",
-    "Step two — AI Triage. Claude reads the ticket, detects urgency, classifies it, and returns a decision in three seconds.",
+    "Step two — AI Triage. Claude reads the ticket, detects urgency, classifies it, and returns a decision.",
     "Step three — Smart Routing. n8n routes automatically. Low priority gets auto-resolved. Critical issues alert the manager on Slack.",
-    "The results: forty percent auto-resolved, triage drops from forty-five minutes to three seconds. Fewer misrouted tickets."
+    "The results: forty percent auto-resolved, triage drops from about eight minutes to about ninety seconds. Fewer misrouted tickets."
   ];
 
   const SUBTITLES = ["Introduction","The Problem","Ticket Intake","AI Triage","Smart Routing","The Impact"];
