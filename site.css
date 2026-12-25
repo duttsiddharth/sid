@@ -607,3 +607,36 @@ section.content{padding-top:clamp(2.6rem,4.5vw,4.2rem);padding-bottom:clamp(2.6r
 /* header and page content share one edge at every width */
 nav[aria-label="Primary"]{padding-left:var(--edge)!important;padding-right:var(--edge)!important}
 @media (max-width:1080px){nav .nav-links{padding-left:var(--edge);padding-right:var(--edge)}}
+
+/* music button: above the motion button on desktop, beside it in the phone header */
+.fab-stack{position:fixed;left:14px;bottom:14px;z-index:9991;display:grid;gap:8px}.fab-stack .motion-btn{position:static}
+@media print{.fab-stack{display:none}}
+.music-btn svg{width:20px;height:20px}
+.music-btn.is-on{background:var(--accent);border-color:var(--accent);color:#fff}.music-btn.is-on .i-slash{display:none}
+nav .music-btn{margin-left:0}
+nav .nav-toggle{flex:none}
+@media (max-width:480px){
+  nav[aria-label="Primary"]{column-gap:8px}
+  nav .motion-btn{width:40px;height:40px}
+}
+@media (max-width:374px){
+  nav[aria-label="Primary"]{column-gap:6px}
+  nav .nav-brand-name{font-size:1rem}
+  nav .nav-brand{gap:7px}
+  nav .nav-brand img{width:34px;height:34px}
+}
+
+/* every menu tab lands the same way: first line sits --land below the menu, headings share one size and stay clear of the picture */
+:root{--land:56px}
+.page-hero,.blog-hero,.article-hero{padding-top:calc(var(--nav-h) + var(--land))}
+.sd-section[id]{scroll-margin-top:calc(60px + var(--land) - 6rem - var(--section-y))}
+section.content[id]{scroll-margin-top:calc(60px + var(--land) - 6rem - clamp(3.5rem,6vw,5.5rem))}
+.page-hero.has-scene h1,.blog-hero.has-scene h1{font-size:clamp(2.2rem,3.9vw,3.2rem)}
+@media (min-width:1081px){
+  .page-hero.has-scene h1,.blog-hero.has-scene h1{font-size:clamp(2.2rem,3.5vw,3.2rem)}
+  .page-hero.has-scene,.blog-hero.has-scene{min-height:min(570px,52vw)}
+}
+@media (min-width:961px){.page-hero.has-scene>*:not(.hero-scene),.blog-hero.has-scene>*:not(.hero-scene){max-width:calc(100% + 1.5rem - min(43vw,610px))}}
+@media (max-width:760px){:root{--land:36px}}
+.contact-card[id]{scroll-margin-top:calc(60px + 24px - 6rem)}
+.article-body h2[id],.article-body h3[id]{scroll-margin-top:0}

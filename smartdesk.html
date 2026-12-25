@@ -775,6 +775,8 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
   .video-controls{gap:10px;padding:14px 12px 12px}
 }
 @media (max-width:380px){.page table{display:block;overflow-x:auto}}
+#vcMusic{display:grid;place-items:center;color:var(--accent)}#vcMusic svg{width:20px;height:20px;fill:currentColor}#vcMusic.is-off{color:var(--text2)}#vcMusic:not(.is-off) .i-slash{display:none}
+@media (max-width:480px){#vcVolume{display:none}}
 </style>
 <meta property="og:image" content="https://www.sdadvisory.in/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -1030,6 +1032,7 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
         <div class="vc-progress-fill" id="vcFill" style="width:0%"></div>
       </div>
       <span class="vc-time" id="vcTime">0:00 / 1:30</span>
+      <button class="vc-btn" type="button" id="vcMusic" onclick="videoMusicToggle()"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.2 14.7V4.6l9-1.9v10.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="4.9" cy="14.9" rx="2.6" ry="2.1"/><ellipse cx="13.9" cy="13" rx="2.6" ry="2.1"/><path class="i-slash" d="M2.5 2.5l15 15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
       <button class="vc-btn" aria-label="Turn narration off" id="vcMute" onclick="videoMuteToggle()" title="Toggle narration">🔊</button>
       <input type="range" aria-label="Volume" id="vcVolume" min="0" max="100" value="85" style="width:70px;accent-color:var(--accent);cursor:pointer;" oninput="videoSetVolume(this.value)" title="Volume">
     </div>
@@ -1881,14 +1884,28 @@ loadScenario(1);
       `${Math.floor(e/60)}:${String(e%60).padStart(2,'0')} / ${Math.floor(tot/60)}:${String(tot%60).padStart(2,'0')}`;
     SCENES[i](still?1:local);
   }
-  function jump(e){ elapsed=Math.max(0,Math.min(TOTAL,e)); still=!playing; drawFrame(true); }
+  function jump(e){ elapsed=Math.max(0,Math.min(TOTAL,e)); still=!playing; drawFrame(true); bedAt(); }
+
+  // ── MUSIC BED: quiet, original, 90 seconds like the film, so it follows the timeline ──
+  let bed=null, bedOn=true;
+  try{ bedOn=localStorage.getItem('sd-bed')!=='off'; }catch(e){}
+  function bedAt(){ if(bed && bed.readyState>0 && Math.abs(bed.currentTime-elapsed)>1) bed.currentTime=Math.min(elapsed,(bed.duration||TOTAL)-0.1); }
+  function bedSync(){
+    if(!(playing && bedOn)){ if(bed) bed.pause(); return; }
+    if(!bed){ bed=new Audio('audio/daylight-bed.mp3?v=1'); bed.addEventListener('loadedmetadata',bedAt); bed.volume=document.getElementById('vcVolume').value/100; }
+    bedAt(); bed.play().catch(()=>{});
+  }
+  function bedFace(){ const b=document.getElementById('vcMusic'); b.classList.toggle('is-off',!bedOn); b.setAttribute('aria-pressed',bedOn); b.title=b.ariaLabel=bedOn?'Turn music off':'Turn music on'; b.setAttribute('aria-label',b.title); }
+  window.videoMusicToggle=function(){ bedOn=!bedOn; try{ localStorage.setItem('sd-bed',bedOn?'on':'off'); }catch(e){} bedFace(); bedSync(); };
+  document.getElementById('vcVolume').addEventListener('input',e=>{ if(bed) bed.volume=e.target.value/100; });
+  bedFace();
 
   // ── ANIMATION LOOP ──
   function loop(ts){
     if(!playing) return;
     if(lastTs!==null) elapsed=Math.min(elapsed+(ts-lastTs)/1000,TOTAL);
     lastTs=ts;
-    if(elapsed>=TOTAL){ playing=false; setPlay('↺','Replay'); }
+    if(elapsed>=TOTAL){ playing=false; setPlay('↺','Replay'); bedSync(); }
     drawFrame();
     if(playing) rafId=requestAnimationFrame(loop);
   }
@@ -1902,6 +1919,7 @@ loadScenario(1);
     cancelAnimationFrame(rafId);
     if(playing){ lastTs=null; drawFrame(true); rafId=requestAnimationFrame(loop); }
     else window.dispatchEvent(new CustomEvent('sd-cue',{detail:{cue,playing,jumped:true}}));
+    bedSync();
   };
   window.videoPrev=function(){ jump(chapterStart(Math.max(0,chapterAt(elapsed).i-1))); };
   window.videoNext=function(){ jump(chapterStart(Math.min(CHAPTERS.length-1,chapterAt(elapsed).i+1))); };

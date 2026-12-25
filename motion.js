@@ -115,6 +115,30 @@
     vids.forEach(sync); if (hero) hero.play(!off); else if (!off && document.readyState === 'complete') loadHero(); if (!off) startBuddy();
   }
   btn.addEventListener('click', function () { off = !off; try { localStorage.setItem('sd-motion', off ? 'off' : 'on'); } catch (e) { /* storage blocked */ } if (!off) root.classList.add('motion-on'); apply(); });
+  /* ---------- music: off until asked for, nothing downloads before that, carries on across pages in this visit ---------- */
+  var here = document.currentScript, tune = null, want = false, hidden = false;
+  var mus = document.createElement('button'); mus.type = 'button'; mus.className = 'motion-btn music-btn';
+  mus.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.2 14.7V4.6l9-1.9v10.1" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="4.900" cy="14.900" rx="2.600" ry="2.100"/><ellipse cx="13.900" cy="13" rx="2.600" ry="2.100"/><path class="i-slash" d="M2.500 2.500l15 15" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/></svg>';
+  function keep(k, v) { try { v === undefined ? (v = sessionStorage.getItem(k)) : sessionStorage.setItem(k, v); } catch (e) { v = null; } return v; }
+  function face() { var on = !!(tune && !tune.paused); mus.classList.toggle('is-on', on); mus.setAttribute('aria-label', on ? 'Turn music off' : 'Turn music on'); mus.title = on ? 'Turn music off' : 'Turn music on'; }
+  function play() {
+    want = true;
+    if (!tune) {
+      tune = new Audio(new URL('audio/daylight.mp3?v=1', here ? here.src : location.href).href); tune.loop = true; tune.volume = .7;
+      var at = parseFloat(keep('sd-music-at')); if (at > 0) tune.addEventListener('loadedmetadata', function () { tune.currentTime = at % tune.duration; }, { once: true });
+      tune.addEventListener('play', face); tune.addEventListener('pause', face);
+    }
+    return tune.play();
+  }
+  function stop() { want = false; if (tune) tune.pause(); }
+  mus.addEventListener('click', function () { if (tune && !tune.paused) { keep('sd-music', 'off'); stop(); } else { keep('sd-music', 'on'); play().catch(face); } });
+  document.addEventListener('visibilitychange', function () { if (!tune) return; if (document.hidden) { if (!tune.paused) { hidden = true; tune.pause(); } } else if (hidden && want) { hidden = false; tune.play().catch(face); } });
+  window.addEventListener('pagehide', function () { if (tune) keep('sd-music-at', String(tune.currentTime)); });
+  face();
+  if (keep('sd-music') === 'on') play().catch(function () {   // browser wants a tap on each page first
+    face(); function go(e) { if (e.target && e.target.closest && e.target.closest('.music-btn')) return; document.removeEventListener('pointerup', go); document.removeEventListener('keydown', go); if (want && tune.paused) tune.play().catch(face); }
+    document.addEventListener('pointerup', go); document.addEventListener('keydown', go);
+  });
   var bar = document.querySelector('nav[aria-label="Primary"]'), tog = bar && bar.querySelector('.nav-toggle');
-  if (tog && window.innerWidth <= 1080) bar.insertBefore(btn, tog); else document.body.appendChild(btn); if (stored === 'on') root.classList.add('motion-on'); apply();
+  if (tog && window.innerWidth <= 1080) { bar.insertBefore(btn, tog); bar.insertBefore(mus, tog); } else { var stack = document.createElement('div'); stack.className = 'fab-stack'; stack.appendChild(mus); stack.appendChild(btn); document.body.appendChild(stack); } if (stored === 'on') root.classList.add('motion-on'); apply();
 })();
