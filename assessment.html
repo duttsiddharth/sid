@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -29,10 +30,8 @@
 <meta name="twitter:description" content="Take the free 3-minute AI readiness assessment: get your score, priority gaps and recommended actions for AIOps, GenAI and ITSM automation.">
 <meta name="twitter:image" content="https://www.sdadvisory.in/img/og/assessment.jpg">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=9">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=18">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -71,9 +70,9 @@
 
 <nav aria-label="Primary">
   <a href="index.html" class="nav-logo" aria-label="SD Advisory home">
-    <img src="logo-mark-80.png" width="38" height="38" alt="">
+    <img src="logo-mark.svg?v=2" width="42" height="42" alt="">
     <span class="nav-brand">
-      <span class="nav-brand-name">SD ADVISORY</span>
+      <span class="nav-brand-name">SD Advisory</span>
       <span class="nav-brand-tag">Enterprise AI Transformation</span>
     </span>
   </a>
@@ -90,9 +89,10 @@
 </nav>
 <main id="main">
 
-<section class="page-hero">
+<section class="page-hero has-scene t-mint">
+  <div class="hero-scene"><video class="loop" width="800" height="600" muted loop playsinline preload="none" poster="img/robot/assess.webp?v=3" aria-hidden="true" tabindex="-1"><source src="img/robot/assess.mp4?v=3" type="video/mp4"></video></div>
   <div class="breadcrumb"><a href="index.html">Home</a> / Free AI Readiness Assessment</div>
-  <div class="section-label">// Free assessment · 3 minutes</div>
+  <div class="section-label">Free assessment · 3 minutes</div>
   <h1>Is Your IT Operation Ready for AI?</h1>
   <p class="lede">Assess your current AI readiness, identify operational gaps and discover where AI can create measurable value. Five questions, three minutes — you get a readiness score, your priority gaps and recommended actions. No sign-up needed to see your result.</p>
 </section>
@@ -173,7 +173,7 @@
 </div>
 
 <section class="content narrow">
-  <div class="section-label" id="detailed-breakdown">// Get your detailed breakdown</div>
+  <div class="section-label" id="detailed-breakdown">Get your detailed breakdown</div>
   <h2>Want a Detailed Write-Up of Your Result?</h2>
   <p class="muted">Share a few details below and I'll send a short, personalised breakdown of where the biggest AI/automation opportunity likely is for your environment, based on your answers.</p>
 
@@ -203,7 +203,7 @@
 </section>
 
 <section class="content">
-  <div class="section-label">// Related</div>
+  <div class="section-label">Related</div>
   <h2>Explore Further</h2>
   <div class="related-grid">
     <a class="related-card" href="ai-transformation-advisory.html"><div class="rc-label">Service</div><div class="rc-title">AI Transformation Advisory</div></a>
@@ -224,7 +224,7 @@
   </div>
   <div class="sd-footer-grid">
     <div>
-      <div class="f-brand">SD ADVISORY</div>
+      <div class="f-brand"><img src="logo-mark.svg?v=2" width="46" height="46" alt="">SD Advisory</div>
       <p class="f-tag">Enterprise AI transformation for IT operations. From reactive IT operations to intelligent, resilient and AI-enabled operations.</p>
       <ul>
         <li><a href="contact.html">Contact us</a></li>
@@ -379,6 +379,7 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c2af5f69b5e44c0199b711cf1d4ae370"}'></script>
 <!-- End Cloudflare Web Analytics -->
 <script src="site.js?v=6" defer></script>
-  <script src="/ticker-banners.js" defer></script>
+<script src="motion.js?v=4" defer></script>
+  <script src="/ticker-banners.js?v=5" defer></script>
 </body>
 </html>

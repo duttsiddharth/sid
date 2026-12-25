@@ -10,6 +10,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.sdadvisory.in/start-here.html">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -47,18 +48,16 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=9">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=18">
 </head>
 <body class="sd-page">
 <a class="skip-link" href="#main">Skip to main content</a>
 <nav aria-label="Primary">
   <a href="index.html" class="nav-logo" aria-label="SD Advisory home">
-    <img src="logo-mark-80.png" width="38" height="38" alt="">
+    <img src="logo-mark.svg?v=2" width="42" height="42" alt="">
     <span class="nav-brand">
-      <span class="nav-brand-name">SD ADVISORY</span>
+      <span class="nav-brand-name">SD Advisory</span>
       <span class="nav-brand-tag">Enterprise AI Transformation</span>
     </span>
   </a>
@@ -74,21 +73,22 @@
   </div>
 </nav>
 <main id="main">
-<section class="page-hero">
+<section class="page-hero has-scene t-sky">
+  <div class="hero-scene"><video class="loop" width="800" height="600" muted loop playsinline preload="none" poster="img/robot/signpost.webp?v=3" aria-hidden="true" tabindex="-1"><source src="img/robot/signpost.mp4?v=3" type="video/mp4"></video></div>
   <div class="breadcrumb"><a href="index.html">Home</a> / Start here</div>
-  <div class="section-label">// Start here</div>
+  <div class="section-label">Start here</div>
   <h1>Where should you start?</h1>
   <p class="lede">Pick the sentence that sounds most like your situation. Each one leads to the right page — no sales pitch in between.</p>
   <div class="hero-cta"><a href="assessment.html" class="btn btn-primary">Assess Your AI Readiness<span class="arr" aria-hidden="true">→</span></a></div>
 </section>
 <section class="content wide">
-  <div class="section-label">// Seven starting points</div>
+  <div class="section-label">Seven starting points</div>
   <h2>Choose your situation</h2>
   <div class="decision" aria-label="Starting points"><a href="assessment.html"><b>We want to understand our AI readiness</b><span>AI Readiness Assessment →</span></a><a href="intelligent-it-operations.html"><b>We want to improve IT operations</b><span>Intelligent IT Operations →</span></a><a href="ai-for-itsm.html"><b>We want to automate ITSM</b><span>AI for ITSM →</span></a><a href="aiops-consulting.html"><b>We want to introduce AIOps</b><span>AIOps Advisory →</span></a><a href="ai-transformation-advisory.html"><b>We are experimenting with GenAI</b><span>AI Transformation Advisory →</span></a><a href="ai-resilience-by-design.html"><b>We are concerned about AI dependency</b><span>AI Resilience by Design →</span></a><a href="transformation-delivery.html"><b>We need transformation leadership</b><span>Transformation &amp; Delivery Advisory →</span></a></div>
   <p class="muted" style="margin-top:1.6rem">Not sure? <a href="https://calendly.com/dutt-siddharth/free-30-min-consultation" target="_blank" rel="noopener">Book a 30-minute consultation</a> and we will work it out together.</p>
 </section>
 <div class="cta-band">
-  <div class="section-label">// Next step</div>
+  <div class="section-label">Next step</div>
   <h2>The fastest first step</h2>
   <p>Three minutes, five questions, a readiness score and the gaps to close first.</p>
   <div class="hero-cta"><a href="assessment.html" class="btn btn-primary">Assess Your AI Readiness<span class="arr" aria-hidden="true">→</span></a>
@@ -105,7 +105,7 @@
   </div>
   <div class="sd-footer-grid">
     <div>
-      <div class="f-brand">SD ADVISORY</div>
+      <div class="f-brand"><img src="logo-mark.svg?v=2" width="46" height="46" alt="">SD Advisory</div>
       <p class="f-tag">Enterprise AI transformation for IT operations. From reactive IT operations to intelligent, resilient and AI-enabled operations.</p>
       <ul>
         <li><a href="contact.html">Contact us</a></li>
@@ -149,9 +149,10 @@
   </div>
 </footer>
 <script src="site.js?v=6" defer></script>
+<script src="motion.js?v=4" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c2af5f69b5e44c0199b711cf1d4ae370"}'></script>
 <!-- End Cloudflare Web Analytics -->
-  <script src="/ticker-banners.js" defer></script>
+  <script src="/ticker-banners.js?v=5" defer></script>
 </body>
 </html>

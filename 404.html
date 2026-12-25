@@ -10,6 +10,7 @@
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://www.sdadvisory.in/404.html">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -27,15 +28,13 @@
 <meta name="twitter:title" content="Page not found | SD Advisory">
 <meta name="twitter:description" content="The page you followed does not exist. Everything you need is one click away.">
 <meta name="twitter:image" content="https://www.sdadvisory.in/og-image.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=9">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=18">
 </head>
 <body class="sd-page">
 <main id="main" class="nf on-dark net-bg glow-dk">
   <div>
-    <div class="code" aria-hidden="true">404</div>
+    <video class="loop" width="800" height="600" muted loop playsinline preload="none" poster="img/robot/lost.webp?v=3" aria-hidden="true" tabindex="-1"><source src="img/robot/lost.mp4?v=3" type="video/mp4"></video><div class="code" aria-hidden="true">404</div>
     <p class="sd-eyebrow" style="justify-content:center;display:flex">Page not found</p>
     <h1>This page has been decommissioned.</h1>
     <p>The URL you followed doesn’t exist — it may have moved during a recent site update. Everything you need is one click away.</p>
@@ -48,6 +47,7 @@
   </div>
 </main>
 <script src="site.js?v=6" defer></script>
-  <script src="/ticker-banners.js" defer></script>
+<script src="motion.js?v=4" defer></script>
+  <script src="/ticker-banners.js?v=5" defer></script>
 </body>
 </html>

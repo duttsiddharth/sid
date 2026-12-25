@@ -10,6 +10,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.sdadvisory.in/accelerators.html">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -76,18 +77,16 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=9">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=18">
 </head>
 <body class="sd-page">
 <a class="skip-link" href="#main">Skip to main content</a>
 <nav aria-label="Primary">
   <a href="index.html" class="nav-logo" aria-label="SD Advisory home">
-    <img src="logo-mark-80.png" width="38" height="38" alt="">
+    <img src="logo-mark.svg?v=2" width="42" height="42" alt="">
     <span class="nav-brand">
-      <span class="nav-brand-name">SD ADVISORY</span>
+      <span class="nav-brand-name">SD Advisory</span>
       <span class="nav-brand-tag">Enterprise AI Transformation</span>
     </span>
   </a>
@@ -103,14 +102,15 @@
   </div>
 </nav>
 <main id="main">
-<section class="page-hero"><div class="hero-art" aria-hidden="true" style="--cover:url('img/covers/page-accelerators.svg')"></div>
+<section class="page-hero has-scene t-mint">
+  <div class="hero-scene"><video class="loop" width="800" height="600" muted loop playsinline preload="none" poster="img/robot/accelerate.webp?v=3" aria-hidden="true" tabindex="-1"><source src="img/robot/accelerate.mp4?v=3" type="video/mp4"></video></div>
   <div class="breadcrumb"><a href="index.html">Home</a> / <a href="index.html#services">Services</a> / AI &amp; ITSM Accelerators</div>
-  <div class="section-label">// Pillar 03 · AI &amp; ITSM Accelerators</div>
+  <div class="section-label">Pillar 03 · AI &amp; ITSM Accelerators</div>
   <h1>AI &amp; ITSM Accelerators: see it working before you commit</h1>
   <p class="lede">Reusable, working accelerators built from real service-delivery problems. Each one follows the same structure — problem, approach, technology, outcome, evidence — and is labelled honestly for what it is.</p>
   <div class="hero-cta"><a href="assessment.html" class="btn btn-primary">Assess Your AI Readiness<span class="arr" aria-hidden="true">→</span></a><a href="case-studies.html" class="btn btn-secondary">Explore Case Studies</a></div>
 </section><section class="content wide">
-  <div class="section-label">// The accelerators</div>
+  <div class="section-label">The accelerators</div>
   <h2>Four accelerators, labelled honestly</h2>
   <p class="muted">Status labels used across this site: <strong>Production deployment</strong> (live in a client environment), <strong>Pilot</strong> (scoped trial with a client), <strong>Prototype accelerator</strong> (a working build or live demo used to demonstrate the approach), and <strong>Reference architecture</strong> (a design model, not a deployment). None of the accelerators below is presented as a client production deployment.</p>
 </section><div class="sd-tabs" data-tabs data-label="Accelerators">
@@ -124,7 +124,7 @@
     <dt>Outcome</dt><dd>In the prototype, roughly 38–42% of tickets were auto-resolved, ~2.5 hours per day of manual triage saved, and triage time cut from about 8 minutes to about 90 seconds.</dd>
     <dt>Evidence</dt><dd>Interactive prototype and written case study. Figures are prototype benchmarks, not a named-client result.</dd>
   </dl>
-  <div class="accel-actions"><a class="btn btn-secondary" href="case-study-smartdesk.html">Read case study</a><a class="btn btn-secondary" href="smartdesk.html">View demo</a></div>
+  <div class="accel-actions"><a class="btn btn-secondary" href="case-study-smartdesk.html">Read case study</a><a class="btn btn-secondary" href="smartdesk.html">View simulated demo</a></div>
 </article></section>
 </div>
 <div class="tab-panel" id="ai-incident-copilot" data-tab-title="AI Incident Co-Pilot">
@@ -180,7 +180,7 @@
   </div>
 </section>
 <div class="cta-band">
-  <div class="section-label">// Next step</div>
+  <div class="section-label">Next step</div>
   <h2>Want one of these on your workflows?</h2>
   <p>A scoped proof-of-concept, measured against your own baseline, is the fastest way to know.</p>
   <div class="hero-cta"><a href="assessment.html" class="btn btn-primary">Assess Your AI Readiness<span class="arr" aria-hidden="true">→</span></a>
@@ -197,7 +197,7 @@
   </div>
   <div class="sd-footer-grid">
     <div>
-      <div class="f-brand">SD ADVISORY</div>
+      <div class="f-brand"><img src="logo-mark.svg?v=2" width="46" height="46" alt="">SD Advisory</div>
       <p class="f-tag">Enterprise AI transformation for IT operations. From reactive IT operations to intelligent, resilient and AI-enabled operations.</p>
       <ul>
         <li><a href="contact.html">Contact us</a></li>
@@ -241,9 +241,10 @@
   </div>
 </footer>
 <script src="site.js?v=6" defer></script>
+<script src="motion.js?v=4" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c2af5f69b5e44c0199b711cf1d4ae370"}'></script>
 <!-- End Cloudflare Web Analytics -->
-  <script src="/ticker-banners.js" defer></script>
+  <script src="/ticker-banners.js?v=5" defer></script>
 </body>
 </html>

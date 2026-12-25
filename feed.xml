@@ -4,7 +4,7 @@
     <title>SD Advisory — Insights</title>
     <link>https://www.sdadvisory.in/blog.html</link>
     <atom:link href="https://www.sdadvisory.in/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Practical insights on AI transformation, intelligent IT operations, AI + ITSM, AI resilience and enterprise AI architecture — from 20+ years of running enterprise IT service delivery.</description>
+    <description>Practical insights on AI transformation, intelligent IT operations, AI + ITSM, AI resilience and enterprise AI architecture — from someone who has run enterprise IT service delivery.</description>
     <language>en</language>
     <lastBuildDate>Wed, 18 Nov 2026 19:37:08 +0000</lastBuildDate>
     <item>
@@ -29,7 +29,7 @@
       <guid isPermaLink="true">https://www.sdadvisory.in/insights/why-aiops-is-not-just-another-buzzword.html</guid>
       <category>Intelligent IT Operations</category>
       <pubDate>Mon, 01 Jun 2026 09:00:00 +0000</pubDate>
-      <description>After two decades in IT operations, I&#x27;ve watched trends come and go. AIOps is different. When implemented correctly — with real telemetry, real workflows, and real ITIL alignment — it doesn&#x27;t just monitor your infrastructure. It anticipates failure, auto-routes incidents, and learns from every resolution.</description>
+      <description>Running IT operations, I&#x27;ve watched trends come and go. AIOps is different. When implemented correctly — with real telemetry, real workflows, and real ITIL alignment — it doesn&#x27;t just monitor your infrastructure. It anticipates failure, auto-routes incidents, and learns from every resolution.</description>
     </item>
     <item>
       <title>Agentic AI: From Copilots to Autonomous IT Operations</title>

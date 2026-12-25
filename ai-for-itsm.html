@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -52,10 +53,8 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=9">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=18">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -82,9 +81,9 @@
 
 <nav aria-label="Primary">
   <a href="index.html" class="nav-logo" aria-label="SD Advisory home">
-    <img src="logo-mark-80.png" width="38" height="38" alt="">
+    <img src="logo-mark.svg?v=2" width="42" height="42" alt="">
     <span class="nav-brand">
-      <span class="nav-brand-name">SD ADVISORY</span>
+      <span class="nav-brand-name">SD Advisory</span>
       <span class="nav-brand-tag">Enterprise AI Transformation</span>
     </span>
   </a>
@@ -101,11 +100,12 @@
 </nav>
 <main id="main">
 
-<section class="page-hero"><div class="hero-art" aria-hidden="true" style="--cover:url('img/covers/page-ai-for-itsm.svg')"></div>
+<section class="page-hero has-scene t-sky">
+  <div class="hero-scene"><video class="loop" width="800" height="600" muted loop playsinline preload="none" poster="img/robot/itsm.webp?v=3" aria-hidden="true" tabindex="-1"><source src="img/robot/itsm.mp4?v=3" type="video/mp4"></video></div>
   <div class="breadcrumb"><a href="index.html">Home</a> / <a href="index.html#services">Services</a> / AI for ITSM</div>
-  <div class="section-label">// Consulting Service</div>
+  <div class="section-label">Consulting Service</div>
   <h1>AI for ITSM — GenAI-Powered IT Service Management</h1>
-  <p class="lede">Bringing Generative AI out of the demo and into production ITSM workflows — ticket triage, incident response, and knowledge retrieval — grounded in 20+ years of real service delivery operations.</p>
+  <p class="lede">Bringing Generative AI out of the demo and into production ITSM workflows — ticket triage, incident response, and knowledge retrieval — grounded in real service delivery operations.</p>
   <div class="hero-cta">
     <a href="assessment.html" class="btn btn-primary">Assess Your AI Readiness<span class="arr" aria-hidden="true">→</span></a>
     <a href="https://calendly.com/dutt-siddharth/free-30-min-consultation" target="_blank" rel="noopener" class="btn btn-secondary">Book a Consultation</a>
@@ -114,53 +114,53 @@
 
 <div class="sd-tabs" data-tabs data-label="AI for ITSM sections">
 <div class="tab-panel" id="overview" data-tab-title="Challenge &amp; approach">
-<section class="content">
-  <div class="section-label">// The Challenge</div>
-  <h2>The Challenge: GenAI Pilots That Never Reach Production</h2>
+<section class="content"><div class="c-head">
+  <div class="section-label">The Challenge</div>
+  <h2>The Challenge: GenAI Pilots That Never Reach Production</h2></div><div class="c-body">
   <p>Most enterprises have run a GenAI pilot for IT service management — a chatbot proof of concept, an LLM experiment on top of a knowledge base — that never made it past a demo. The gap is rarely the model; it's the absence of someone who understands both the AI tooling and the operational reality of ITSM well enough to connect the two.</p>
   <p>Ticket classification needs to integrate with real ServiceNow workflows. Incident co-pilots need to respect existing escalation paths and stakeholder communication norms. Knowledge assistants need to be grounded in actual runbooks, not generic training data. Without that operational grounding, GenAI for ITSM stays a pilot indefinitely.</p>
   <p>There's also a trust problem. Operations teams have seen enough hype cycles to be skeptical of AI tools that promise to 'automate everything.' Adoption only happens when the AI is positioned correctly — as something that removes the repetitive 80% of triage work so people can focus on the 20% that genuinely needs human judgment, with a clear, auditable trail of what the AI did and why.</p>
-</section>
-<section class="content">
-  <div class="section-label">// My Approach</div>
-  <h2>My Approach: Production AI, Not Just Prototypes</h2>
-  <p>I build GenAI tools for ITSM the same way I've run service delivery for two decades — with a bias toward measurable operational outcomes over technical novelty. My flagship implementation, Smart Desk, is an AI-powered IT support triage system built on Claude API, n8n, and ServiceNow that classifies, prioritizes, and routes tickets automatically — achieving roughly 42% ticket auto-resolution and saving approximately 2.5 hours per day in manual triage effort in the live prototype (a benchmark, not a named-client result).</p>
+</div></section>
+<section class="content"><div class="c-head">
+  <div class="section-label">My Approach</div>
+  <h2>My Approach: Production AI, Not Just Prototypes</h2></div><div class="c-body">
+  <p>I build GenAI tools for ITSM the same way I've run service delivery — with a bias toward measurable operational outcomes over technical novelty. My flagship implementation, Smart Desk, is an AI-powered IT support triage system built on Claude API, n8n, and ServiceNow that classifies, prioritizes, and routes tickets automatically — achieving roughly 42% ticket auto-resolution and saving approximately 2.5 hours per day in manual triage effort in the live prototype (a benchmark, not a named-client result).</p>
   <p>Beyond triage, I've built AI Incident Co-Pilot, a GenAI tool that assists operations teams with real-time incident analysis, resolution guidance, and auto-drafted stakeholder communications, and an Enterprise AI Knowledge Assistant — a RAG-powered conversational system (Claude API, vector search, deployed on HuggingFace Spaces) that lets enterprise teams query IT knowledge bases and runbooks in natural language, reducing knowledge retrieval time and improving first-contact resolution.</p>
   <p>Every implementation follows the same principle: the AI augments a defined ITSM workflow rather than replacing the workflow itself. Tickets that the system isn't confident about still route to a human. Incident communications drafted by the AI are reviewed, not auto-sent. That governance layer is what makes these tools survive contact with a real operations team, rather than getting shelved after a pilot.</p>
   <h3>Tools &amp; Technologies</h3>
   <div class="tool-tags"><span>Claude API</span><span>RAG / Vector Search</span><span>n8n</span><span>ServiceNow</span><span>Slack Automation</span><span>Prompt Engineering</span><span>AI Agents</span></div>
-</section>
+</div></section>
 </div>
 <div class="tab-panel" id="how-it-works" data-tab-title="How it works">
-<section class="content">
-  <div class="section-label">// How It Works</div>
-  <h2>Engagement Process</h2>
+<section class="content"><div class="c-head">
+  <div class="section-label">How It Works</div>
+  <h2>Engagement Process</h2></div><div class="c-body">
   <h3>1. Workflow Audit</h3><p>Identify which ITSM workflows — ticket triage, incident response, knowledge lookup — have the highest manual effort and the clearest definition of 'correct' for an AI to learn from.</p><h3>2. AI Tool Design</h3><p>Design the specific GenAI implementation (triage classifier, incident co-pilot, RAG knowledge assistant) around your existing ServiceNow data and escalation structure.</p><h3>3. Build & Integrate</h3><p>Implement using Claude API, n8n, and direct ServiceNow integration, with human-in-the-loop checkpoints for anything the AI isn't confident about.</p><h3>4. Pilot, Measure, Scale</h3><p>Run a scoped pilot, measure auto-resolution rate and time saved against baseline, then expand scope once the model and workflow are proven.</p>
-</section>
-<section class="content">
-  <div class="section-label">// Who This Is For</div>
-  <h2>Built For Enterprise Decision-Makers</h2>
+</div></section>
+<section class="content"><div class="c-head">
+  <div class="section-label">Who This Is For</div>
+  <h2>Built For Enterprise Decision-Makers</h2></div><div class="c-body">
   <div class="who-grid"><div>ITSM Directors looking to move past chatbot pilots</div><div>CIOs evaluating where GenAI actually fits in service management</div><div>Service Delivery leaders wanting AI-assisted triage without a platform replacement</div><div>Teams that already have ServiceNow and want to extend it with AI</div></div>
-</section>
+</div></section>
 </div>
 <div class="tab-panel" id="results" data-tab-title="Results &amp; fit">
-<section class="content">
-  <div class="section-label">// Results &amp; evidence</div>
-  <h2>Operational outcomes</h2>
+<section class="content"><div class="c-head">
+  <div class="section-label">Results &amp; evidence</div>
+  <h2>Operational outcomes</h2></div><div class="c-body">
   <div class="stat-row"><div class="stat-pill"><div class="num">42%</div><div class="lbl">Ticket Auto-Resolution</div></div><div class="stat-pill"><div class="num">~2.5 hrs</div><div class="lbl">Saved Per Day in Triage</div></div><div class="stat-pill"><div class="num">96% → 99.8%</div><div class="lbl">SLA Adherence</div></div><div class="stat-pill"><div class="num">20%</div><div class="lbl">MTTR Reduction</div></div></div>
   <p class="muted">These aren't slideware projections — Smart Desk and AI Incident Co-Pilot are working, live-demo accelerators with measured prototype benchmarks, designed to integrate with ServiceNow-based service delivery workflows. The 96% → 99.8% SLA figure comes from an enterprise delivery engagement.</p>
-</section>
-<section class="content">
-  <div class="section-label">// Why This Approach</div>
-  <h2>Why This Works</h2>
+</div></section>
+<section class="content"><div class="c-head">
+  <div class="section-label">Why This Approach</div>
+  <h2>Why This Works</h2></div><div class="c-body">
   <p>GenAI for ITSM is a crowded market right now, but much of what's on offer is built by AI specialists who've never run a service desk, or by ITSM specialists with no hands-on AI implementation experience. Smart Desk, AI Incident Co-Pilot, and the Enterprise AI Knowledge Assistant were all built by someone who has done both — which tends to be the difference between a working production tool and another pilot that quietly disappears after the demo.</p>
-</section>
+</div></section>
 </div>
 <div class="tab-panel" id="faq" data-tab-title="FAQ">
-<section class="content">
-  <div class="section-label">// Common Questions</div>
-  <h2>Frequently Asked Questions</h2>
-  <div class="faq"><details class="faq-item" open><summary>Will this replace our IT support staff?</summary><div class="faq-a"><p>No — the goal is to automate the repetitive, well-defined portion of triage and knowledge lookup so your team spends more time on complex issues that genuinely need human judgment.</p></div></details><details class="faq-item"><summary>Does this require migrating off ServiceNow?</summary><div class="faq-a"><p>No. Every implementation I've built integrates directly with ServiceNow rather than replacing it — the AI layer sits on top of your existing platform.</p></div></details><details class="faq-item"><summary>How is accuracy and trust handled?</summary><div class="faq-a"><p>Low-confidence tickets route to a human by design, and AI-drafted communications are reviewed before sending in most configurations — the system is built to fail safely, not silently.</p></div></details><details class="faq-item"><summary>Can we start with a small pilot?</summary><div class="faq-a"><p>Yes — most engagements start with a scoped pilot on one ticket category or workflow, with clear before/after metrics, before expanding further.</p></div></details><details class="faq-item"><summary>What happens to tickets the AI gets wrong?</summary><div class="faq-a"><p>Misclassifications or incorrect resolutions get tracked back into the system as a feedback loop, so the model's prioritization and routing logic improve over time rather than repeating the same mistake silently.</p></div></details></div></section>
+<section class="content"><div class="c-head">
+  <div class="section-label">Common Questions</div>
+  <h2>Frequently Asked Questions</h2></div><div class="c-body">
+  <div class="faq"><details class="faq-item" open><summary>Will this replace our IT support staff?</summary><div class="faq-a"><p>No — the goal is to automate the repetitive, well-defined portion of triage and knowledge lookup so your team spends more time on complex issues that genuinely need human judgment.</p></div></details><details class="faq-item"><summary>Does this require migrating off ServiceNow?</summary><div class="faq-a"><p>No. Every implementation I've built integrates directly with ServiceNow rather than replacing it — the AI layer sits on top of your existing platform.</p></div></details><details class="faq-item"><summary>How is accuracy and trust handled?</summary><div class="faq-a"><p>Low-confidence tickets route to a human by design, and AI-drafted communications are reviewed before sending in most configurations — the system is built to fail safely, not silently.</p></div></details><details class="faq-item"><summary>Can we start with a small pilot?</summary><div class="faq-a"><p>Yes — most engagements start with a scoped pilot on one ticket category or workflow, with clear before/after metrics, before expanding further.</p></div></details><details class="faq-item"><summary>What happens to tickets the AI gets wrong?</summary><div class="faq-a"><p>Misclassifications or incorrect resolutions get tracked back into the system as a feedback loop, so the model's prioritization and routing logic improve over time rather than repeating the same mistake silently.</p></div></details></div></div></section>
 </div>
 </div>
 
@@ -177,7 +177,7 @@
 
 
 <div class="cta-band">
-  <div class="section-label" style="color:var(--rust);">// Let's Talk</div>
+  <div class="section-label" style="color:var(--rust);">Let's Talk</div>
   <h2>Ready to Discuss AI for ITSM?</h2>
   <p>Book a free 30-minute consultation to discuss your current challenges and whether this is the right fit — no obligation, no sales pitch.</p>
   <div class="hero-cta">
@@ -211,7 +211,7 @@
   </div>
   <div class="sd-footer-grid">
     <div>
-      <div class="f-brand">SD ADVISORY</div>
+      <div class="f-brand"><img src="logo-mark.svg?v=2" width="46" height="46" alt="">SD Advisory</div>
       <p class="f-tag">Enterprise AI transformation for IT operations. From reactive IT operations to intelligent, resilient and AI-enabled operations.</p>
       <ul>
         <li><a href="contact.html">Contact us</a></li>
@@ -259,6 +259,7 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c2af5f69b5e44c0199b711cf1d4ae370"}'></script>
 <!-- End Cloudflare Web Analytics -->
 <script src="site.js?v=6" defer></script>
-  <script src="/ticker-banners.js" defer></script>
+<script src="motion.js?v=4" defer></script>
+  <script src="/ticker-banners.js?v=5" defer></script>
 </body>
 </html>

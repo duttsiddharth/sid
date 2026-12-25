@@ -7,28 +7,28 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartDesk — AI IT Support Triage</title>
+<title>SmartDesk — AI IT Support Triage (Simulation) | SD Advisory</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0d0f12;
-  --bg2: #141720;
-  --bg3: #1c2030;
-  --bg4: #232840;
-  --border: rgba(255,255,255,0.07);
-  --border2: rgba(255,255,255,0.13);
-  --text: #e8eaf0;
-  --text2: #8b90a8;
-  --text3: #555b72;
-  --accent: #4f8aff;
-  --accent2: #7c5cfc;
-  --green: #22d07a;
-  --green-bg: rgba(34,208,122,0.1);
-  --amber: #f5a623;
-  --amber-bg: rgba(245,166,35,0.1);
-  --red: #ff5252;
-  --red-bg: rgba(255,82,82,0.1);
-  --blue-bg: rgba(79,138,255,0.1);
+  --bg: #F5F8FF;
+  --bg2: #FFFFFF;
+  --bg3: #F5F8FF;
+  --bg4: #E6EFFF;
+  --border: rgba(15,31,71,0.12);
+  --border2: rgba(15,31,71,0.22);
+  --text: #0F1F47;
+  --text2: #4A587E;
+  --text3: #5F6D90;
+  --accent: #2348E8;
+  --accent2: #5B3FE0;
+  --green: #0A6E6B;
+  --green-bg: rgba(56,199,147,0.18);
+  --amber: #9A5200;
+  --amber-bg: rgba(255,190,80,0.28);
+  --red: #C42847;
+  --red-bg: rgba(242,80,110,0.13);
+  --blue-bg: rgba(35,72,232,0.09);
   --radius: 12px;
   --radius-sm: 8px;
   --mono: 'DM Mono', monospace;
@@ -63,7 +63,7 @@ nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(13,15,18,0.92);
+  background: rgba(255,255,255,0.94);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
   padding: 0 32px;
@@ -193,7 +193,7 @@ textarea { resize: vertical; min-height: 120px; }
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  background: var(--accent);
   color: #fff;
 }
 
@@ -406,7 +406,7 @@ textarea { resize: vertical; min-height: 120px; }
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.7);
+  background: rgba(15,31,71,0.45);
   backdrop-filter: blur(4px);
   z-index: 200;
   display: flex;
@@ -506,7 +506,7 @@ textarea { resize: vertical; min-height: 120px; }
 .table th { text-align: left; padding: 10px 12px; color: var(--text3); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; border-bottom: 1px solid var(--border); }
 .table td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 .table tr:last-child td { border-bottom: none; }
-.table tr:hover td { background: rgba(255,255,255,0.02); }
+.table tr:hover td { background: rgba(35,72,232,0.04); }
 
 /* NOTIFICATION TOAST */
 .toast-container { position: fixed; top: 80px; right: 24px; z-index: 300; display: flex; flex-direction: column; gap: 10px; }
@@ -518,7 +518,7 @@ textarea { resize: vertical; min-height: 120px; }
   padding: 14px 18px;
   font-size: 13px;
   max-width: 320px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  box-shadow: 0 8px 32px rgba(15,31,71,0.22);
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -603,7 +603,7 @@ textarea { resize: vertical; min-height: 120px; }
   position: absolute;
   bottom: 230px;
   right: 172px;
-  background: rgba(10,12,20,0.97);
+  background: rgba(255,255,255,0.98);
   border: 1px solid rgba(79,138,255,0.55);
   border-radius: 14px 14px 4px 14px;
   padding: 11px 14px;
@@ -611,9 +611,9 @@ textarea { resize: vertical; min-height: 120px; }
   min-width: 150px;
   font-size: 12px;
   line-height: 1.6;
-  color: #e8eaf0;
+  color: #0F1F47;
   font-family: 'DM Sans', sans-serif;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+  box-shadow: 0 8px 32px rgba(15,31,71,0.45);
   z-index: 11;
   opacity: 0;
   transform: scale(0.85) translateY(12px);
@@ -628,7 +628,7 @@ textarea { resize: vertical; min-height: 120px; }
   border-top:9px solid rgba(79,138,255,0.55);
 }
 .bubble-name {
-  font-size:10px;font-weight:600;color:#4f8aff;
+  font-size:10px;font-weight:600;color:#2348E8;
   text-transform:uppercase;letter-spacing:0.7px;
   margin-bottom:5px;display:flex;align-items:center;gap:5px;
 }
@@ -637,7 +637,7 @@ textarea { resize: vertical; min-height: 120px; }
   animation:livePulse 1.2s ease-in-out infinite;display:inline-block;
 }
 @keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
-#bubbleSubtitle{font-size:10px;color:#555b72;margin-top:4px;font-style:italic;}
+#bubbleSubtitle{font-size:10px;color:#5F6D90;margin-top:4px;font-style:italic;}
 
 .video-chrome {
   background: var(--bg3);
@@ -724,6 +724,57 @@ textarea { resize: vertical; min-height: 120px; }
 .chapter-item.active { background: var(--blue-bg); color: var(--accent); }
 .chapter-num { font-weight:600; display:block; margin-bottom:2px; }
 
+
+@media (max-width:760px){
+  nav{padding:0 14px!important;gap:10px}
+  .nav-tabs{overflow-x:auto;scrollbar-width:none;min-width:0}
+  .nav-tab{white-space:nowrap;flex:none}
+  .page{padding:22px 16px!important}
+  .two-cols,.page [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+  .stats-grid{grid-template-columns:1fr 1fr!important}
+  .page pre,.page table{max-width:100%;overflow-x:auto}
+}
+.sim-note{position:relative;z-index:2;display:flex;gap:12px;align-items:center;max-width:1036px;margin:20px auto 0;padding:12px 18px;border-radius:12px;background:#FFF0E6;color:#16244A;font-size:14px;line-height:1.5}
+.sim-note b{flex:none;padding:3px 11px;border-radius:99px;background:#0F1F47;color:#fff;font-size:12.5px}
+.sim-chip{margin-left:8px;padding:2px 9px;border-radius:99px;background:#FFF0E6;color:#8A3A0C;font-size:11.5px;font-weight:600}
+@media (max-width:1100px){.sim-note{margin:16px 16px 0}}
+@media (max-width:760px){.sim-note{align-items:flex-start;flex-direction:column;gap:7px}}
+/* Explainer: scene and presenter sit side by side, so he never covers the picture */
+.video-stage{display:grid;grid-template-columns:minmax(0,1fr) 248px;height:460px;background:#F5F8FF;cursor:default}
+.video-stage canvas{position:static;inset:auto;display:block}
+.vs-scene{position:relative;min-width:0;height:460px;overflow:hidden}
+.video-stage #explainerCanvas{position:absolute;inset:0}
+.vs-guide{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:20px 18px 0;background:#DDE8FF;overflow:hidden}
+#speakerBubble,#speakerBubble.show{position:relative;inset:auto;bottom:auto;right:auto;opacity:1;transform:none;transition:none;min-width:0;max-width:none;padding:14px 16px;border:0;border-radius:14px;background:#fff;font-size:13.5px;line-height:1.5;box-shadow:0 6px 18px rgba(15,31,71,.1)}
+#speakerBubble::after{content:'';position:absolute;top:100%;bottom:auto;left:50%;right:auto;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#fff}
+.bubble-name{text-transform:none;letter-spacing:0;font-size:12.5px}
+.bubble-live-dot{background:#10A9A4}
+#bubbleSubtitle{display:none}
+.video-stage #characterCanvas{position:static;flex:none;align-self:center;width:190px;height:236px}
+button.chapter-item{font-family:inherit;background:none;border:0;border-right:1px solid var(--border)}
+button.chapter-item.active{background:var(--blue-bg);font-weight:600}
+.vc-progress-track{height:6px}
+.vc-progress-track::before{content:'';position:absolute;inset:-12px 0}
+@media (max-width:860px){
+  .video-stage{grid-template-columns:minmax(0,1fr);height:auto}
+  .vs-guide{flex-direction:row;align-items:center;gap:16px;height:158px;padding:0 14px 0 10px}
+  .vs-guide #characterCanvas{order:-1;align-self:flex-end;width:112px;height:140px}
+  #speakerBubble,#speakerBubble.show{flex:1;padding:11px 13px;font-size:13px;line-height:1.42}
+  #speakerBubble::after{top:50%;left:auto;right:100%;margin:-8px 0 0;border:8px solid transparent;border-left:0;border-right-color:#fff}
+  .video-controls{flex-wrap:wrap;gap:10px 14px;padding:16px 16px 12px}
+  .vc-progress-track{order:-1;flex:1 0 100%}
+  .vc-time{margin-left:auto}
+  .chapter-item{padding:9px 3px;min-width:0;font-size:11.5px}
+}
+.vc-progress-fill{background:var(--accent)}
+@media (max-width:380px){
+  .vs-guide{height:182px;gap:13px;padding:0 10px 0 6px}
+  .vs-guide #characterCanvas{width:84px;height:112px}
+  #speakerBubble,#speakerBubble.show{padding:9px 11px;font-size:12.5px;line-height:1.38}
+  .bubble-name{font-size:12px;margin-bottom:3px;white-space:nowrap}
+  .video-controls{gap:10px;padding:14px 12px 12px}
+}
+@media (max-width:380px){.page table{display:block;overflow-x:auto}}
 </style>
 <meta property="og:image" content="https://www.sdadvisory.in/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -754,12 +805,13 @@ textarea { resize: vertical; min-height: 120px; }
     <button class="nav-tab" onclick="showPage('workflow')">How It Works</button>
   </div>
 </nav>
+<div class="sim-note" role="note"><b>Simulation</b><span>This demo runs on preset rules in your browser to show the SmartDesk workflow. It does not call a live AI model, and it sends no emails or alerts.</span></div>
 
 <!-- PAGE: SUBMIT TICKET -->
 <div class="page active" id="page-submit">
   <div class="page-header">
     <h1>Submit Support Ticket</h1>
-    <p>Describe your issue and our AI will triage, prioritise and route it instantly.</p>
+    <p>Describe an issue to see a simulation of how SmartDesk triages, prioritises and routes it.</p>
   </div>
 
   <div class="two-cols">
@@ -793,7 +845,7 @@ textarea { resize: vertical; min-height: 120px; }
           <div class="form-group">
             <label>Category (optional)</label>
             <select id="ticketCategory">
-              <option value="">AI will detect...</option>
+              <option value="">Detect automatically</option>
               <option>Network / Connectivity</option>
               <option>Hardware</option>
               <option>Software / App</option>
@@ -814,7 +866,7 @@ textarea { resize: vertical; min-height: 120px; }
         </div>
         <div style="margin-top:20px; display:flex; gap:10px;">
           <button class="btn btn-primary" id="submitBtn" onclick="submitTicket()">
-            <span>⚡</span> Submit & Triage with AI
+            <span>⚡</span> Run simulated triage
           </button>
           <button class="btn btn-ghost" onclick="loadSample()">Load Sample</button>
         </div>
@@ -838,13 +890,13 @@ textarea { resize: vertical; min-height: 120px; }
       <div class="ai-panel" id="aiPanel">
         <div class="ai-panel-header">
           <div class="ai-dot"></div>
-          <span style="font-size:14px; font-weight:500;">SmartDesk AI Engine</span>
+          <span style="font-size:14px; font-weight:500;">SmartDesk AI Engine</span><span class="sim-chip">Simulated</span>
           <span style="margin-left:auto; font-size:12px; color:var(--text3);" id="aiStatus">Waiting for ticket...</span>
         </div>
         <div class="ai-panel-body" id="aiPanelBody">
           <div style="text-align:center; padding:40px 20px; color:var(--text3);">
             <div style="font-size:36px; margin-bottom:12px;">🤖</div>
-            <p style="font-size:14px;">Submit a ticket to see the AI triage in real-time</p>
+            <p style="font-size:14px;">Submit a ticket to see a simulated AI triage</p>
           </div>
         </div>
       </div>
@@ -874,7 +926,7 @@ textarea { resize: vertical; min-height: 120px; }
 <div class="page" id="page-queue">
   <div class="page-header">
     <h1>Ticket Queue</h1>
-    <p>All tickets triaged and routed by AI. Click any ticket to view full details.</p>
+    <p>Tickets you submit here are triaged by the simulation. Click any ticket to view full details.</p>
   </div>
   <div id="ticketList">
     <div class="empty-state">
@@ -888,14 +940,14 @@ textarea { resize: vertical; min-height: 120px; }
 <div class="page" id="page-dashboard">
   <div class="page-header">
     <h1>Analytics Dashboard</h1>
-    <p>Live metrics updated as tickets are triaged.</p>
+    <p>Counts only the simulated tickets you submit in this browser session.</p>
   </div>
 
   <div class="stats-grid">
     <div class="stat-card">
       <div class="stat-value" id="stat-total">0</div>
       <div class="stat-label">Total Tickets</div>
-      <div class="stat-trend">↑ All triaged by AI</div>
+      <div class="stat-trend">From this simulation</div>
     </div>
     <div class="stat-card">
       <div class="stat-value" style="color:var(--green)" id="stat-auto">0</div>
@@ -941,7 +993,7 @@ textarea { resize: vertical; min-height: 120px; }
 <div class="page" id="page-workflow">
   <div class="page-header">
     <h1>How SmartDesk Works</h1>
-    <p>End-to-end AI-powered triage pipeline built on n8n + Claude API.</p>
+    <p>The SmartDesk prototype pipeline, built on n8n + Claude API. This page simulates its steps.</p>
   </div>
 
   <!-- ══ ANIMATED EXPLAINER VIDEO ══ -->
@@ -956,7 +1008,8 @@ textarea { resize: vertical; min-height: 120px; }
       <span style="margin-left:auto;font-size:11px;color:var(--text3);">5 chapters · 1:30 runtime</span>
     </div>
     <div class="video-stage" id="videoStage">
-      <canvas id="explainerCanvas"></canvas>
+      <div class="vs-scene"><canvas id="explainerCanvas" role="img" aria-label="Animated explainer of the SmartDesk triage pipeline"></canvas></div>
+      <div class="vs-guide">
       <div id="speakerBubble">
         <div class="bubble-name">
           <span class="bubble-live-dot"></span>
@@ -965,19 +1018,20 @@ textarea { resize: vertical; min-height: 120px; }
         <span id="bubbleText">Click Play &mdash; I&rsquo;ll explain how SmartDesk works!</span>
         <div id="bubbleSubtitle"></div>
       </div>
-      <canvas id="characterCanvas"></canvas>
+      <canvas id="characterCanvas" aria-hidden="true"></canvas>
+      </div>
     </div>
     <div class="chapter-strip" id="chapterStrip"></div>
     <div class="video-controls">
-      <button class="vc-btn" id="vcPlay" onclick="videoToggle()">▶</button>
-      <button class="vc-btn" onclick="videoPrev()">⏮</button>
-      <button class="vc-btn" onclick="videoNext()">⏭</button>
+      <button class="vc-btn" aria-label="Play" id="vcPlay" onclick="videoToggle()">▶</button>
+      <button class="vc-btn" aria-label="Previous chapter" onclick="videoPrev()">⏮</button>
+      <button class="vc-btn" aria-label="Next chapter" onclick="videoNext()">⏭</button>
       <div class="vc-progress-track" id="vcTrack" onclick="videoScrub(event)">
         <div class="vc-progress-fill" id="vcFill" style="width:0%"></div>
       </div>
       <span class="vc-time" id="vcTime">0:00 / 1:30</span>
-      <button class="vc-btn" id="vcMute" onclick="videoMuteToggle()" title="Toggle narration">🔊</button>
-      <input type="range" id="vcVolume" min="0" max="100" value="85" style="width:70px;accent-color:var(--accent);cursor:pointer;" oninput="videoSetVolume(this.value)" title="Volume">
+      <button class="vc-btn" aria-label="Turn narration off" id="vcMute" onclick="videoMuteToggle()" title="Toggle narration">🔊</button>
+      <input type="range" aria-label="Volume" id="vcVolume" min="0" max="100" value="85" style="width:70px;accent-color:var(--accent);cursor:pointer;" oninput="videoSetVolume(this.value)" title="Volume">
     </div>
   </div>
 
@@ -1101,7 +1155,7 @@ textarea { resize: vertical; min-height: 120px; }
       </div>
 
       <div class="card">
-        <div class="card-title">Business Impact</div>
+        <div class="card-title">Business Impact</div><p style="font-size:12px;color:var(--text2);margin:-6px 0 10px;">Prototype benchmarks, not results from this simulation.</p>
         <div style="display:flex; flex-direction:column; gap:8px;">
           <div style="display:flex; justify-content:space-between; font-size:13px; padding:8px 0; border-bottom:1px solid var(--border);">
             <span style="color:var(--text2);">Manual triage time saved</span>
@@ -1117,7 +1171,7 @@ textarea { resize: vertical; min-height: 120px; }
           </div>
           <div style="display:flex; justify-content:space-between; font-size:13px; padding:8px 0; border-bottom:1px solid var(--border);">
             <span style="color:var(--text2);">Misrouted tickets</span>
-            <span style="color:var(--green); font-weight:500;">Eliminated</span>
+            <span style="color:var(--green); font-weight:500;">Reduced</span>
           </div>
           <div style="display:flex; justify-content:space-between; font-size:13px; padding:8px 0;">
             <span style="color:var(--text2);">Cost per ticket (AI API)</span>
@@ -1258,14 +1312,14 @@ async function submitTicket() {
 
   const btn = document.getElementById('submitBtn');
   btn.disabled = true;
-  btn.innerHTML = '<div class="spinner"></div> AI Triaging...';
+  btn.innerHTML = '<div class="spinner"></div> Simulating triage...';
 
   // Show thinking state
   document.getElementById('aiStatus').textContent = 'Processing...';
   document.getElementById('aiPanelBody').innerHTML = `
     <div class="ai-thinking">
       <div class="spinner"></div>
-      <span class="typing">AI reading ticket content</span>
+      <span class="typing">Simulating AI triage</span>
     </div>
     <div style="padding:0 20px 20px; color:var(--text3); font-size:12px; line-height:1.8;">
       → Parsing ticket body...<br>
@@ -1293,16 +1347,16 @@ async function submitTicket() {
 
   // Show toast based on route
   const toastMap = {
-    'Auto-Resolve': ['✅', 'Auto-Resolved!', 'AI sent fix to user. Ticket closed.'],
-    'L1': ['📋', 'Assigned to L1', `${ticketId} routed to L1 support.`],
-    'L2': ['⚡', 'Escalated to L2', `${ticketId} sent to senior engineer.`],
-    'Escalate': ['🚨', 'CRITICAL — Escalated!', 'Manager alerted via Slack!']
+    'Auto-Resolve': ['✅', 'Auto-Resolved!', 'Simulated: the fix would be emailed and the ticket closed.'],
+    'L1': ['📋', 'Assigned to L1', `Simulated: ${ticketId} would go to L1 support.`],
+    'L2': ['⚡', 'Escalated to L2', `Simulated: ${ticketId} would go to a senior engineer.`],
+    'Escalate': ['🚨', 'CRITICAL — Escalated!', 'Simulated: the manager would be alerted on Slack.']
   };
   const [icon, head, sub] = toastMap[result.route];
   showToast(icon, head, sub);
 
   btn.disabled = false;
-  btn.innerHTML = '<span>⚡</span> Submit & Triage with AI';
+  btn.innerHTML = '<span>⚡</span> Run simulated triage';
 
   updateDashboard();
 }
@@ -1317,7 +1371,7 @@ function renderAIResult(r, ticketId) {
     <div style="margin-bottom:16px;">
       <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
         <span style="font-family:var(--mono);font-size:12px;color:var(--text3);">${ticketId}</span>
-        <span style="color:var(--green);font-size:12px;">✓ Triage complete in 2.2s</span>
+        <span style="color:var(--green);font-size:12px;">✓ Simulated triage complete in 2.2s</span>
       </div>
       <div class="ai-result-grid">
         <div class="ai-result-item">
@@ -1333,7 +1387,7 @@ function renderAIResult(r, ticketId) {
           <div class="ai-result-value" style="color:${routeColors[r.route]}">${r.route}</div>
         </div>
         <div class="ai-result-item">
-          <div class="ai-result-label">Confidence</div>
+          <div class="ai-result-label">Confidence (simulated)</div>
           <div class="ai-result-value">${r.confidence}%</div>
         </div>
         <div class="ai-result-item">
@@ -1378,7 +1432,7 @@ function renderQueue() {
             </div>
           </div>
           <div class="ticket-actions">
-            <span style="font-size:12px;color:var(--text3);">${t.confidence}% conf.</span>
+            <span style="font-size:12px;color:var(--text3);">${t.confidence}% conf. (simulated)</span>
           </div>
         </div>
       `).join('')}
@@ -1413,10 +1467,10 @@ function showTicketModal(id) {
     </div>
     <div class="divider"></div>
     <div class="modal-section">
-      <div class="modal-section-label">AI Triage Results</div>
+      <div class="modal-section-label">Simulated Triage Results</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
         <div class="ai-result-item">
-          <div class="ai-result-label">Confidence</div>
+          <div class="ai-result-label">Confidence (simulated)</div>
           <div class="ai-result-value">${t.confidence}%</div>
         </div>
         <div class="ai-result-item">
@@ -1462,19 +1516,19 @@ function updateDashboard() {
   // Category chart
   const cats = {};
   tickets.forEach(t => cats[t.category] = (cats[t.category] || 0) + 1);
-  const catColors = { Network: '#4f8aff', Access: '#f5a623', Hardware: '#ff5252', Software: '#22d07a', Email: '#7c5cfc', Other: '#8b90a8' };
+  const catColors = { Network: '#2348E8', Access: '#FF9A5C', Hardware: '#E0405F', Software: '#10A9A4', Email: '#7A8FF7', Other: '#8FA4CE' };
   const maxCat = Math.max(...Object.values(cats), 1);
   document.getElementById('categoryChart').innerHTML = Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v]) => `
     <div class="chart-bar-row">
       <div class="chart-bar-label">${k}</div>
-      <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${v/maxCat*100}%;background:${catColors[k]||'#4f8aff'}"></div></div>
+      <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${v/maxCat*100}%;background:${catColors[k]||'#2348E8'}"></div></div>
       <div class="chart-bar-val">${v}</div>
     </div>`).join('') || '<div style="color:var(--text3);font-size:13px;text-align:center;padding:20px 0;">No data yet</div>';
 
   // Priority chart
   const pris = { Critical: 0, High: 0, Medium: 0, Low: 0 };
   tickets.forEach(t => pris[t.priority]++);
-  const priColors = { Critical: '#ff5252', High: '#f5a623', Medium: '#4f8aff', Low: '#22d07a' };
+  const priColors = { Critical: '#E0405F', High: '#FF9A5C', Medium: '#2348E8', Low: '#10A9A4' };
   const maxPri = Math.max(...Object.values(pris), 1);
   document.getElementById('priorityChart').innerHTML = Object.entries(pris).map(([k,v]) => `
     <div class="chart-bar-row">
@@ -1575,7 +1629,7 @@ loadScenario(1);
   let sceneT = 0;       // time within current chapter (0-1)
 
   function resize(){
-    const stage = document.getElementById('videoStage');
+    const stage = canvas.parentElement;
     W = stage.clientWidth;
     H = stage.clientHeight;
     canvas.width = W * devicePixelRatio;
@@ -1589,11 +1643,11 @@ loadScenario(1);
   // Build chapter strip
   const strip = document.getElementById('chapterStrip');
   CHAPTERS.forEach((c,i)=>{
-    const el = document.createElement('div');
+    const el = document.createElement('button'); el.type = 'button';
     el.className = 'chapter-item';
     el.id = 'ch'+i;
     el.innerHTML = `<span class="chapter-num">${c.emoji}</span>${c.title}`;
-    el.onclick = ()=>{ elapsed = chapterStart(i); drawFrame(); };
+    el.onclick = ()=> jump(chapterStart(i));
     strip.appendChild(el);
   });
 
@@ -1610,448 +1664,260 @@ loadScenario(1);
   }
 
   // ── DRAW UTILITIES ──
-  const BG   = '#080a0f';
-  const C1   = '#4f8aff';
-  const C2   = '#7c5cfc';
-  const CGRN = '#22d07a';
-  const CAMB = '#f5a623';
-  const CRED = '#ff5252';
-  const CTXT = '#e8eaf0';
-  const CDIM = '#555b72';
-  const CMID = '#8b90a8';
+  const INK='#0F1F47', MID='#4A587E', DIM='#5F6D90';
+  const BLUE='#2348E8', TEAL='#10A9A4', TEALT='#0B7F7B', HOT='#FF7A45', HOTT='#B0440C', RED='#E0405F', REDT='#C02A49';
+  const ICE='#E6EFFF', AQUA='#DDF4F2', PEACH='#FFF0E6', ROSE='#FFE9ED', LINE='#D5DFF5';
+  const small=()=>W<560;
+  const pad=()=>small()?16:36;
 
-  function clr(){ ctx.clearRect(0,0,W,H); ctx.fillStyle=BG; ctx.fillRect(0,0,W,H); }
-
-  function grid(){
-    ctx.save();
-    ctx.strokeStyle='rgba(79,138,255,0.04)';
-    ctx.lineWidth=1;
-    for(let x=0;x<W;x+=40){ ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke(); }
-    for(let y=0;y<H;y+=40){ ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke(); }
-    ctx.restore();
+  function clr(){
+    ctx.clearRect(0,0,W,H);
+    const g=ctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,'#F8FAFF'); g.addColorStop(1,'#EAF1FF');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
   }
-
-  function pill(x,y,w,h,r,fill,stroke){
-    ctx.beginPath();
-    ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y);
-    ctx.quadraticCurveTo(x+w,y,x+w,y+r);
-    ctx.lineTo(x+w,y+h-r);
-    ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
-    ctx.lineTo(x+r,y+h);
-    ctx.quadraticCurveTo(x,y+h,x,y+h-r);
-    ctx.lineTo(x,y+r);
-    ctx.quadraticCurveTo(x,y,x+r,y);
-    ctx.closePath();
+  function box(x,y,w,h,r,fill,stroke,lw){
+    ctx.beginPath(); ctx.roundRect(x,y,w,h,r);
     if(fill){ ctx.fillStyle=fill; ctx.fill(); }
-    if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=1.5; ctx.stroke(); }
+    if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw||1.25; ctx.stroke(); }
   }
-
-  function txt(s,x,y,size,color,align,weight){
-    ctx.font=`${weight||400} ${size}px 'DM Sans',sans-serif`;
-    ctx.fillStyle=color||CTXT;
-    ctx.textAlign=align||'center';
-    ctx.textBaseline='middle';
+  // text that shrinks to fit maxW, never below 11px
+  function txt(s,x,y,size,color,align,weight,maxW,mono){
+    const fam=mono?"'DM Mono',monospace":"'DM Sans',sans-serif";
+    let z=size; ctx.font=`${weight||400} ${z}px ${fam}`;
+    while(maxW && z>11 && ctx.measureText(s).width>maxW){ z-=0.5; ctx.font=`${weight||400} ${z}px ${fam}`; }
+    ctx.fillStyle=color||INK; ctx.textAlign=align||'left'; ctx.textBaseline='middle';
     ctx.fillText(s,x,y);
   }
-
-  function mono(s,x,y,size,color,align){
-    ctx.font=`400 ${size}px 'DM Mono',monospace`;
-    ctx.fillStyle=color||CDIM;
-    ctx.textAlign=align||'center';
-    ctx.textBaseline='middle';
-    ctx.fillText(s,x,y);
+  function title(a,b){
+    txt(a,pad(),small()?28:46,small()?20:26,INK,'left',600,W-pad()*2);
+    txt(b,pad(),small()?52:76,small()?13:14.5,MID,'left',400,W-pad()*2);
   }
+  function easeInOut(t){ return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2; }
+  function reveal(t,delay,dur){ return easeInOut(Math.max(0,Math.min(1,(t-delay)/dur))); }
+  function show(a,fn,dy){ if(a<=0) return; ctx.save(); ctx.globalAlpha=a; ctx.translate(0,(1-a)*(dy===undefined?12:dy)); fn(); ctx.restore(); }
 
-  function arrow(x1,y1,x2,y2,color,alpha){
-    ctx.save();
-    ctx.globalAlpha=alpha||1;
-    ctx.strokeStyle=color||C1;
-    ctx.lineWidth=2;
-    ctx.lineCap='round';
-    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
-    const angle=Math.atan2(y2-y1,x2-x1);
-    ctx.fillStyle=color||C1;
-    ctx.beginPath();
-    ctx.moveTo(x2,y2);
-    ctx.lineTo(x2-10*Math.cos(angle-0.4),y2-10*Math.sin(angle-0.4));
-    ctx.lineTo(x2-10*Math.cos(angle+0.4),y2-10*Math.sin(angle+0.4));
+  // connector that draws itself, then carries moving data dots
+  function flow(x1,y1,x2,y2,color,a){
+    if(a<=0) return;
+    const ex=x1+(x2-x1)*a, ey=y1+(y2-y1)*a, an=Math.atan2(y2-y1,x2-x1);
+    ctx.save(); ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=2; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(ex,ey); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ex,ey);
+    ctx.lineTo(ex-8*Math.cos(an-0.5),ey-8*Math.sin(an-0.5)); ctx.lineTo(ex-8*Math.cos(an+0.5),ey-8*Math.sin(an+0.5));
     ctx.closePath(); ctx.fill();
+    if(a>=1){ const k=(elapsed*0.8)%1; ctx.beginPath(); ctx.arc(x1+(x2-x1)*k,y1+(y2-y1)*k,3.5,0,Math.PI*2); ctx.fill(); }
     ctx.restore();
   }
+  function icon(k,x,y,s,c){
+    ctx.save(); ctx.translate(x,y); ctx.scale(s/20,s/20);
+    ctx.strokeStyle=c; ctx.fillStyle=c; ctx.lineWidth=1.9; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.beginPath();
+    if(k==='check'){ ctx.arc(0,0,8.5,0,7); ctx.moveTo(-4,0.3); ctx.lineTo(-1,3.4); ctx.lineTo(4.4,-3); }
+    if(k==='person'){ ctx.arc(0,-3.6,3.8,0,7); ctx.moveTo(-7.5,8.5); ctx.bezierCurveTo(-7,1,7,1,7.5,8.5); }
+    if(k==='people'){ ctx.arc(-3,-3.4,3.4,0,7); ctx.moveTo(-9.5,8); ctx.bezierCurveTo(-9,1.4,3,1.4,3.5,8); ctx.moveTo(3.4,-6.6); ctx.arc(4,-3.6,3.1,-1.7,1.7); ctx.moveTo(6,1.6); ctx.bezierCurveTo(8.6,2.4,9.4,5,9.5,8); }
+    if(k==='alert'){ ctx.moveTo(0,-8.5); ctx.lineTo(9,7.5); ctx.lineTo(-9,7.5); ctx.closePath(); ctx.moveTo(0,-2.6); ctx.lineTo(0,2.2); ctx.moveTo(0,4.9); ctx.lineTo(0,5); }
+    if(k==='mail'){ ctx.roundRect(-8.5,-6,17,12,2); ctx.moveTo(-8,-5); ctx.lineTo(0,1.4); ctx.lineTo(8,-5); }
+    if(k==='nodes'){ ctx.arc(-6.5,0,2.6,0,7); ctx.moveTo(9,-5.5); ctx.arc(6.4,-5.5,2.6,0,7); ctx.moveTo(9,5.5); ctx.arc(6.4,5.5,2.6,0,7); ctx.moveTo(-4,-1); ctx.lineTo(4,-4.6); ctx.moveTo(-4,1); ctx.lineTo(4,4.6); }
+    ctx.stroke(); ctx.restore();
+  }
+  function botFace(x,y,s,busy){
+    ctx.save(); ctx.translate(x,y); ctx.scale(s/40,s/40);
+    box(-18,-13,36,28,10,BLUE); box(-13,-8,26,18,7,INK);
+    ctx.strokeStyle=BLUE; ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(0,-13); ctx.lineTo(0,-18); ctx.stroke();
+    ctx.fillStyle=HOT; ctx.beginPath(); ctx.arc(0,-19,2.8,0,7); ctx.fill();
+    ctx.fillStyle='#8FF0EA'; const ex=busy?Math.sin(elapsed*5)*2.6:0;
+    [-5.5,5.5].forEach(d=>{ ctx.beginPath(); ctx.arc(d+ex,1,2.7,0,7); ctx.fill(); });
+    ctx.restore();
+  }
+  // card with a heading and key/value rows
+  function sheet(x,y,w,h,head,color,tint,rows,mono,a0,t){
+    box(x,y,w,h,12,'#fff',LINE);
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x,y,w,h,12); ctx.clip(); ctx.fillStyle=tint; ctx.fillRect(x,y,w,small()?28:38); ctx.restore();
+    const hh=small()?28:38; txt(head,x+14,y+hh/2+1,small()?13:14,color,'left',600,w-28);
+    const rh=(h-hh-(small()?8:14))/rows.length;
+    rows.forEach(([k,v,c],i)=>{
+      const a=reveal(t,a0+i*0.03,0.08); if(a<=0) return;
+      ctx.save(); ctx.globalAlpha*=a; const ry=y+hh+(small()?4:7)+rh*(i+0.5), kw=mono?w*0.44:w*0.32;
+      if(!small()&&rows.length<5){ txt(k,x+14,ry-11,13,DIM,'left',400,w-28,mono); txt(v,x+14,ry+10,14.5,c||INK,'left',500,w-26,mono); ctx.restore(); return; }
+      txt(k,x+14,ry,small()?12:13,DIM,'left',400,kw-16,mono); txt(v,x+kw,ry,small()?12.5:13.5,c||INK,'left',500,w-kw-12,mono);
+      ctx.restore();
+    });
+  }
 
-  function easeInOut(t){ return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2; }
-  function ease(t){ return easeInOut(Math.min(1,t)); }
-  function reveal(t,delay,dur){ return ease(Math.max(0,Math.min(1,(t-delay)/dur))); }
-
-  // ── SCENE 0: THE PROBLEM ──
+  // ── SCENE 0: THE PROBLEM — the queue piles up while the costs appear ──
+  const PILE=[['VPN not connecting',HOT],['Password reset',BLUE],['Laptop won’t start',RED],['New software access',TEAL],['Email not syncing',BLUE],['Printer offline',TEAL],['Server slow',RED]];
   function scene0(t){
-    clr(); grid();
-    // Title
-    const ta=reveal(t,0,0.3);
-    ctx.globalAlpha=ta;
-    txt('The Problem',W/2,60,28,CTXT,'center',600);
-    ctx.globalAlpha=1;
+    clr(); title('The problem','Someone has to read and sort every ticket by hand.');
+    const s=small(), p=pad(), cw=s?W-p*2:Math.min(300,(W-p*2)*0.42), ch=s?26:36, gap=s?5:7, n=s?5:7, top=s?78:116;
+    for(let i=0;i<n;i++){
+      const a=reveal(t,0.02+i*0.05,0.1); if(a<=0) continue;
+      const y=top+(n-1-i)*(ch+gap)-(1-a)*50, x=p+(i%2?(s?4:10):0)+Math.sin(elapsed*1.6+i)*1.4;
+      ctx.save(); ctx.globalAlpha=a; box(x,y,cw-12,ch,9,'#fff',LINE);
+      box(x,y+7,4,ch-14,2,PILE[i][1]); icon('mail',x+24,y+ch/2,s?13:16,PILE[i][1]);
+      txt(PILE[i][0],x+42,y+ch/2+1,s?13:14,INK,'left',500,cw-120); txt('Unsorted',x+cw-26,y+ch/2+1,12,DIM,'right'); ctx.restore();
+    }
+    const st=[['50+','tickets a day',BLUE,ICE],['45 min','manual triage',HOTT,PEACH],['SLA breach','when a ticket is misrouted',REDT,ROSE],['2.5 hrs','wasted by engineers daily',HOTT,PEACH]];
+    const sx=s?p:p+cw+28, sw=s?(W-p*2-10)/2:W-p-sx, sh=s?76:66, sy=s?top+n*(ch+gap)+14:116;
+    st.forEach((m,i)=>show(reveal(t,0.3+i*0.12,0.12),()=>{
+      const x=s?sx+(i%2)*(sw+10):sx, y=s?sy+(i>>1)*(sh+10):sy+i*(sh+10);
+      box(x,y,sw,sh,12,m[3]);
+      if(s){ txt(m[0],x+12,y+27,20,m[2],'left',600,sw-24); txt(m[1],x+12,y+53,12.5,INK,'left',400,sw-20); }
+      else { txt(m[0],x+20,y+sh/2+1,24,m[2],'left',600,sw*0.42); txt(m[1],x+sw*0.46,y+sh/2+1,14.5,INK,'left',400,sw*0.52); }
+    }));
+  }
 
-    // IT Manager drowning in tickets
-    const icons = ['🎫','📋','🎫','📧','🔖','🎫','📋','🎫','🎫','📋'];
-    icons.forEach((ic,i)=>{
-      const a=reveal(t,0.1+i*0.04,0.2);
-      ctx.globalAlpha=a;
-      const angle=i/icons.length*Math.PI*2 - Math.PI/2;
-      const r=90+Math.sin(t*2+i)*8;
-      const ix=W/2+Math.cos(angle)*r;
-      const iy=H/2+Math.sin(angle)*r-10;
-      ctx.font='22px serif';
-      ctx.textAlign='center';
-      ctx.textBaseline='middle';
-      ctx.fillText(ic,ix,iy);
-    });
-
-    // Center person icon
-    const pa=reveal(t,0,0.2);
-    ctx.globalAlpha=pa;
-    ctx.font='52px serif';
-    ctx.textAlign='center';
-    ctx.textBaseline='middle';
-    ctx.fillText('😰',W/2,H/2-10);
-    ctx.globalAlpha=1;
-
-    // Stats appearing
-    const stats=[
-      {v:'50+ tickets/day',c:CRED},
-      {v:'45 min manual triage',c:CAMB},
-      {v:'Misrouted = SLA breach',c:CAMB},
-      {v:'Engineers waste 2.5 hrs daily',c:CRED}
-    ];
-    stats.forEach((s,i)=>{
-      const sa=reveal(t,0.4+i*0.12,0.2);
-      ctx.globalAlpha=sa;
-      const py=H-130+i*32;
-      pill(W/2-160,py-14,320,28,6,'rgba(255,82,82,0.08)','rgba(255,82,82,0.2)');
-      txt(s.v,W/2,py,13,s.c,'center',500);
-    });
-    ctx.globalAlpha=1;
+  // three stages in a row (wide) or stacked (phone): returns the boxes and the joins
+  function stages(a,b,c,ha,hb,hc){
+    const p=pad(), w=W-p*2;
+    if(small()){
+      const g=(H-80-14-ha-hb-hc)/2; let y=78;
+      const A=[p,y,w,ha]; y+=ha+g; const B=[p+w*0.2,y,w*0.6,hb]; y+=hb+g; const C=[p,y,w,hc];
+      return {A,B,C,j1:[W/2,A[1]+ha+4,W/2,B[1]-4],j2:[W/2,B[1]+hb+4,W/2,C[1]-4]};
+    }
+    const g=(w-(a+b+c)*w)/2, top=108, h=H-top-48, cy=top+h/2, x2=p+a*w+g, x3=x2+b*w+g;
+    return {A:[p,top,a*w,h],B:[x2,cy-72,b*w,144],C:[x3,top,c*w,h],j1:[p+a*w+6,cy,x2-6,cy],j2:[x2+b*w+6,cy,x3-6,cy]};
   }
 
   // ── SCENE 1: TICKET INTAKE ──
   function scene1(t){
-    clr(); grid();
-    ctx.globalAlpha=reveal(t,0,0.3);
-    txt('Step 1 — Ticket Intake',W/2,55,26,CTXT,'center',600);
-    ctx.globalAlpha=1;
-
-    // Google Form box on left
-    const fa=reveal(t,0.1,0.3);
-    ctx.globalAlpha=fa;
-    pill(40,100,280,200,10,'rgba(79,138,255,0.07)','rgba(79,138,255,0.25)');
-    txt('Google Form / Email',180,120,13,C1,'center',500);
-    ctx.font='400 12px DM Sans,sans-serif';
-    ctx.fillStyle=CMID; ctx.textAlign='left'; ctx.textBaseline='middle';
-    const fields=[['Name','Rahul Mehta'],['Dept','Engineering'],['Title','VPN not working'],['Urgency','High']];
-    fields.forEach(([l,v],i)=>{
-      const fy=148+i*38;
-      ctx.fillStyle='rgba(255,255,255,0.06)';
-      ctx.beginPath();ctx.roundRect(60,fy-12,240,26,5);ctx.fill();
-      txt(l+':',72,fy,11,CDIM,'left');
-      txt(v,115,fy,11,CTXT,'left');
-    });
-    ctx.globalAlpha=1;
-
-    // Webhook arrow moving right
-    const wa=reveal(t,0.4,0.3);
-    if(wa>0){
-      const wx=320+wa*(W/2-160-320);
-      arrow(320,200,wx,200,C1,wa);
-      ctx.globalAlpha=wa;
-      mono('n8n webhook',330+(wx-320)/2,186,11,C1,'center');
-      ctx.globalAlpha=1;
-    }
-
-    // n8n box center
-    const na=reveal(t,0.55,0.3);
-    ctx.globalAlpha=na;
-    pill(W/2-80,150,160,100,10,'rgba(124,92,252,0.1)','rgba(124,92,252,0.3)');
-    ctx.font='28px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText('🔀',W/2,185);
-    txt('n8n',W/2,217,13,C2,'center',600);
-    txt('Workflow Engine',W/2,232,11,CDIM,'center');
-    ctx.globalAlpha=1;
-
-    // Parsed fields appear
-    const pa=reveal(t,0.7,0.3);
-    ctx.globalAlpha=pa;
-    pill(W-320,100,280,200,10,'rgba(34,208,122,0.07)','rgba(34,208,122,0.2)');
-    txt('Parsed Ticket Data',W-180,120,13,CGRN,'center',500);
-    const parsed=[['ticket_id','TKT-1001'],['user','Rahul Mehta'],['body','VPN not connecting…'],['urgency','high'],['timestamp','2024-03-23']];
-    parsed.forEach(([k,v],i)=>{
-      mono(`"${k}": "${v}"`,W-180,148+i*30,10,CMID,'center');
-    });
-    ctx.globalAlpha=1;
-
-    // Arrow to parsed
-    const pa2=reveal(t,0.72,0.2);
-    arrow(W/2+80,200,W-322,200,CGRN,pa2);
+    clr(); title('Step 1: Ticket intake','A form or email becomes a clean, structured ticket.');
+    const L=stages(0.35,0.18,0.35,small()?122:0,small()?48:0,small()?146:0), s=small();
+    show(reveal(t,0.02,0.12),()=>sheet(...L.A,'Google Form or email',BLUE,ICE,[['Name','Rahul Mehta'],['Dept','Engineering'],['Title','VPN not working'],['Urgency','High',HOTT]],false,0.08,t));
+    flow(...L.j1,BLUE,reveal(t,0.3,0.12));
+    show(reveal(t,0.4,0.12),()=>node(L.B,'n8n','Workflow engine',()=>icon('nodes',0,0,s?24:36,BLUE)));
+    flow(...L.j2,TEAL,reveal(t,0.52,0.12));
+    show(reveal(t,0.62,0.1),()=>sheet(...L.C,'Structured ticket',TEALT,AQUA,[['ticket_id','TKT-1001'],['user','Rahul Mehta'],['body','VPN not connecting'],['urgency','high',HOTT],['timestamp','2024-03-23']],true,0.66,t));
+  }
+  function node(b,a,c,draw,col){
+    const [x,y,w,h]=b, s=small(); box(x,y,w,h,12,'#fff',BLUE,1.75);
+    ctx.save(); ctx.translate(s?x+34:x+w/2,s?y+h/2:y+50); draw(); ctx.restore();
+    if(s){ txt(a,x+64,y+h/2-8,14,INK,'left',600,w-72); txt(c,x+64,y+h/2+10,12,col||DIM,'left',500,w-72); }
+    else { txt(a,x+w/2,y+94,15,INK,'center',600,w-12); txt(c,x+w/2,y+116,13,col||DIM,'center',500,w-10); }
   }
 
   // ── SCENE 2: AI TRIAGE ──
   function scene2(t){
-    clr(); grid();
-    ctx.globalAlpha=reveal(t,0,0.3);
-    txt('Step 2 — AI Triage (Claude API)',W/2,55,26,CTXT,'center',600);
-    ctx.globalAlpha=1;
-
-    // Input ticket
-    const ia=reveal(t,0.1,0.3);
-    ctx.globalAlpha=ia;
-    pill(30,90,200,130,8,'rgba(79,138,255,0.07)','rgba(79,138,255,0.2)');
-    txt('Incoming Ticket',130,110,12,C1,'center',500);
-    ctx.font='10px DM Mono,monospace';
-    ctx.fillStyle=CDIM; ctx.textAlign='center'; ctx.textBaseline='middle';
-    const lines=['title: "VPN not','connecting"','urgency: "high"','body: "client demo','in 30 min"'];
-    lines.forEach((l,i)=>{ mono(l,130,128+i*20,10,CDIM,'center'); });
-    ctx.globalAlpha=1;
-
-    // Flowing prompt arrow
-    const fa=reveal(t,0.28,0.3);
-    if(fa>0){
-      const fx=230+fa*70;
-      arrow(230,155,fx,155,C1,fa);
-      ctx.globalAlpha=fa*0.7;
-      mono('JSON prompt',255,142,10,C1,'center');
-      ctx.globalAlpha=1;
-    }
-
-    // AI Brain center (pulsing when thinking)
-    const ba=reveal(t,0.38,0.3);
-    ctx.globalAlpha=ba;
-    const pulse = t>0.38 && t<0.72 ? 0.5+Math.sin(elapsed*6)*0.5 : 1;
-    const grd = ctx.createRadialGradient(W/2,H/2-10,10,W/2,H/2-10,60);
-    grd.addColorStop(0,'rgba(79,138,255,0.25)');
-    grd.addColorStop(1,'rgba(79,138,255,0)');
-    if(t>0.38 && t<0.72){ ctx.fillStyle=grd; ctx.beginPath();ctx.arc(W/2,H/2-10,60,0,Math.PI*2);ctx.fill(); }
-    pill(W/2-70,H/2-55,140,90,10,'rgba(79,138,255,0.12)','rgba(79,138,255,0.4)');
-    ctx.font='36px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.globalAlpha=ba*pulse;
-    ctx.fillText('🤖',W/2,H/2-15);
-    ctx.globalAlpha=ba;
-    txt('Claude API',W/2,H/2+28,12,C1,'center',600);
-    txt(t<0.72?'Analysing…':'Done ✓',W/2,H/2+43,11,t<0.72?CAMB:CGRN,'center');
-    ctx.globalAlpha=1;
-
-    // Thinking dots
-    if(t>0.38 && t<0.72){
-      ctx.globalAlpha=ba;
-      [0,1,2].forEach(i=>{
-        const da=0.5+0.5*Math.sin(elapsed*4+i*1.2);
-        ctx.globalAlpha=da*ba;
-        ctx.fillStyle=C1;
-        ctx.beginPath();ctx.arc(W/2-12+i*12,H/2+60,3,0,Math.PI*2);ctx.fill();
-      });
-      ctx.globalAlpha=1;
-    }
-
-    // Output JSON result
-    const oa=reveal(t,0.72,0.25);
-    ctx.globalAlpha=oa;
-    pill(W-230,90,200,185,8,'rgba(34,208,122,0.08)','rgba(34,208,122,0.3)');
-    txt('AI Output (JSON)',W-130,110,12,CGRN,'center',500);
-    const out=[
-      ['"category"','"Network"',CTXT],
-      ['"priority"','"High"',CAMB],
-      ['"route"','"L2"',CAMB],
-      ['"confidence"','94%',CGRN],
-      ['"sla_hours"','2',C1],
-      ['"reasoning"','Time-critical…',CDIM],
-    ];
-    out.forEach(([k,v,vc],i)=>{
-      mono(k+': '+v,W-130,130+i*26,10,vc,'center');
+    clr(); title('Step 2: AI triage with the Claude API','It reads the ticket and returns a reasoned decision.');
+    const s=small(), L=stages(0.32,0.2,0.36,s?100:0,s?50:0,s?168:0), busy=t<0.62;
+    show(reveal(t,0.02,0.12),()=>sheet(...L.A,'Incoming ticket',BLUE,ICE,[['title','VPN not connecting'],['urgency','high',HOTT],['body','Client demo in 30 min']],true,0.08,t));
+    flow(...L.j1,BLUE,reveal(t,0.24,0.12));
+    show(reveal(t,0.34,0.1),()=>{
+      if(busy){ const q=0.5+0.5*Math.sin(elapsed*4); ctx.save(); ctx.globalAlpha*=0.10+0.14*q; const [x,y,w,h]=L.B; box(x-7-q*4,y-7-q*4,w+14+q*8,h+14+q*8,18,BLUE); ctx.restore(); }
+      node(L.B,'Claude API',busy?'Analysing'+'.'.repeat(1+Math.floor(elapsed*2.5)%3):'Decision ready',()=>botFace(0,2,s?32:52,busy),busy?HOTT:TEALT);
     });
-
-    // Output arrow
-    const oa2=reveal(t,0.74,0.2);
-    arrow(W/2+70,H/2-10,W-232,155,CGRN,oa2);
-    ctx.globalAlpha=1;
+    flow(...L.j2,TEAL,reveal(t,0.62,0.1));
+    show(reveal(t,0.7,0.08),()=>sheet(...L.C,'Triage decision',TEALT,AQUA,[['category','Network'],['priority','High',HOTT],['route','L2',HOTT],['confidence','94%',TEALT],['sla_hours','2',BLUE],['reasoning','Time-critical']],true,0.72,t));
   }
 
   // ── SCENE 3: ROUTING ──
   function scene3(t){
-    clr(); grid();
-    ctx.globalAlpha=reveal(t,0,0.3);
-    txt('Step 3 — Smart Routing',W/2,55,26,CTXT,'center',600);
-    ctx.globalAlpha=1;
-
-    // n8n decision node
-    const na=reveal(t,0.1,0.25);
-    ctx.globalAlpha=na;
-    // Diamond shape
-    ctx.save();
-    ctx.translate(W/2,H/2-20);
-    ctx.rotate(Math.PI/4);
-    ctx.fillStyle='rgba(124,92,252,0.15)';
-    ctx.strokeStyle='rgba(124,92,252,0.5)';
-    ctx.lineWidth=1.5;
-    ctx.beginPath();ctx.roundRect(-38,-38,76,76,6);ctx.fill();ctx.stroke();
-    ctx.restore();
-    ctx.font='26px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText('🔀',W/2,H/2-20);
-    txt('IF priority = ?',W/2,H/2+22,12,C2,'center',500);
-    ctx.globalAlpha=1;
-
-    // 4 routes
-    const routes=[
-      {label:'Auto-Resolve',sublabel:'Low · Instant',angle:-140,color:C2,icon:'✅',bg:'rgba(124,92,252,0.1)',border:'rgba(124,92,252,0.35)'},
-      {label:'L1 Support',sublabel:'Medium · 4hrs',angle:-40,color:C1,icon:'👤',bg:'rgba(79,138,255,0.1)',border:'rgba(79,138,255,0.35)'},
-      {label:'L2 Support',sublabel:'High · 2hrs',angle:40,color:CAMB,icon:'⚙️',bg:'rgba(245,166,35,0.1)',border:'rgba(245,166,35,0.35)'},
-      {label:'Escalate!',sublabel:'Critical · 30m',angle:140,color:CRED,icon:'🚨',bg:'rgba(255,82,82,0.1)',border:'rgba(255,82,82,0.35)'},
-    ];
-    routes.forEach((r,i)=>{
-      const ra=reveal(t,0.28+i*0.1,0.25);
-      ctx.globalAlpha=ra;
-      const angleRad=r.angle*Math.PI/180;
-      const dist=135;
-      const rx=W/2+Math.cos(angleRad)*dist;
-      const ry=H/2-20+Math.sin(angleRad)*dist;
-      // Arrow from center
-      const ax=W/2+Math.cos(angleRad)*50;
-      const ay=H/2-20+Math.sin(angleRad)*50;
-      const bx=W/2+Math.cos(angleRad)*(dist-44);
-      const by=H/2-20+Math.sin(angleRad)*(dist-44);
-      arrow(ax,ay,bx,by,r.color,ra);
-      // Box
-      pill(rx-62,ry-30,124,60,8,r.bg,r.border);
-      ctx.font='18px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillText(r.icon,rx,ry-8);
-      txt(r.label,rx,ry+10,12,r.color,'center',600);
-      txt(r.sublabel,rx,ry+24,10,CDIM,'center');
-      ctx.globalAlpha=1;
+    clr(); title('Step 3: Smart routing','n8n sends each priority to the right place.');
+    const s=small(), p=pad();
+    const R=[['Low','Auto-resolve','Instant',TEALT,AQUA,'check',TEAL],['Medium','L1 support','4 hrs',BLUE,ICE,'person',BLUE],['High','L2 support','2 hrs',HOTT,PEACH,'people',HOT],['Critical','Escalate','30 min',REDT,ROSE,'alert',RED]];
+    const top=s?150:108, rh=s?56:60, g=s?10:12, rx=s?p+30:p+(W-p*2)*0.38, rw=W-p-rx, end=top+R.length*(rh+g)-g;
+    const nx=s?p:p, nw=s?W-p*2:(W-p*2)*0.23, ny=s?78:(top+end)/2-60, nh=s?52:120, a0=reveal(t,0.02,0.12);
+    [0,1,3,2].forEach(i=>{ const r=R[i];
+      const a=reveal(t,0.14+i*0.09,0.12); if(a<=0) return;
+      const y=top+i*(rh+g), cy=y+rh/2, hit=i===2&&t>0.6;
+      ctx.save(); ctx.strokeStyle=s&&!hit?'#B4C5F0':r[6]; ctx.lineWidth=hit?3:2; ctx.globalAlpha=a; ctx.beginPath();
+      const x0=s?p+14:nx+nw, y0=s?ny+nh:ny+nh/2, x1=rx-4;
+      const pt=k=>{ if(s){ const L=cy-y0,T=L+(x1-x0),d=k*T; return d<L?[x0,y0+d]:[x0+d-L,cy]; }
+        const u=1-k,m=(x0+x1)/2; return [u*u*u*x0+3*u*u*k*m+3*u*k*k*m+k*k*k*x1,u*u*u*y0+3*u*u*k*y0+3*u*k*k*cy+k*k*k*cy]; };
+      for(let k=0;k<=24;k++){ const q=pt(k/24*a); k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]); } ctx.stroke();
+      if(a>=1&&(t<=0.6||hit)){ const q=pt((elapsed*0.6+i*0.25)%1); ctx.fillStyle=r[6]; ctx.beginPath(); ctx.arc(q[0],q[1],hit?5:3.5,0,7); ctx.fill(); }
+      ctx.restore();
+      show(a,()=>{
+        box(rx,y,rw,rh,12,r[4],hit?r[6]:null,2.5); icon(r[5],rx+28,cy,s?22:26,r[3]);
+        txt(r[1],rx+54,cy-(s?9:10),s?15:16,INK,'left',600,rw-140); txt(r[0]+' priority',rx+54,cy+(s?11:12),13,r[3],'left',500,rw-140);
+        txt(r[2],rx+rw-16,cy+1,s?15:17,r[3],'right',600);
+      },0);
     });
-
-    // Notification callout
-    const ca=reveal(t,0.75,0.25);
-    ctx.globalAlpha=ca;
-    pill(W/2-160,H-70,320,42,8,'rgba(34,208,122,0.08)','rgba(34,208,122,0.2)');
-    txt('📬 User notified instantly · 📊 Logged to Google Sheets',W/2,H-49,12,CGRN,'center',400);
-    ctx.globalAlpha=1;
+    show(a0,()=>{
+      box(nx,ny,nw,nh,14,INK);
+      if(s){ icon('nodes',nx+28,ny+nh/2,24,'#9DB4FF'); txt('Which priority?',nx+54,ny+nh/2-9,15,'#fff','left',600); txt('TKT-1001 is High',nx+54,ny+nh/2+11,13,'#C9D6FF','left',400,nw-70); }
+      else { icon('nodes',nx+nw/2,ny+34,32,'#9DB4FF'); txt('Which priority?',nx+nw/2,ny+70,15.5,'#fff','center',600,nw-16); txt('TKT-1001 is High',nx+nw/2,ny+94,13,'#C9D6FF','center',400,nw-14); }
+    });
+    show(reveal(t,0.72,0.12),()=>{ const y=s?end+22:end+27; icon('check',p+10,y,17,TEALT); txt('User notified and ticket logged to Google Sheets',p+28,y+1,14,TEALT,'left',500,W-p*2-30); });
   }
 
   // ── SCENE 4: IMPACT ──
   function scene4(t){
-    clr(); grid();
-    ctx.globalAlpha=reveal(t,0,0.3);
-    txt('The Impact',W/2,55,28,CTXT,'center',600);
-    txt('Before SmartDesk vs After SmartDesk',W/2,82,13,CDIM,'center');
-    ctx.globalAlpha=1;
-
-    const metrics=[
-      {label:'Triage Time',before:'45 min',after:'3 sec',beforeC:CRED,afterC:CGRN},
-      {label:'Auto-Resolved',before:'0%',after:'~40%',beforeC:CRED,afterC:CGRN},
-      {label:'Misrouted Tickets',before:'~15%',after:'0%',beforeC:CRED,afterC:CGRN},
-      {label:'Engineer Hours Saved',before:'0 hrs',after:'2.5 hrs/day',beforeC:CDIM,afterC:CGRN},
-    ];
-
-    metrics.forEach((m,i)=>{
-      const ma=reveal(t,0.15+i*0.14,0.25);
-      ctx.globalAlpha=ma;
-      const my=120+i*72;
-      // Row bg
-      pill(40,my,W-80,58,8,'rgba(255,255,255,0.02)','rgba(255,255,255,0.05)');
-      // Label
-      txt(m.label,100,my+29,13,CMID,'center',500);
-      // Before
-      pill(W/2-200,my+10,150,36,6,'rgba(255,82,82,0.08)','rgba(255,82,82,0.15)');
-      txt('Before: '+m.before,W/2-125,my+29,13,m.beforeC,'center',500);
-      // Arrow
-      ctx.font='16px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillStyle=CDIM; ctx.fillText('→',W/2,my+29);
-      // After
-      pill(W/2+52,my+10,150,36,6,'rgba(34,208,122,0.08)','rgba(34,208,122,0.2)');
-      txt('After: '+m.after,W/2+127,my+29,13,m.afterC,'center',600);
-      ctx.globalAlpha=1;
-    });
-
-    // Final CTA
-    const fa=reveal(t,0.82,0.18);
-    ctx.globalAlpha=fa;
-    const grd=ctx.createLinearGradient(W/2-180,H-75,W/2+180,H-45);
-    grd.addColorStop(0,'rgba(79,138,255,0.15)');
-    grd.addColorStop(1,'rgba(124,92,252,0.15)');
-    ctx.fillStyle=grd;
-    ctx.beginPath();ctx.roundRect(W/2-200,H-80,400,50,10);ctx.fill();
-    ctx.strokeStyle='rgba(79,138,255,0.35)';ctx.lineWidth=1.5;ctx.stroke();
-    txt('SmartDesk: AI triage in 3 seconds, not 45 minutes',W/2,H-55,14,CTXT,'center',500);
-    ctx.globalAlpha=1;
+    clr(); title('The impact','Before and after, from prototype benchmarks.');
+    const s=small(), p=pad(), w=W-p*2;
+    const M=[['Triage time','45 min','3 sec'],['Auto-resolved','0%','~40%'],['Misrouted tickets','~15%','Reduced'],['Engineer hours saved','0 hrs','2.5 hrs a day']];
+    const top=s?76:132, rh=s?72:54, g=s?8:9, bw=s?(w-24-26)/2:w*0.24, ax=s?p+w-12-bw:p+w-14-bw, bx=s?p+12:ax-bw-44;
+    if(!s){ txt('Before',bx+bw/2,116,13.5,DIM,'center',500); txt('After',ax+bw/2,116,13.5,TEALT,'center',600); }
+    M.forEach((m,i)=>show(reveal(t,0.04+i*0.13,0.12),()=>{
+      const y=top+i*(rh+g), ph=s?30:36, py=s?y+34:y+(rh-ph)/2, a=reveal(t,0.12+i*0.13,0.12);
+      box(p,y,w,rh,12,'#fff',LINE);
+      txt(m[0],p+(s?12:18),s?y+18:y+rh/2+1,s?13.5:15,INK,'left',600,s?w-24:bx-p-30);
+      box(bx,py,bw,ph,8,PEACH); txt(m[1],bx+bw/2,py+ph/2+1,14.5,HOTT,'center',500,bw-10);
+      flow(bx+bw+(s?4:8),py+ph/2,ax-(s?4:8),py+ph/2,TEAL,a);
+      ctx.globalAlpha*=a; box(ax,py,bw,ph,8,AQUA); txt(m[2],ax+bw/2,py+ph/2+1,14.5,TEALT,'center',600,bw-10);
+    }));
+    show(reveal(t,0.66,0.14),()=>{ const y=top+4*(rh+g)+(s?2:6), h=s?44:46; box(p,y,w,h,12,BLUE); txt('AI triage in 3 seconds, not 45 minutes',W/2,y+h/2+1,s?14.5:16,'#fff','center',600,w-24); });
   }
 
   const SCENES=[scene0,scene1,scene2,scene3,scene4];
 
   // ── MAIN DRAW ──
-  function drawFrame(){
+  // Captions and voice follow the scene on screen: one cue per line of Alex's script.
+  const CUES=[0,7.5].concat(CHAPTERS.slice(1).map((c,i)=>chapterStart(i+1)));
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cue=-1, still=true;   // still: paused on a chapter, so show its finished picture
+  function drawFrame(jumped){
     if(!canvas.width) return;
-    const {i,local} = chapterAt(elapsed);
-    sceneT = local;
-    // Update chapter strip
+    const {i,local}=chapterAt(elapsed);
+    sceneT=local;
     if(i!==currentChapter){
       currentChapter=i;
-      document.querySelectorAll('.chapter-item').forEach((el,j)=>{
-        el.classList.toggle('active',j===i);
-      });
+      document.querySelectorAll('.chapter-item').forEach((el,j)=>{ el.classList.toggle('active',j===i); el.setAttribute('aria-pressed',j===i); });
     }
-    // Progress bar
-    const pct=Math.min(elapsed/TOTAL,1)*100;
-    document.getElementById('vcFill').style.width=pct+'%';
-    // Time
+    let q=0; while(q+1<CUES.length && elapsed>=CUES[q+1]) q++;
+    if(q!==cue||jumped===true){ cue=q; window.dispatchEvent(new CustomEvent('sd-cue',{detail:{cue:q,playing,jumped:jumped===true}})); }
+    document.getElementById('vcFill').style.width=Math.min(elapsed/TOTAL,1)*100+'%';
     const e=Math.floor(elapsed), tot=Math.floor(TOTAL);
     document.getElementById('vcTime').textContent=
       `${Math.floor(e/60)}:${String(e%60).padStart(2,'0')} / ${Math.floor(tot/60)}:${String(tot%60).padStart(2,'0')}`;
-
-    SCENES[Math.min(i,SCENES.length-1)](local);
+    SCENES[i](still?1:local);
   }
+  function jump(e){ elapsed=Math.max(0,Math.min(TOTAL,e)); still=!playing; drawFrame(true); }
 
   // ── ANIMATION LOOP ──
   function loop(ts){
-    if(lastTs!==null){
-      const dt=(ts-lastTs)/1000;
-      elapsed=Math.min(elapsed+dt,TOTAL);
-      if(elapsed>=TOTAL){ playing=false; document.getElementById('vcPlay').textContent='↺'; }
-    }
+    if(!playing) return;
+    if(lastTs!==null) elapsed=Math.min(elapsed+(ts-lastTs)/1000,TOTAL);
     lastTs=ts;
+    if(elapsed>=TOTAL){ playing=false; setPlay('↺','Replay'); }
     drawFrame();
     if(playing) rafId=requestAnimationFrame(loop);
   }
+  function setPlay(s,l){ const b=document.getElementById('vcPlay'); b.textContent=s; b.setAttribute('aria-label',l); }
 
   // ── CONTROLS ──
   window.videoToggle=function(){
-    if(elapsed>=TOTAL){ elapsed=0; }
-    playing=!playing;
-    document.getElementById('vcPlay').textContent=playing?'⏸':'▶';
-    if(playing){ lastTs=null; rafId=requestAnimationFrame(loop); }
-    else{ cancelAnimationFrame(rafId); }
+    if(elapsed>=TOTAL) elapsed=0;
+    playing=!playing; still=false;
+    setPlay(playing?'⏸':'▶',playing?'Pause':'Play');
+    cancelAnimationFrame(rafId);
+    if(playing){ lastTs=null; drawFrame(true); rafId=requestAnimationFrame(loop); }
+    else window.dispatchEvent(new CustomEvent('sd-cue',{detail:{cue,playing,jumped:true}}));
   };
-  window.videoPrev=function(){
-    const {i}=chapterAt(elapsed);
-    elapsed=chapterStart(Math.max(0,i-1));
-    drawFrame();
-  };
-  window.videoNext=function(){
-    const {i}=chapterAt(elapsed);
-    elapsed=chapterStart(Math.min(CHAPTERS.length-1,i+1));
-    drawFrame();
-  };
+  window.videoPrev=function(){ jump(chapterStart(Math.max(0,chapterAt(elapsed).i-1))); };
+  window.videoNext=function(){ jump(chapterStart(Math.min(CHAPTERS.length-1,chapterAt(elapsed).i+1))); };
   window.videoScrub=function(e){
-    const rect=document.getElementById('vcTrack').getBoundingClientRect();
-    const pct=(e.clientX-rect.left)/rect.width;
-    elapsed=Math.max(0,Math.min(TOTAL,pct*TOTAL));
-    drawFrame();
+    const r=document.getElementById('vcTrack').getBoundingClientRect();
+    if(r.width) jump((e.clientX-r.left)/r.width*TOTAL);
   };
 
-  // Auto-play on tab open
+  // Play when the tab opens (not with reduced motion); pause when it is left
   const origShowPage=window.showPage;
   window.showPage=function(name){
     origShowPage.call(this,name);
-    if(name==='workflow' && !playing){
-      setTimeout(()=>{ resize(); videoToggle(); },100);
-    }
+    if(name==='workflow') setTimeout(()=>{ resize(); if(!playing && !calm) videoToggle(); },100);
+    else if(playing) videoToggle();
   };
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden && playing) videoToggle(); });
 
   // Init
   window.addEventListener('resize',resize);
@@ -2077,11 +1943,11 @@ loadScenario(1);
 
   const SCRIPTS = [
     "Hi! I am Alex, your SmartDesk guide. Let me show you how AI solves a real IT problem.",
-    "The problem: IT teams waste two hours daily just sorting tickets. There had to be a smarter way.",
+    "The problem: IT teams waste over two hours daily just sorting tickets. There had to be a smarter way.",
     "Step one — Ticket Intake. Employee submits a ticket. n8n captures it instantly. No manual work needed.",
     "Step two — AI Triage. Claude reads the ticket, detects urgency, classifies it, and returns a decision in three seconds.",
     "Step three — Smart Routing. n8n routes automatically. Low priority gets auto-resolved. Critical issues alert the manager on Slack.",
-    "The results: forty percent auto-resolved, triage drops from forty-five minutes to three seconds. Zero misrouted tickets."
+    "The results: forty percent auto-resolved, triage drops from forty-five minutes to three seconds. Fewer misrouted tickets."
   ];
 
   const SUBTITLES = ["Introduction","The Problem","Ticket Intake","AI Triage","Smart Routing","The Impact"];
@@ -2118,7 +1984,7 @@ loadScenario(1);
   const SKIN_D = '#E8A87A';
   const SUIT   = '#2A3F6F';
   const SUIT_D = '#1A2D52';
-  const TIE    = '#4f8aff';
+  const TIE    = '#2348E8';
   const SHIRT  = '#EEF2FF';
   const HAIR   = '#2C1810';
   const EYE_W  = '#FAFAFA';
@@ -2128,27 +1994,27 @@ loadScenario(1);
   const TOOTH  = '#F9F5F0';
   const BLUSH  = 'rgba(230,120,90,0.18)';
 
+  let CW = 0, CH = 0;
   function resizeC(){
-    const stage = document.getElementById('videoStage');
-    if(!stage) return;
-    canvas.width  = 180;
-    canvas.height = Math.min(stage.clientHeight||460, 320);
-    canvas.style.height = canvas.height + 'px';
+    CW = canvas.clientWidth; CH = canvas.clientHeight; const d = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = CW*d; canvas.height = CH*d;
   }
 
   // ── DRAW CHARACTER ──
   function drawCharacter(){
-    const W = canvas.width, H = canvas.height;
-    ctx.clearRect(0,0,W,H);
-
-    const CX = W/2;
+    if(canvas.clientWidth !== CW) resizeC();
+    if(!CW) return;
+    const k = Math.min(CW/150, CH/212);
+    ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,canvas.width,canvas.height);
+    const d = canvas.width/CW; ctx.setTransform(d*k,0,0,d*k,0,0);
+    const W = CW/k, H = CH/k, CX = W/2;
     // Breathing + excitement bob
     const breathY = Math.sin(t*0.7)*1.8;
     const bobY    = speaking ? Math.sin(t*3.5)*2.5*excite : 0;
     const tiltR   = (Math.sin(t*0.5)*(speaking?1.8:0.5) + headTilt) * Math.PI/180;
 
     ctx.save();
-    ctx.translate(CX, H*0.5 + breathY + bobY);
+    ctx.translate(CX, H - 98 + breathY + bobY);
 
     // ── BODY / SUIT ──
     drawBody(ctx, tiltR);
@@ -2243,7 +2109,7 @@ loadScenario(1);
   }
 
   function drawHead(ctx){
-    const hy = -80; // head center Y relative to body centre
+    const hy = -57; // head center Y relative to body centre
     const hr = 34;  // head radius
 
     ctx.save();
@@ -2363,7 +2229,7 @@ loadScenario(1);
     // Left lens
     ctx.beginPath();
     ctx.roundRect(-28, ey-eh, ew*2, eh*2, 5);
-    ctx.strokeStyle='rgba(79,138,255,0.8)';
+    ctx.strokeStyle='rgba(35,72,232,0.9)';
     ctx.lineWidth=2;
     ctx.stroke();
     ctx.fillStyle='rgba(79,138,255,0.06)';
@@ -2376,7 +2242,7 @@ loadScenario(1);
     // Bridge
     ctx.beginPath();
     ctx.moveTo(-2, ey); ctx.lineTo(2, ey);
-    ctx.strokeStyle='rgba(79,138,255,0.8)';
+    ctx.strokeStyle='rgba(35,72,232,0.9)';
     ctx.lineWidth=1.8;
     ctx.stroke();
     // Temple left
@@ -2660,7 +2526,7 @@ loadScenario(1);
 
   // ── ANIM LOOP ──
   function animLoop(){
-    t += 0.042;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) t += 0.042;
 
     // Mouth animation
     if(speaking){
@@ -2705,7 +2571,8 @@ loadScenario(1);
   const synth = window.speechSynthesis;
   let muted   = false;
   let volume  = 0.88;
-  let lastCh  = -1;
+  let current = 0;
+  let playingNow = false;
 
   function bestVoice(){
     const vv = synth.getVoices();
@@ -2730,107 +2597,30 @@ loadScenario(1);
     return vv.find(v => /^en/i.test(v.lang)) || vv[0] || null;
   }
 
-  // ── Continuous chained narration — no gaps, no polling ──
-  let voiceReady = false;
-  let pendingIdx = -1;
-  let stopped    = false;
 
-  // Pre-load voices as early as possible
-  function loadVoices(){
-    if(synth.getVoices().length){ voiceReady=true; if(pendingIdx>=0){ const i=pendingIdx; pendingIdx=-1; _chain(i); } }
-  }
-  speechSynthesis.addEventListener('voiceschanged', loadVoices);
-  loadVoices();
-
-  // Update bubble UI for current chapter
-  function showSlide(idx){
-    lastCh = idx;
-    bText.textContent = SCRIPTS[idx];
-    bSub.textContent  = SUBTITLES[idx]||'';
-    bSub.style.display = 'block';
-    bubble.classList.add('show');
-    // Sync canvas chapter highlight
-    document.querySelectorAll('.chapter-item').forEach((el,i)=>{
-      el.classList.toggle('active', i===idx);
-    });
-  }
-
-  // Build one utterance, chain to next on end
-  function _chain(idx){
-    if(stopped || idx >= SCRIPTS.length){ speaking=false; return; }
-    showSlide(idx);
-    speaking = true;
-    if(muted){ speaking=false; return; }
-
+  function speak(idx){
+    if(!synth || muted || !playingNow) return;
     const utt = new SpeechSynthesisUtterance(SCRIPTS[idx]);
-    utt.volume = volume;
-    utt.rate   = 1.05;   // natural pace — slightly brisk but fully clear
-    utt.pitch  = 1.0;
+    utt.volume = volume; utt.rate = 1.05; utt.pitch = 1.0;
     const v = bestVoice(); if(v) utt.voice = v;
-
     utt.onstart = () => { speaking = true; };
-    utt.onend   = () => {
-      speaking = false;
-      if(!stopped) _chain(idx + 1);   // ← instant chain, zero gap
-    };
-    utt.onerror = () => {
-      speaking = false;
-      if(!stopped) _chain(idx + 1);   // skip broken utterance, keep going
-    };
-    synth.speak(utt);
+    utt.onend = utt.onerror = () => { speaking = false; };
+    synth.speak(utt);   // queues behind the previous line if that is still being read
   }
+  function hush(){ if(synth) synth.cancel(); speaking = false; }
+  function icon(){ const b = document.getElementById('vcMute'); if(b){ b.textContent = muted ? '🔇' : '🔊'; b.setAttribute('aria-label', muted ? 'Turn narration on' : 'Turn narration off'); } }
 
-  function startNarration(fromIdx){
-    stopped = false;
-    synth.cancel();
-    if(!voiceReady){ pendingIdx = fromIdx; return; }
-    _chain(fromIdx);
-  }
-
-  function stopAll(){
-    stopped = true;
-    synth.cancel();
-    speaking = false;
-    bubble.classList.remove('show');
-  }
-
-  // Controls
-  window.videoMuteToggle = function(){
-    muted = !muted;
-    const btn = document.getElementById('vcMute');
-    if(btn) btn.textContent = muted ? '🔇' : '🔊';
-    if(muted){ synth.cancel(); speaking=false; }
-    else startNarration(lastCh >= 0 ? lastCh : 0);
-  };
+  window.addEventListener('sd-cue', e => {
+    const d = e.detail; current = d.cue; playingNow = d.playing;
+    bText.textContent = SCRIPTS[current]; bSub.textContent = SUBTITLES[current] || '';
+    if(d.jumped) hush();
+    speak(current);
+  });
+  window.videoMuteToggle = function(){ muted = !muted; icon(); hush(); speak(current); };
   window.videoSetVolume = function(val){
-    volume = val/100; muted = volume < 0.01;
-    const btn = document.getElementById('vcMute');
-    if(btn) btn.textContent = muted ? '🔇' : '🔊';
-    if(muted){ synth.cancel(); speaking=false; }
+    const was = muted; volume = val/100; muted = volume < 0.01; icon();
+    if(muted) hush(); else if(was) speak(current);
   };
-
-  const _vt = window.videoToggle;
-  window.videoToggle = function(){
-    _vt.call(this);
-    const b = document.getElementById('vcPlay');
-    if(b && (b.textContent==='▶' || b.textContent==='↺')) stopAll();
-  };
-
-  const _sp = window.showPage;
-  window.showPage = function(name){
-    _sp.call(this, name);
-    if(name === 'workflow'){
-      stopAll();
-      lastCh = -1;
-      resizeC();
-      // Start immediately — 200ms just to let the tab render
-      setTimeout(()=> startNarration(0), 200);
-    } else {
-      stopAll();
-    }
-  };
-
-  document.addEventListener('visibilitychange', ()=>{ if(document.hidden) stopAll(); });
   window.addEventListener('resize', resizeC);
 
   resizeC();
@@ -2838,6 +2628,6 @@ loadScenario(1);
 })();
 
 </script>
-  <script src="/ticker-banners.js" defer></script>
+  <script src="/ticker-banners.js?v=5" defer></script>
 </body>
 </html>

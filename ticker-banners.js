@@ -1,5 +1,6 @@
 /*! SD Advisory — top & bottom running banners. Drop-in, no dependencies. */
 (function () {
+  try { if (window.frameElement) return; } catch (e) { /* embedded elsewhere */ }
   if (window.__sdTickers) return; window.__sdTickers = true;
 
   var CONFIG = {
@@ -17,27 +18,27 @@
       { text: "Transformation & Delivery Leadership", href: "/transformation-delivery.html" },
       { text: "AI Resilience by Design", href: "/ai-resilience-by-design.html" },
       { text: "ITIL Expert · PRINCE2 Practitioner · AWS Solutions Architect" },
-      { text: "20+ years of enterprise IT service delivery" }
+      { text: "Proven in live enterprise IT operations" }
     ]
   };
 
   var css = [
-    ":root{--sdt-bg:#0B1220;--sdt-fg:#E6EDF7;--sdt-mute:#9FB0C8;--sdt-cyan:#22D3EE;--sdt-h:36px}",
-    ".sdt{position:relative;display:flex;align-items:center;height:var(--sdt-h);overflow:hidden;background:var(--sdt-bg);color:var(--sdt-fg);font:600 12px/1 Manrope,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.05em;text-transform:uppercase;z-index:9998}",
-    ".sdt--top{border-bottom:1px solid rgba(59,130,246,.35)}",
-    ".sdt--bottom{position:fixed;left:0;right:0;bottom:0;border-top:1px solid rgba(59,130,246,.35);padding-right:40px}",
+    ":root{--sdt-bg:#FFFFFF;--sdt-fg:#0F1F47;--sdt-mute:#4A587E;--sdt-cyan:#8FE6E1;--sdt-h:36px}",
+    ".sdt{position:relative;display:flex;align-items:center;height:var(--sdt-h);overflow:hidden;background:var(--sdt-bg);color:var(--sdt-fg);font:650 13px/1 Manrope,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;z-index:9998}",
+    ".sdt--top{--sdt-bg:#2348E8;--sdt-fg:#FFFFFF}.sdt--bottom{--sdt-cyan:#10A9A4}",
+    ".sdt--bottom{position:fixed;left:0;right:0;bottom:0;border-top:1px solid rgba(15,31,71,.12);padding-right:40px}",
     ".sdt__track{display:flex;flex:none;white-space:nowrap;will-change:transform;animation:sdt-scroll var(--sdt-dur,40s) linear infinite}",
     ".sdt--bottom .sdt__track{animation-direction:reverse}",
     ".sdt:hover .sdt__track{animation-play-state:paused}",
     ".sdt__item{display:inline-flex;align-items:center;padding:0 22px;color:var(--sdt-fg);text-decoration:none}",
     ".sdt__item::after{content:'';width:5px;height:5px;margin-left:44px;border-radius:50%;background:var(--sdt-cyan);opacity:.85}",
-    ".sdt--top a.sdt__item{color:var(--sdt-cyan)}",
+    ".sdt--top a.sdt__item{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.55)}",
     ".sdt--bottom .sdt__item{color:var(--sdt-mute)}",
-    "a.sdt__item:hover{color:#fff;text-decoration:underline}",
+    ".sdt--bottom a.sdt__item:hover{color:#2348E8;text-decoration:underline}",
     ".sdt__close{position:absolute;right:0;top:0;height:100%;width:40px;border:0;background:linear-gradient(90deg,transparent,var(--sdt-bg) 35%);color:var(--sdt-mute);font-size:18px;cursor:pointer}",
-    ".sdt__close:hover{color:#fff}",
+    ".sdt__close:hover{color:#2348E8}",
     "@keyframes sdt-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}",
-    "@media (max-width:600px){:root{--sdt-h:32px}.sdt{font-size:11px}.sdt__item{padding:0 14px}.sdt__item::after{margin-left:28px}}",
+    "@media (max-width:600px){:root{--sdt-h:32px}.sdt{font-size:12px}.sdt__item{padding:0 14px}.sdt__item::after{margin-left:28px}}",
     "@media (prefers-reduced-motion:reduce){.sdt__track{animation:none}.sdt{overflow-x:auto}}",
     "@media print{.sdt{display:none!important}}"
   ].join("");

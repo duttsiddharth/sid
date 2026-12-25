@@ -42,8 +42,8 @@
       "id": "https://www.sdadvisory.in/insights/why-aiops-is-not-just-another-buzzword.html",
       "url": "https://www.sdadvisory.in/insights/why-aiops-is-not-just-another-buzzword.html",
       "title": "Why AIOps is Not Just Another Buzzword",
-      "summary": "After two decades in IT operations, I've watched trends come and go. AIOps is different. When implemented correctly — with real telemetry, real workflows, and real ITIL alignment — it doesn't just monitor your infrastructure. It anticipates failure, auto-routes incidents, and learns from every resolution.",
-      "content_text": "After two decades in IT operations, I've watched trends come and go. AIOps is different. When implemented correctly — with real telemetry, real workflows, and real ITIL alignment — it doesn't just monitor your infrastructure. It anticipates failure, auto-routes incidents, and learns from every resolution.",
+      "summary": "Running IT operations, I've watched trends come and go. AIOps is different. When implemented correctly — with real telemetry, real workflows, and real ITIL alignment — it doesn't just monitor your infrastructure. It anticipates failure, auto-routes incidents, and learns from every resolution.",
+      "content_text": "Running IT operations, I've watched trends come and go. AIOps is different. When implemented correctly — with real telemetry, real workflows, and real ITIL alignment — it doesn't just monitor your infrastructure. It anticipates failure, auto-routes incidents, and learns from every resolution.",
       "date_published": "2026-06-01T09:00:00Z",
       "tags": [
         "Intelligent IT Operations"
