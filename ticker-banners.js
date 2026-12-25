@@ -31,7 +31,7 @@
     ".sdt__track{display:flex;flex:none;white-space:nowrap;will-change:transform;animation:sdt-scroll var(--sdt-dur,40s) linear infinite}",
     ".sdt--bottom .sdt__track{animation-direction:reverse}",
     ".sdt:hover .sdt__track{animation-play-state:paused}",
-    ".sdt__item{display:inline-flex;align-items:center;padding:0 22px;color:var(--sdt-fg);text-decoration:none}",
+    ".sdt__item{display:inline-flex;align-items:center;min-height:26px;padding:0 22px;color:var(--sdt-fg);text-decoration:none}",
     ".sdt__item::after{content:'';width:5px;height:5px;margin-left:44px;border-radius:50%;background:var(--sdt-cyan);opacity:.85}",
     ".sdt--top a.sdt__item{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.55)}",
     ".sdt--bottom .sdt__item{color:var(--sdt-mute)}",

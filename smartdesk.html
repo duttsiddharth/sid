@@ -8,8 +8,12 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SmartDesk — AI IT Support Triage (Simulation) | SD Advisory</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Try the SmartDesk simulation: submit a sample IT ticket and see how AI triage classifies, prioritises and routes it.">
+<link rel="canonical" href="https://www.sdadvisory.in/smartdesk.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <style>
+@font-face{font-family:'Manrope';src:url('fonts/manrope-latin.woff2') format('woff2');font-weight:200 800;font-display:swap}
+.nav-brand{text-decoration:none;color:inherit}.nav-brand img{display:block}.sim-note a{color:#2348E8;font-weight:650;white-space:nowrap}
 :root {
   --bg: #F5F8FF;
   --bg2: #FFFFFF;
@@ -31,8 +35,8 @@
   --blue-bg: rgba(35,72,232,0.09);
   --radius: 12px;
   --radius-sm: 8px;
-  --mono: 'DM Mono', monospace;
-  --sans: 'DM Sans', sans-serif;
+  --mono: ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace;
+  --sans: 'Manrope', sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -612,7 +616,7 @@ textarea { resize: vertical; min-height: 120px; }
   font-size: 12px;
   line-height: 1.6;
   color: #0F1F47;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Manrope', sans-serif;
   box-shadow: 0 8px 32px rgba(15,31,71,0.45);
   z-index: 11;
   opacity: 0;
@@ -793,11 +797,8 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
 </div>
 
 <!-- NAV -->
-<nav>
-  <div class="nav-brand">
-    <div class="nav-logo">SD</div>
-    SmartDesk
-  </div>
+<nav aria-label="SmartDesk">
+  <a class="nav-brand" href="index.html" aria-label="SmartDesk, back to SD Advisory"><img src="logo-mark.svg?v=2" width="32" height="32" alt="">SmartDesk</a>
   <div class="nav-tabs">
     <button class="nav-tab active" onclick="showPage('submit')">Submit Ticket</button>
     <button class="nav-tab" onclick="showPage('queue')">
@@ -807,7 +808,8 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
     <button class="nav-tab" onclick="showPage('workflow')">How It Works</button>
   </div>
 </nav>
-<div class="sim-note" role="note"><b>Simulation</b><span>This demo runs on preset rules in your browser to show the SmartDesk workflow. It does not call a live AI model, and it sends no emails or alerts.</span></div>
+<div class="sim-note" role="note"><b>Simulation</b><span>This demo runs on preset rules in your browser to show the SmartDesk workflow. It does not call a live AI model, and it sends no emails or alerts. <a href="case-study-smartdesk.html">Read the case study</a></span></div>
+<main>
 
 <!-- PAGE: SUBMIT TICKET -->
 <div class="page active" id="page-submit">
@@ -822,11 +824,11 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
         <div class="card-title">Ticket Details</div>
         <div class="form-grid">
           <div class="form-group">
-            <label>Your Name</label>
+            <label for="userName">Your Name</label>
             <input type="text" id="userName" placeholder="e.g. Rahul Mehta" value="Rahul Mehta">
           </div>
           <div class="form-group">
-            <label>Department</label>
+            <label for="userDept">Department</label>
             <select id="userDept">
               <option>Engineering</option>
               <option>Sales</option>
@@ -837,15 +839,15 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
             </select>
           </div>
           <div class="form-group full">
-            <label>Issue Title</label>
+            <label for="ticketTitle">Issue Title</label>
             <input type="text" id="ticketTitle" placeholder="Brief description of the problem">
           </div>
           <div class="form-group full">
-            <label>Describe the problem in detail</label>
+            <label for="ticketBody">Describe the problem in detail</label>
             <textarea id="ticketBody" placeholder="What happened? When did it start? What were you doing? Any error messages?"></textarea>
           </div>
           <div class="form-group">
-            <label>Category (optional)</label>
+            <label for="ticketCategory">Category (optional)</label>
             <select id="ticketCategory">
               <option value="">Detect automatically</option>
               <option>Network / Connectivity</option>
@@ -857,7 +859,7 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
             </select>
           </div>
           <div class="form-group">
-            <label>Urgency (your perception)</label>
+            <label for="ticketUrgency">Urgency (your perception)</label>
             <select id="ticketUrgency">
               <option>Low — whenever possible</option>
               <option>Medium — today if possible</option>
@@ -1186,6 +1188,7 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
   </div>
 </div>
 
+</main>
 <script>
 // ═══════════════════════════════════════════════
 // DATA & STATE
@@ -1234,30 +1237,32 @@ function triageTicket(title, body, urgency) {
   
   // Category detection
   let category = 'Other';
-  if (/vpn|network|internet|wifi|wi-fi|connect|bandwidth|firewall|dns|ip/.test(text)) category = 'Network';
+  if (/vpn|network|internet|wifi|wi-fi|connect|bandwidth|firewall|\bdns\b|\bip\b/.test(text)) category = 'Network';
+  else if (/kernel panic|server (is |has )?(down|crash)/.test(text)) category = 'Hardware';
   else if (/password|login|access|permission|account|locked|auth|credential/.test(text)) category = 'Access';
-  else if (/laptop|computer|hardware|printer|monitor|keyboard|mouse|battery|screen|ram|disk|ssd/.test(text)) category = 'Hardware';
-  else if (/excel|word|software|app|application|install|crash|error|slow|program|teams|zoom|outlook/.test(text)) category = 'Software';
+  else if (/laptop|computer|hardware|printer|monitor|keyboard|mouse|battery|screen|\bram\b|\bdisk\b|\bssd\b/.test(text)) category = 'Hardware';
+  else if (/excel|\bword\b|software|\bapp\b|application|install|crash|error|slow|program|teams|zoom|outlook/.test(text)) category = 'Software';
   else if (/email|mail|outlook|inbox|smtp|calendar|meeting/.test(text)) category = 'Email';
 
   // Priority scoring
   let priorityScore = 0;
-  if (/critical|down|outage|crash|production|all users|everyone|urgent|emergency|data loss/.test(text)) priorityScore += 3;
+  if (/critical|\bdown\b|outage|crash|production|all users|everyone|urgent|emergency|data loss/.test(text)) priorityScore += 3;
   if (/demo|client|meeting|deadline|release|30 minutes|hour|today/.test(text)) priorityScore += 2;
   if (/slow|freezing|intermittent|sometimes/.test(text)) priorityScore += 1;
-  if (/50|100|all team|entire company/.test(text)) priorityScore += 2;
+  if (/\b(50|100)\+? (users|people|staff)|all team|entire company/.test(text)) priorityScore += 2;
   if (urgency.includes('Critical')) priorityScore += 3;
   if (urgency.includes('High')) priorityScore += 2;
   if (urgency.includes('Medium')) priorityScore += 1;
 
   let priority = 'Low';
-  if (priorityScore >= 6) priority = 'Critical';
+  const wide = /outage|production|all users|everyone|data loss|entire company|\b\d{2,}\+? (users|people|staff)/.test(text);
+  if (priorityScore >= 6 && (wide || urgency.includes('Critical'))) priority = 'Critical';
   else if (priorityScore >= 4) priority = 'High';
   else if (priorityScore >= 2) priority = 'Medium';
 
   // Route determination
   let route = 'L1';
-  const autoKeywords = /password reset|password expired|simple reset|excel file|file format|basic/;
+  const autoKeywords = /password reset|password expired|simple reset|excel file|file format/;
   if (priority === 'Critical' || /outage|production down|all users/.test(text)) route = 'Escalate';
   else if (priority === 'High') route = 'L2';
   else if (priority === 'Low' || autoKeywords.test(text)) route = 'Auto-Resolve';
@@ -1686,7 +1691,7 @@ loadScenario(1);
   }
   // text that shrinks to fit maxW, never below 11px
   function txt(s,x,y,size,color,align,weight,maxW,mono){
-    const fam=mono?"'DM Mono',monospace":"'DM Sans',sans-serif";
+    const fam=mono?"ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace":"'Manrope',sans-serif";
     let z=size; ctx.font=`${weight||400} ${z}px ${fam}`;
     while(maxW && z>11 && ctx.measureText(s).width>maxW){ z-=0.5; ctx.font=`${weight||400} ${z}px ${fam}`; }
     ctx.fillStyle=color||INK; ctx.textAlign=align||'left'; ctx.textBaseline='middle';
@@ -2646,6 +2651,6 @@ loadScenario(1);
 })();
 
 </script>
-  <script src="/ticker-banners.js?v=6" defer></script>
+  <script src="/ticker-banners.js?v=7" defer></script>
 </body>
 </html>
