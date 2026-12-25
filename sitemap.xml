@@ -61,6 +61,18 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sdadvisory.in/dpdp-readiness-check.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.sdadvisory.in/starter-offers.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.sdadvisory.in/servicenow-automation.html</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>

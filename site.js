@@ -225,3 +225,41 @@
     });
   });
 })();
+
+/* ---------------- Enquiries: where they came from, and quote requests ----------------
+   Notes the page, the first page of the visit and the site or campaign link that led here. It stays in this tab and is sent only with a form. */
+(function () {
+  'use strict';
+  var here = location.pathname.replace(/^.*\/(?=[^\/]*$)/, '/') || '/', K = 'sd-visit', v = null;
+  try { v = JSON.parse(sessionStorage.getItem(K)); } catch (e) { /* storage off */ }
+  var ref = null; try { ref = document.referrer ? new URL(document.referrer) : null; } catch (e) { /* none */ }
+  if (!v || typeof v !== 'object') {
+    var q = new URLSearchParams(location.search), utm = ['source', 'medium', 'campaign'].map(function (k) { return (q.get('utm_' + k) || '').slice(0, 60); }).filter(Boolean).join(' / ');
+    v = { first: here, from: ref && ref.host !== location.host ? ref.hostname : 'Direct or unknown', utm: utm };
+    try { sessionStorage.setItem(K, JSON.stringify(v)); } catch (e) { /* storage off */ }
+  }
+  document.querySelectorAll('form[action*="formspree.io"]').forEach(function (f) {
+    function tag(n, val) { if (!val) return; var i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = String(val).slice(0, 200); f.appendChild(i); }
+    tag('Sent from page', here); tag('Previous page', ref && ref.host === location.host ? ref.pathname : ''); tag('First page of visit', v.first); tag('Came from', v.from); tag('Campaign', v.utm);
+  });
+
+  var form = document.querySelector('#send form'); if (!form) return;
+  var OFFERS = {
+    'dpdp-gap-review': ['Quote: DPDP Gap Review for AI', 'Which AI tools do you use, what personal data do they handle, and when do you need this done?'],
+    'service-desk-ai-audit': ['Quote: Service Desk AI Audit', 'Roughly how many tickets do you handle a month, in which ITSM tool, and what takes the most time?'],
+    'ai-resilience-check': ['Quote: AI Resilience Check', 'Which workflow relies on AI today, and what happens when the AI is unavailable?'],
+    'not-sure': ['Quote: not sure which offer', 'What are you trying to solve, and where are you today?']
+  };
+  var o = OFFERS[new URLSearchParams(location.search).get('offer')], sel = form.querySelector('select'), msg = form.querySelector('textarea'), sub = form.querySelector('[name="_subject"]'), btn = form.querySelector('button[type="submit"]'), head = document.querySelector('#send h2'), base = [sub.value, msg.placeholder, btn.textContent, head.textContent];
+  if (o) sel.value = o[0];
+  function sync() {
+    var k = Object.keys(OFFERS).filter(function (x) { return OFFERS[x][0] === sel.value; })[0], c = k && OFFERS[k];
+    head.textContent = c ? 'Request a quote' : base[3]; msg.placeholder = c ? c[1] : base[1]; btn.textContent = c ? 'Request Quote \u2192' : base[2]; sub.value = c ? 'Quote request: ' + c[0].replace('Quote: ', '') : base[0];
+  }
+  sel.addEventListener('change', sync); sync();
+  var res = null; try { res = sessionStorage.getItem('sd-dpdp'); } catch (e) { /* storage off */ }
+  if (res) {
+    var l = document.createElement('label'), c = document.createElement('input'); l.className = 'c-attach'; c.type = 'checkbox'; c.name = 'DPDP check result'; c.value = res; c.checked = true;
+    l.appendChild(c); l.appendChild(document.createTextNode(' Include my DPDP check result: ' + res.split('.')[0])); btn.parentNode.insertBefore(l, btn);
+  }
+})();

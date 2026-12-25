@@ -9,6 +9,7 @@
       { text: "Enterprise AI Transformation for IT Operations" },
       { text: "Built for CIOs, CTOs, IT Operations, ITSM & GCC leaders" },
       { text: "Assess Your AI Readiness", href: "/assessment.html" },
+      { text: "Take the Free DPDP Check", href: "/dpdp-readiness-check.html" },
       { text: "Book a Consultation", href: "https://calendly.com/dutt-siddharth/free-30-min-consultation", external: true }
     ],
     bottom: [
