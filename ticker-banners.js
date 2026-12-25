@@ -13,6 +13,7 @@
     ],
     bottom: [
       { text: "AI Transformation Advisory", href: "/ai-transformation-advisory.html" },
+      { text: "DPDP Compliance for AI", href: "/dpdp-ai-compliance.html" },
       { text: "Intelligent IT Operations", href: "/intelligent-it-operations.html" },
       { text: "AI & ITSM Accelerators", href: "/accelerators.html" },
       { text: "Transformation & Delivery Leadership", href: "/transformation-delivery.html" },
