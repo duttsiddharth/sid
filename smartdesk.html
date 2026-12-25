@@ -781,6 +781,14 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
 @media (max-width:380px){.page table{display:block;overflow-x:auto}}
 #vcMusic{display:grid;place-items:center;color:var(--accent)}#vcMusic svg{width:20px;height:20px;fill:currentColor}#vcMusic.is-off{color:var(--text2)}#vcMusic:not(.is-off) .i-slash{display:none}
 @media (max-width:480px){#vcVolume{display:none}}
+:root{--radius:22px;--radius-sm:14px;--border:rgba(15,31,71,.08)}
+.card,.stat-card{border-color:rgba(15,31,71,.045);box-shadow:0 1px 2px rgba(15,31,71,.035),0 18px 44px -26px rgba(15,31,71,.2)}
+body{background-image:none}
+.nav-tab{border-radius:999px}.btn{border-radius:999px}.sim-note{border-radius:20px}
+.nav-tab{transition:color .25s ease-out,background-color .25s ease-out}
+.page.active{animation:pageIn .4s cubic-bezier(.22,1,.36,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.page.active{animation:none}.nav-tab{transition:none}}
 </style>
 <meta property="og:image" content="https://www.sdadvisory.in/og-image.jpg">
 <meta property="og:image:width" content="1200">

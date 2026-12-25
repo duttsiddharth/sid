@@ -105,12 +105,23 @@
       return b;
     });
 
+    var ink = document.createElement('span'); ink.className = 'tab-ink'; ink.setAttribute('aria-hidden', 'true'); list.appendChild(ink); root.classList.add('has-ink');
+    var cur = -1, calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function mark() { // the white pill sits behind the active tab
+      var t = tabs[cur]; if (!t || !t.offsetWidth) return;
+      ink.style.width = t.offsetWidth + 'px'; ink.style.transform = 'translateX(' + t.offsetLeft + 'px)';
+    }
     function select(i, focusTab, scroll, quiet) {
+      var from = cur; cur = i; if (!quiet) ink.classList.add('is-live');
       panels.forEach(function (p, k) {
         var on = k === i; p.hidden = !on;
         tabs[k].setAttribute('aria-selected', on ? 'true' : 'false'); tabs[k].tabIndex = on ? 0 : -1;
         tabs[k].classList.toggle('is-active', on);
       });
+      mark();
+      if (!quiet && from !== i) {
+        var np = panels[i]; np.style.setProperty('--tx', (i > from ? 22 : -22) + 'px'); np.classList.remove('tab-in'); void np.offsetWidth; np.classList.add('tab-in');
+      }
       if (focusTab) tabs[i].focus({ preventScroll: true });
       if (!inline && !quiet) { try { history.replaceState(null, '', '#' + panels[i].id); } catch (e) { /* file:// */ } }
       if (scroll && !inline) { // keep the new panel's first line just below the sticky tab bar
@@ -118,7 +129,7 @@
         var pt = panels[i].getBoundingClientRect().top;
         if (pt < barBottom + 4) window.scrollTo({ top: window.pageYOffset + pt - barBottom - 4, behavior: 'auto' });
       }
-      if (list.scrollWidth > list.clientWidth) list.scrollLeft = Math.max(0, tabs[i].offsetLeft - 24); // keep active tab in view on small screens
+      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: Math.max(0, tabs[i].offsetLeft - 24), behavior: quiet || calm ? 'auto' : 'smooth' }); // keep active tab in view on small screens
     }
     tabs.forEach(function (b, i) {
       b.addEventListener('click', function () { select(i, false, true); });
@@ -132,6 +143,9 @@
     });
     root.classList.add('tabs-ready');
     select(0, false, false, true);
+    panels.forEach(function (p) { p.addEventListener('animationend', function (e) { if (e.target === p) p.classList.remove('tab-in'); }); });
+    function reset() { ink.classList.remove('is-live'); mark(); }
+    window.addEventListener('resize', reset); if (document.fonts && document.fonts.ready) document.fonts.ready.then(reset);
     tabGroups.push({ root: root, panels: panels, select: select, inline: inline });
   });
 

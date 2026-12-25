@@ -118,13 +118,29 @@
   /* ---------- header menus: click or hover opens, arrows and Escape work, expands in place on phones ---------- */
   (function () {
     var items = arr(document.querySelectorAll('nav[aria-label="Primary"] .nav-item')); if (!items.length) return;
-    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches, desk = function () { return window.innerWidth > 1080; };
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches, desk = function () { return window.innerWidth > 1080; };
     function links(it) { return arr(it.querySelectorAll('.nav-drop a')); }
-    function shut(it) { it.classList.remove('is-open'); it._pin = false; it._top.setAttribute('aria-expanded', 'false'); }
+    var nav = items[0].closest('nav'), sheet = document.createElement('span'); sheet.className = 'nav-sheet'; sheet.setAttribute('aria-hidden', 'true'); nav.insertBefore(sheet, nav.firstChild); nav.classList.add('has-sheet');
+    function current() { return items.filter(function (o) { return o.classList.contains('is-open'); })[0]; }
+    function hold(el, fn) { el.style.transition = 'none'; fn(); void el.offsetWidth; el.style.transition = ''; }   // apply a start position without animating to it
+    function lay() {   // sheet follows the open panel; from closed it appears in place, from another tab it glides
+      var it = current(); if (!it || !desk()) { sheet.classList.remove('is-on'); return; }
+      var d = it._drop, n = nav.getBoundingClientRect(), r = it.getBoundingClientRect();
+      function put() { sheet.style.width = d.offsetWidth + 'px'; sheet.style.height = d.offsetHeight + 'px'; sheet.style.transform = 'translate(' + (r.left - n.left + d.offsetLeft) + 'px,' + (r.top - n.top + d.offsetTop) + 'px)'; }
+      if (!sheet.classList.contains('is-on') && +getComputedStyle(sheet).opacity < .05) hold(sheet, put); else put();
+      sheet.classList.add('is-on');
+    }
+    function drop(it, x) { it._drop.style.setProperty('--from', x + 'px'); it._drop.style.setProperty('--rise', x ? '0px' : '-8px'); it._drop.style.setProperty('--out', x ? '.045s' : '.14s'); it._drop.style.setProperty('--in', x ? '.09s' : '.04s'); }   // when gliding, old text clears before the sheet moves away
+    function close(it) { it.classList.remove('is-open'); it._pin = false; it._top.setAttribute('aria-expanded', 'false'); }
+    function shut(it) { if (it.classList.contains('is-open')) drop(it, 0); close(it); lay(); }
     function open(it, pin) {
-      items.forEach(function (o) { if (o !== it) shut(o); }); it.classList.add('is-open'); if (pin) it._pin = true; it._top.setAttribute('aria-expanded', 'true');
-      if (!desk()) return; var d = it._drop; d.style.setProperty('--dx', '0px'); var r = d.getBoundingClientRect(), lim = document.documentElement.clientWidth - 16;   // keep the panel on screen
-      d.style.setProperty('--dx', (r.right > lim ? Math.round(lim - r.right) : 0) + 'px');
+      var was = current(), dir = was && was !== it && desk() ? (items.indexOf(it) > items.indexOf(was) ? 1 : -1) : 0, d = it._drop;
+      if (was !== it) {
+        if (was) { drop(was, -18 * dir); close(was); }
+        if (desk()) hold(d, function () { drop(it, 26 * dir); d.style.setProperty('--dx', '0px'); var over = it.getBoundingClientRect().left + d.offsetLeft + d.offsetWidth - (document.documentElement.clientWidth - 16); if (over > 0) d.style.setProperty('--dx', -Math.round(over) + 'px'); });   // keep the panel on screen
+      }
+      it.classList.add('is-open'); if (pin) it._pin = true; it._top.setAttribute('aria-expanded', 'true'); lay();
+      if (!desk() && was !== it) setTimeout(function () { if (it.classList.contains('is-open')) it._top.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); }, 400);
     }
     items.forEach(function (it) {
       var top = it._top = it.querySelector('.nav-top'), d = it._drop = it.querySelector('.nav-drop'), tm;
@@ -135,13 +151,16 @@
       d.addEventListener('click', function (e) { if (e.target.closest('a')) shut(it); });
       it.addEventListener('focusout', function (e) { if (desk() && e.relatedTarget && !it.contains(e.relatedTarget)) shut(it); });
       if (fine) {
-        it.addEventListener('mouseenter', function () { if (!desk()) return; clearTimeout(tm); tm = setTimeout(function () { if (!it.classList.contains('is-open')) open(it, false); }, 90); });
-        it.addEventListener('mouseleave', function () { if (!desk()) return; clearTimeout(tm); tm = setTimeout(function () { shut(it); }, 240); });
+        it.addEventListener('mouseenter', function (e) {
+          if (!desk()) return; clearTimeout(tm); var toPanel = e.movementY > Math.abs(e.movementX) * .5;   // heading down into the open panel, not across to this tab
+          tm = setTimeout(function () { if (!it.classList.contains('is-open')) open(it, false); }, current() ? (toPanel ? 280 : 40) : 90);
+        });
+        it.addEventListener('mouseleave', function () { if (!desk()) return; clearTimeout(tm); tm = setTimeout(function () { shut(it); }, 280); });
       }
     });
     document.addEventListener('click', function (e) { if (desk() && !e.target.closest('.nav-item')) items.forEach(shut); });
     document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; items.forEach(function (it) { if (it.classList.contains('is-open')) { var had = it.contains(document.activeElement); shut(it); if (had) it._top.focus(); } }); });
-    var was = desk(); window.addEventListener('resize', function () { if (desk() !== was) { was = desk(); items.forEach(shut); } });
+    var was = desk(); window.addEventListener('resize', function () { if (desk() !== was) { was = desk(); items.forEach(shut); } else lay(); });
   })();
 
   /* ---------- music: off until asked for, nothing downloads before that, carries on across pages in this visit ---------- */

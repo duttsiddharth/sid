@@ -645,8 +645,9 @@ section.content[id]{scroll-margin-top:calc(60px + var(--land) - 6rem - clamp(3.5
 .nav-item{position:relative}
 nav .nav-links a:not(.nav-cta):hover{color:var(--accent)}
 nav .nav-links .nav-top{display:inline-flex;align-items:center;gap:.42rem;cursor:pointer}
-.nav-top::before{content:'';order:2;width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);transition:transform .16s,margin .16s;opacity:.75}
-.nav-item.is-open .nav-top::before{transform:rotate(225deg);margin-top:3px}
+:root{--glide:cubic-bezier(.22,1,.36,1)}
+.nav-top::before{content:'';order:2;width:6px;height:6px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-1.5px) rotate(45deg);transition:transform .32s var(--glide);opacity:.75}
+.nav-item.is-open .nav-top::before{transform:translateY(2px) rotate(225deg)}
 nav .nav-links .nav-item.is-open .nav-top{color:var(--accent)}
 nav .nav-links .nav-item.is-current .nav-top::after{transform:scaleX(1)}
 .nav-drop em{margin-left:.5rem;padding:.12rem .5rem;border-radius:99px;background:#DDF4F2;color:#0A6E6B;font-style:normal;font-size:.72rem;font-weight:700}
@@ -654,12 +655,17 @@ nav .nav-links .nav-drop a::after{display:none}
 .nav-drop ul{list-style:none;margin:0;padding:0}.nav-drop li{margin:0}.nav-drop p{margin:0}
 @media (min-width:1081px){
   .nav-item::after{content:'';position:absolute;left:-10px;right:-10px;top:100%;height:18px;display:none}.nav-item.is-open::after{display:block}
-  .nav-drop{--dx:0px;position:absolute;top:calc(100% + 12px);left:-18px;width:300px;padding:10px;border-radius:20px;background:#fff;border:1px solid rgba(15,31,71,.1);box-shadow:0 26px 60px -22px rgba(15,31,71,.38);opacity:0;visibility:hidden;transform:translate(var(--dx),-6px);transition:opacity .15s,transform .15s,visibility 0s .15s;z-index:5}
-  .nav-item.is-open .nav-drop,html:not(.js) .nav-item:hover .nav-drop,html:not(.js) .nav-item:focus-within .nav-drop{opacity:1;visibility:visible;transform:translate(var(--dx),0);transition:opacity .15s,transform .15s}
+  /* one white sheet sits behind all six panels and glides from tab to tab; the panels only fade their text */
+  .nav-drop,.nav-sheet{border-radius:22px;background:#fff;border:1px solid rgba(15,31,71,.07);box-shadow:0 26px 60px -22px rgba(15,31,71,.34),0 4px 14px -6px rgba(15,31,71,.08)}
+  .nav-drop{position:absolute;top:calc(100% + 12px);left:-18px;margin-left:var(--dx,0px);width:300px;padding:10px;opacity:0;visibility:hidden;transform:translate(var(--from,0px),var(--rise,-8px));transition:opacity var(--out,.14s) ease-out,transform .24s var(--glide),visibility 0s .24s;z-index:5}
+  .nav-item.is-open .nav-drop,html:not(.js) .nav-item:hover .nav-drop,html:not(.js) .nav-item:focus-within .nav-drop{opacity:1;visibility:visible;transform:none;transition:opacity .24s ease-out var(--in,.04s),transform .38s var(--glide)}
+  .nav-sheet{position:absolute;left:0;top:0;width:300px;height:200px;pointer-events:none;opacity:0;translate:0 -8px;transition:opacity .18s ease-out,translate .24s var(--glide),transform .38s var(--glide),width .38s var(--glide),height .38s var(--glide);z-index:4}
+  .nav-sheet.is-on{opacity:1;translate:0 0;transition-duration:.2s,.38s,.38s,.38s,.38s}
+  .has-sheet .nav-drop{background:none;border-color:transparent;box-shadow:none}
   .nav-drop.wide{width:min(880px,calc(100vw - 48px))}
   .nav-drop.wide .nd-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
   .nd-group>p{padding:8px 12px 4px;font-size:.84rem;font-weight:750;color:#0A6E6B}
-  nav .nav-links .nav-drop a{display:block;padding:9px 12px;border-radius:12px;white-space:normal;font-size:.93rem;color:var(--ink);transition:background .12s}
+  nav .nav-links .nav-drop a{display:block;padding:9px 12px;border-radius:12px;white-space:normal;font-size:.93rem;color:var(--ink);transition:background .2s ease-out,color .2s ease-out}
   nav .nav-links .nav-drop a:hover,nav .nav-links .nav-drop a:focus-visible{background:var(--sky);color:var(--ink)}
   nav .nav-links .nav-drop a[aria-current="page"]{background:#F0F5FF;color:var(--accent)}
   .nav-drop b{display:block;font-weight:700;line-height:1.3}
@@ -671,8 +677,13 @@ nav .nav-links .nav-drop a::after{display:none}
 @media (max-width:1080px){
   nav .nav-links .nav-top{display:flex;justify-content:space-between}
   .nav-top::before{width:8px;height:8px;margin-right:6px}
-  .nav-drop{display:none;padding:.3rem 0 .9rem;border-bottom:1px solid rgba(15,31,71,.09)}
-  .nav-item.is-open .nav-drop{display:block}
+  .nav-sheet{display:none}
+  html.js nav .nav-links{display:flex;visibility:hidden;opacity:0;transform:translateY(-10px);animation:none;transition:opacity .18s ease-out,transform .26s var(--glide),visibility 0s .26s}
+  html.js nav .nav-links.open{visibility:visible;opacity:1;transform:none;animation:none;transition:opacity .24s ease-out,transform .36s var(--glide)}
+  .nav-drop{display:grid;grid-template-rows:0fr;visibility:hidden;border-bottom:1px solid transparent;transition:grid-template-rows .34s var(--glide),visibility 0s .34s,border-color .3s}
+  .nav-item.is-open .nav-drop{grid-template-rows:1fr;visibility:inherit;border-bottom-color:rgba(15,31,71,.09);transition:grid-template-rows .38s var(--glide),border-color .3s}
+  .nd-in{min-height:0;overflow:hidden;opacity:0;transition:opacity .2s ease-out}.nav-item.is-open .nd-in{opacity:1;transition:opacity .3s ease-out .05s}
+  .nd-in::before{content:'';display:block;height:.3rem}.nd-in::after{content:'';display:block;height:.9rem}
   nav .nav-links .nav-item.is-open .nav-top{border-bottom-color:transparent}
   .nd-group>p{padding:.75rem 14px .15rem;font-size:.84rem;font-weight:750;color:#0A6E6B}
   nav .nav-links .nav-drop a{display:flex;align-items:center;min-height:44px;padding:.45rem 14px;border:0;border-radius:12px;font-size:1rem;font-weight:600;white-space:normal}
@@ -681,7 +692,21 @@ nav .nav-links .nav-drop a::after{display:none}
   nav .nav-links .nd-foot a{color:var(--accent);font-weight:700}.nd-foot .arr{margin-left:.4rem}
 }
 @media (min-width:1081px) and (max-width:1240px){nav .nav-links{gap:1.05rem}}
-@media (prefers-reduced-motion:reduce){.nav-drop,.nav-top::before{transition:none!important}}
+/* page tabs: one underline glides between tabs, the new panel eases in from the side it sits on */
+.sd-tabs .tablist{position:relative}
+.sd-tabs .tab,.sd-tabs .tab.is-active{font-weight:700;transition:color .25s ease-out}
+.has-ink .tab::after{display:none}
+.tab-ink{position:absolute;left:0;bottom:0;width:100px;height:2px;background:var(--accent);transform-origin:0 50%;pointer-events:none}
+.tab-ink.is-live{transition:transform .42s var(--glide)}
+.sd-tabs .tab-panel.tab-in{animation:tabIn .42s var(--glide)}
+@keyframes tabIn{from{opacity:0;transform:translateX(var(--tx,0px))}}
+/* expandable rows (FAQ and lists) open gradually where the browser supports it */
+@supports (interpolate-size:allow-keywords){
+  html{interpolate-size:allow-keywords}
+  details.faq-item::details-content,details.disclose::details-content,details.toc-box::details-content{height:0;opacity:0;overflow:clip;transition:height .36s var(--glide),opacity .24s ease-out,content-visibility .36s allow-discrete}
+  details.faq-item[open]::details-content,details.disclose[open]::details-content,details.toc-box[open]::details-content{height:auto;opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.nav-drop,.nd-in,.nav-sheet,.nav-links,.nav-top::before,.tab-ink,.sd-tabs .tab{transition:none!important}.sd-tabs .tab-panel.tab-in{animation:none}details::details-content{transition:none!important}}
 /* ---------- DPDP page ---------- */
 .law-dates{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
 .law-dates li{position:relative;margin:0;padding:2.4rem 1.6rem 0 0}
@@ -705,3 +730,59 @@ nav .nav-links .nav-drop a::after{display:none}
 /* result tiles: never leave an empty grey cell */
 .stat-row:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:620px){.stat-row>:last-child:nth-child(odd):not(:first-child){grid-column:1/-1}}
+
+/* ---------- v24 "Soft": bands become rounded panels, tabs a gliding pill, cards lift on shadow instead of outline ---------- */
+:root{--radius:20px;--radius-lg:26px;--radius-sm:14px;--line:rgba(15,31,71,.085);--ease:var(--glide);--t:.32s;
+  --sh:0 1px 2px rgba(15,31,71,.035),0 18px 44px -26px rgba(15,31,71,.2);--sh-up:0 1px 2px rgba(15,31,71,.04),0 28px 60px -28px rgba(35,72,232,.34);
+  --gut:12px;--pan:40px;--nav-now:72px}
+/* clip-path trims only the colour, so text keeps its alignment with the header */
+.home .hero,.page-hero,.blog-hero,.article-hero{clip-path:inset(calc(var(--nav-now) + 4px) var(--gut) 6px round var(--pan))}
+.sd-section.sd-dark:not(.no-panel),.home .sd-section:has(.ready-pic),.final-cta,.cta-band,.funnel-links{clip-path:inset(6px var(--gut) round var(--pan))}
+.sd-footer{clip-path:inset(6px var(--gut) var(--gut) round var(--pan))}
+@media (max-width:760px){:root{--gut:0px;--pan:30px}.sd-footer{clip-path:inset(6px 0 0 round var(--pan) var(--pan) 0 0)}}
+@supports not (clip-path:inset(1px round 1px)){.sd-footer{border-radius:var(--pan) var(--pan) 0 0}}
+
+/* tabs */
+.sd-tabs.tabs-ready:not(.inline) .tablist-wrap{background:rgba(255,255,255,.86);border-bottom:0;padding-top:20px;padding-bottom:12px}
+.sd-tabs.inline .tablist-wrap{border-bottom:0}
+.tabs-ready:not(.inline) .tablist,.sd-tabs .tablist{display:flex;width:max-content;max-width:100%;margin-left:0;padding:5px;gap:2px;border-radius:999px;background:#EDF3FF}
+.sd-tabs .tab,.sd-tabs.inline .tab{z-index:1;min-height:44px;padding:.62rem 1.25rem;border-radius:999px;color:#4A587E}
+.sd-tabs .tab.is-active{color:var(--accent)}
+.sd-tabs .tab:focus-visible{outline-offset:-2px}
+.tab-ink{top:5px;bottom:5px;height:auto;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(15,31,71,.06),0 6px 16px -8px rgba(15,31,71,.28)}
+.tab-ink.is-live{transition:transform .46s var(--glide),width .46s var(--glide)}
+@media (max-width:760px){.sd-tabs .tablist{padding-right:5px!important}.sd-tabs .tab,.sd-tabs.inline .tab{padding:.6rem 1rem}}
+
+/* cards on white: a soft shadow does the work the outline used to */
+.ed-card:not(.feature),.accel,.contact-card,.quiz-card,.proof-card,.decision a,.model-frame,.stat-row,.faq,.toc-box,.article-next .box,.projects-note{border-color:rgba(15,31,71,.045);box-shadow:var(--sh)}
+.article-body .stat-row{box-shadow:none}.article-body .stat-box{border-color:transparent;background:#F5F8FF}
+.accel,.contact-card,.quiz-card,.model-frame,.stat-row,.faq{border-radius:26px}
+.proof-card,.decision a,.toc-box,.related-card,.sd-card{border-radius:22px}
+.ed-card,.sd-card,.related-card,.proof-card,.decision a,.engagement{transition:background-color .35s ease-out,border-color .35s ease-out,box-shadow .45s var(--glide),transform .45s var(--glide)!important}
+.ed-card:hover,.proof-card:hover,.decision a:hover{border-color:transparent;box-shadow:var(--sh-up);transform:translateY(-3px)}
+.sd-card:hover,.related-card:hover{box-shadow:var(--sh-up)}
+.who-grid div{border:0;border-radius:18px;background:#F5F8FF}
+.accel-head{background:transparent}
+
+/* controls */
+.btn{transition:background-color .3s ease-out,color .3s ease-out,border-color .3s ease-out,box-shadow .45s var(--glide),transform .45s var(--glide)}
+.btn-primary{box-shadow:0 14px 30px -16px rgba(35,72,232,.75)!important}
+.btn-secondary,.fold-btn{border-color:rgba(15,31,71,.12)!important}
+.btn-secondary:hover,.fold-btn:hover{border-color:rgba(35,72,232,.45)!important}
+.contact-form input[type=text],.contact-form input[type=email],.contact-form select,.contact-form textarea,.lead-form input,.lead-form textarea{border-radius:16px;border-color:rgba(15,31,71,.16);background:#FAFCFF;transition:border-color .3s ease-out,box-shadow .3s ease-out,background-color .3s ease-out}
+.quiz-opts label{border-radius:16px}
+.tool-tags span,.chip,.ts-creds span,.tech-stack .ts-i{border-color:transparent;background:#EFF4FF}
+.sd-tabs .tab-panel>section.content + section.content{border-top:0;padding-top:clamp(1rem,2vw,2rem)}
+.funnel-links{border-top:0}
+.article-hero.has-cover::after{top:var(--nav-now)}
+.filter-bar{border-block:0}
+.filter-btn{border-color:transparent;background:#EDF3FF}
+.filter-btn.active{background:var(--accent);border-color:var(--accent)}
+.filter-bar .feed-link{border-color:transparent;background:#F5F8FF}
+
+/* page to page: the header stays put while the content cross-fades */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  nav[aria-label="Primary"]{view-transition-name:site-nav}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:ease-out}
+}
