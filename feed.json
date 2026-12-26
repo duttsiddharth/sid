@@ -154,8 +154,8 @@
       "id": "https://www.sdadvisory.in/insights/n8n-claude-the-itsm-power-combo.html",
       "url": "https://www.sdadvisory.in/insights/n8n-claude-the-itsm-power-combo.html",
       "title": "n8n + Claude: The ITSM Power Combo",
-      "summary": "How I built SmartDesk — an AI triage system that auto-classifies 42% of tickets — using n8n workflows and Claude API. A complete walkthrough of the architecture, prompt design, and lessons learned.",
-      "content_text": "How I built SmartDesk — an AI triage system that auto-classifies 42% of tickets — using n8n workflows and Claude API. A complete walkthrough of the architecture, prompt design, and lessons learned.",
+      "summary": "How I built SmartDesk — an AI triage system that auto-resolves about 42% of tickets in the prototype — using n8n workflows and Claude API. A complete walkthrough of the architecture, prompt design, and lessons learned.",
+      "content_text": "How I built SmartDesk — an AI triage system that auto-resolves about 42% of tickets in the prototype — using n8n workflows and Claude API. A complete walkthrough of the architecture, prompt design, and lessons learned.",
       "date_published": "2026-04-01T09:00:00Z",
       "tags": [
         "AI + ITSM"
@@ -265,9 +265,9 @@
     {
       "id": "https://www.sdadvisory.in/insights/how-i-built-smart-desk-lessons-from-putting-claude-into-a-live.html",
       "url": "https://www.sdadvisory.in/insights/how-i-built-smart-desk-lessons-from-putting-claude-into-a-live.html",
-      "title": "How I Built Smart Desk: Lessons From Putting Claude Into a Live ServiceNow Workflow",
-      "summary": "A behind-the-scenes look at building Smart Desk — the architecture decisions, the failure modes I hit early, and why the boring parts of the build mattered more than the AI model choice.",
-      "content_text": "A behind-the-scenes look at building Smart Desk — the architecture decisions, the failure modes I hit early, and why the boring parts of the build mattered more than the AI model choice.",
+      "title": "How I Built SmartDesk: Lessons From Putting Claude Into a ServiceNow Workflow",
+      "summary": "A behind-the-scenes look at building SmartDesk — the architecture decisions, the failure modes I hit early, and why the boring parts of the build mattered more than the AI model choice.",
+      "content_text": "A behind-the-scenes look at building SmartDesk — the architecture decisions, the failure modes I hit early, and why the boring parts of the build mattered more than the AI model choice.",
       "date_published": "2025-09-01T09:00:00Z",
       "tags": [
         "AI + ITSM"

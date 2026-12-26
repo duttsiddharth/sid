@@ -921,3 +921,22 @@ section.content .accel-head h3{margin-bottom:0;font-size:1.3rem}
 }
 body .tablist .tab{font-size:var(--fs-b)!important}
 @media (min-width:1200px){body nav .nav-links .nav-top,body nav .nav-links .nav-cta{font-size:var(--fs-b)!important}}
+/* a link that opens a tab focuses its panel: show the ring only to someone who is using the keyboard */
+html:not(.kb) .tab-panel:focus-visible{outline:none}
+.ed-meta>span:first-child{white-space:nowrap}
+@media (max-width:640px){.ed-card .ed-meta{gap:.35rem .6rem;flex-wrap:wrap}}
+
+/* menu item with pages under it: one line, opens to show the rest */
+.nd-row{position:relative}
+.nd-tog{position:absolute;right:6px;top:50%;margin-top:-18px;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--accent);cursor:pointer;transition:background .2s ease-out}
+.nd-tog:hover{background:#fff}
+.nd-tog svg{width:18px;height:18px;transition:transform .32s var(--glide)}
+.nd-more.is-more .nd-tog svg{transform:rotate(180deg)}
+nav .nav-links .nav-drop .nd-row a{padding-right:48px}
+.nd-sub ul{margin:2px 0 4px 18px;padding-left:8px;border-left:2px solid #BFE6E3}
+html:not(.js) .nd-tog{display:none}
+html.js .nd-sub{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .34s var(--glide),opacity .2s ease-out,visibility 0s .34s}
+html.js .nd-sub>ul{min-height:0;overflow:hidden;margin-block:0}
+html.js .nd-more.is-more .nd-sub{grid-template-rows:1fr;visibility:inherit;opacity:1;transition:grid-template-rows .38s var(--glide),opacity .3s ease-out .05s}
+@media (max-width:1080px){.nd-tog{width:44px;height:44px;margin-top:-22px;right:4px}.nd-tog:hover{background:var(--sky)}.nav-drop .nd-sub a b{font-weight:500}}
+@media (prefers-reduced-motion:reduce){html.js .nd-sub,.nd-tog svg{transition:none!important}}

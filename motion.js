@@ -9,6 +9,8 @@
   var stored = null; try { stored = localStorage.getItem('sd-motion'); } catch (e) { /* storage blocked */ }
   var off = stored ? stored === 'off' : !!(mq.matches || save);
   var hero = null, buddy = null;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Tab') root.classList.add('kb'); }, true);
+  document.addEventListener('pointerdown', function () { root.classList.remove('kb'); }, true);
 
   /* ---------- show less by default: long text and long lists fold, everything stays in the page ---------- */
   var phone = window.matchMedia('(max-width: 760px)').matches;
@@ -120,7 +122,8 @@
   (function () {
     var items = arr(document.querySelectorAll('nav[aria-label="Primary"] .nav-item')); if (!items.length) return;
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches, desk = function () { return window.innerWidth > 1080; };
-    function links(it) { return arr(it.querySelectorAll('.nav-drop a')); }
+    function links(it) { return arr(it.querySelectorAll('.nav-drop a')).filter(function (a) { var s = a.closest('.nd-sub'); return !s || s.parentNode.classList.contains('is-more'); }); }
+    function more(li, on) { li.classList.toggle('is-more', on); li.querySelector('.nd-tog').setAttribute('aria-expanded', on ? 'true' : 'false'); if (!on) li._pin = false; }
     var nav = items[0].closest('nav'), sheet = document.createElement('span'); sheet.className = 'nav-sheet'; sheet.setAttribute('aria-hidden', 'true'); nav.insertBefore(sheet, nav.firstChild); nav.classList.add('has-sheet');
     function current() { return items.filter(function (o) { return o.classList.contains('is-open'); })[0]; }
     function hold(el, fn) { el.style.transition = 'none'; fn(); void el.offsetWidth; el.style.transition = ''; }   // apply a start position without animating to it
@@ -132,7 +135,7 @@
       sheet.classList.add('is-on');
     }
     function drop(it, x) { it._drop.style.setProperty('--from', x + 'px'); it._drop.style.setProperty('--rise', x ? '0px' : '-8px'); it._drop.style.setProperty('--out', x ? '.045s' : '.14s'); it._drop.style.setProperty('--in', x ? '.09s' : '.04s'); }   // when gliding, old text clears before the sheet moves away
-    function close(it) { it.classList.remove('is-open'); it._pin = false; it._top.setAttribute('aria-expanded', 'false'); }
+    function close(it) { arr(it.querySelectorAll('.nd-more')).forEach(function (li) { more(li, false); }); it.classList.remove('is-open'); it._pin = false; it._top.setAttribute('aria-expanded', 'false'); }
     function shut(it) { if (it.classList.contains('is-open')) drop(it, 0); close(it); lay(); }
     function open(it, pin) {
       var was = current(), dir = was && was !== it && desk() ? (items.indexOf(it) > items.indexOf(was) ? 1 : -1) : 0, d = it._drop;
@@ -140,6 +143,7 @@
         if (was) { drop(was, -18 * dir); close(was); }
         if (desk()) hold(d, function () { drop(it, 26 * dir); d.style.setProperty('--dx', '0px'); var over = it.getBoundingClientRect().left + d.offsetLeft + d.offsetWidth - (document.documentElement.clientWidth - 16); if (over > 0) d.style.setProperty('--dx', -Math.round(over) + 'px'); });   // keep the panel on screen
       }
+      if (was !== it) arr(it.querySelectorAll('.nd-more.is-in')).forEach(function (li) { more(li, true); li._pin = true; });   // on a page inside the group, show where you are
       it.classList.add('is-open'); if (pin) it._pin = true; it._top.setAttribute('aria-expanded', 'true'); lay();
       if (!desk() && was !== it) setTimeout(function () { if (it.classList.contains('is-open')) it._top.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); }, 400);
     }
@@ -150,6 +154,13 @@
       top.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); top.click(); } if (e.key === 'ArrowDown') { e.preventDefault(); open(it, true); links(it)[0].focus(); } });
       d.addEventListener('keydown', function (e) { var l = links(it), i = l.indexOf(document.activeElement); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); l[(i + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length].focus(); } });
       d.addEventListener('click', function (e) { if (e.target.closest('a')) shut(it); });
+      arr(d.querySelectorAll('.nd-more')).forEach(function (li) {
+        var b = li.querySelector('.nd-tog'), hv;
+        function size() { setTimeout(lay, 20); setTimeout(lay, 400); }
+        b.addEventListener('click', function (e) { e.stopPropagation(); clearTimeout(hv); var shown = li.classList.contains('is-more'); if (shown && !li._pin && fine && desk()) li._pin = true; else { more(li, !shown); li._pin = !shown; } size(); });
+        li.addEventListener('keydown', function (e) { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); var on = e.key === 'ArrowRight'; if (!on && li.querySelector('.nd-sub').contains(document.activeElement)) li.querySelector('a').focus(); more(li, on); li._pin = on; size(); });
+        if (fine) { li.addEventListener('mouseenter', function () { if (!desk()) return; hv = setTimeout(function () { if (!li.classList.contains('is-more')) { more(li, true); size(); } }, 120); }); li.addEventListener('mouseleave', function () { clearTimeout(hv); }); }
+      });
       it.addEventListener('focusout', function (e) { if (desk() && e.relatedTarget && !it.contains(e.relatedTarget)) shut(it); });
       if (fine) {
         it.addEventListener('mouseenter', function (e) {

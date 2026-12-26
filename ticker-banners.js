@@ -10,7 +10,7 @@
       { text: "Built for CIOs, CTOs, IT Operations, ITSM & GCC leaders" },
       { text: "Assess Your AI Readiness", href: "/assessment.html" },
       { text: "Take the Free DPDP Check", href: "/dpdp-readiness-check.html" },
-      { text: "Book a Consultation", href: "https://calendly.com/dutt-siddharth/free-30-min-consultation?utm_source=website&utm_medium=banner&utm_campaign=" + (location.pathname.split("/").pop().replace(/\.html$/, "").replace(/^index$/, "") || "home"), external: true }
+      { text: "Book a Consultation", href: "https://calendly.com/dutt-siddharth/free-30-min-consultation?utm_source=website&utm_medium=banner&utm_campaign=" + (location.pathname.replace(/\/$/, "").split("/").pop().replace(/\.html$/, "").replace(/^index$/, "") || "home"), external: true }
     ],
     bottom: [
       { text: "AI Transformation Advisory", href: "/ai-transformation-advisory.html" },
@@ -19,7 +19,7 @@
       { text: "AI & ITSM Accelerators", href: "/accelerators.html" },
       { text: "Transformation & Delivery Leadership", href: "/transformation-delivery.html" },
       { text: "AI Resilience by Design", href: "/ai-resilience-by-design.html" },
-      { text: "ITIL Expert · PRINCE2 Practitioner · AWS Solutions Architect" },
+      { text: "ITIL Expert · PRINCE2 Practitioner · AWS Certified Solutions Architect" },
       { text: "Proven in live enterprise IT operations" }
     ]
   };

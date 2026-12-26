@@ -85,7 +85,7 @@
       <guid isPermaLink="true">https://www.sdadvisory.in/insights/n8n-claude-the-itsm-power-combo.html</guid>
       <category>AI + ITSM</category>
       <pubDate>Wed, 01 Apr 2026 09:00:00 +0000</pubDate>
-      <description>How I built SmartDesk — an AI triage system that auto-classifies 42% of tickets — using n8n workflows and Claude API. A complete walkthrough of the architecture, prompt design, and lessons learned.</description>
+      <description>How I built SmartDesk — an AI triage system that auto-resolves about 42% of tickets in the prototype — using n8n workflows and Claude API. A complete walkthrough of the architecture, prompt design, and lessons learned.</description>
     </item>
     <item>
       <title>The AI Adoption Maturity Model for IT</title>
@@ -125,7 +125,7 @@
       <guid isPermaLink="true">https://www.sdadvisory.in/insights/building-an-aiops-maturity-model-a-practical-framework.html</guid>
       <category>Intelligent IT Operations</category>
       <pubDate>Sat, 01 Nov 2025 09:00:00 +0000</pubDate>
-      <description>Most organizations buy an AIOps platform before they know what maturity stage they&#x27;re actually at. Here&#x27;s the four-stage framework I use to diagnose where a team really stands before recommending anything.</description>
+      <description>Most organisations buy an AIOps platform before they know what maturity stage they&#x27;re actually at. Here&#x27;s the four-stage framework I use to diagnose where a team really stands before recommending anything.</description>
     </item>
     <item>
       <title>Beyond Chatbots: What Production-Grade GenAI for ITSM Actually Looks Like</title>
@@ -136,12 +136,12 @@
       <description>Most enterprise GenAI-for-ITSM initiatives stall at a chatbot demo. Production-grade implementations look almost nothing like that — and the difference comes down to four specific design decisions.</description>
     </item>
     <item>
-      <title>How I Built Smart Desk: Lessons From Putting Claude Into a Live ServiceNow Workflow</title>
+      <title>How I Built SmartDesk: Lessons From Putting Claude Into a ServiceNow Workflow</title>
       <link>https://www.sdadvisory.in/insights/how-i-built-smart-desk-lessons-from-putting-claude-into-a-live.html</link>
       <guid isPermaLink="true">https://www.sdadvisory.in/insights/how-i-built-smart-desk-lessons-from-putting-claude-into-a-live.html</guid>
       <category>AI + ITSM</category>
       <pubDate>Mon, 01 Sep 2025 09:00:00 +0000</pubDate>
-      <description>A behind-the-scenes look at building Smart Desk — the architecture decisions, the failure modes I hit early, and why the boring parts of the build mattered more than the AI model choice.</description>
+      <description>A behind-the-scenes look at building SmartDesk — the architecture decisions, the failure modes I hit early, and why the boring parts of the build mattered more than the AI model choice.</description>
     </item>
     <item>
       <title>ServiceNow Governance Debt: The Hidden Cost of &#x27;It Just Works&#x27;</title>

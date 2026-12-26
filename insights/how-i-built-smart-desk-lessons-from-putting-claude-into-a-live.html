@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-NGQrxrd0iec4Ut0rJmnTXtbd0CHMSUBALNBDcpgnZ5c=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; form-action 'self' https://formspree.io; frame-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>document.documentElement.classList.add('js')</script>
-<title>How I Built Smart Desk: Claude in ServiceNow | SD Advisory</title>
+<title>How I Built SmartDesk: Claude in ServiceNow | SD Advisory</title>
 <meta name="description" content="A behind-the-scenes look at building SmartDesk: the architecture decisions, the early failures, and why the boring parts matter most.">
 <meta name="author" content="Siddharth Dutt">
 <meta name="robots" content="index, follow">
@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <meta property="og:type" content="article">
-<meta property="og:title" content="How I Built Smart Desk: Claude in ServiceNow | SD Advisory">
+<meta property="og:title" content="How I Built SmartDesk: Claude in ServiceNow | SD Advisory">
 <meta property="og:description" content="A behind-the-scenes look at building SmartDesk: the architecture decisions, the early failures, and why the boring parts matter most.">
 <meta property="og:url" content="https://www.sdadvisory.in/insights/how-i-built-smart-desk-lessons-from-putting-claude-into-a-live.html">
 <meta property="og:site_name" content="SD Advisory">
@@ -24,16 +24,16 @@
 <meta property="og:image" content="https://www.sdadvisory.in/img/og/how-i-built-smart-desk-lessons-from-putting-claude-into-a-live.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="How I Built Smart Desk: Claude in ServiceNow">
+<meta property="og:image:alt" content="How I Built SmartDesk: Claude in ServiceNow">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How I Built Smart Desk: Claude in ServiceNow | SD Advisory">
+<meta name="twitter:title" content="How I Built SmartDesk: Claude in ServiceNow | SD Advisory">
 <meta name="twitter:description" content="A behind-the-scenes look at building SmartDesk: the architecture decisions, the early failures, and why the boring parts matter most.">
 <meta name="twitter:image" content="https://www.sdadvisory.in/img/og/how-i-built-smart-desk-lessons-from-putting-claude-into-a-live.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "How I Built Smart Desk: Lessons From Putting Claude Into a Live ServiceNow Workflow",
+  "headline": "How I Built SmartDesk: Lessons From Putting Claude Into a ServiceNow Workflow",
   "description": "A behind-the-scenes look at building SmartDesk: the architecture decisions, the early failures, and why the boring parts matter most.",
   "author": {
     "@type": "Person",
@@ -76,14 +76,14 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "How I Built Smart Desk: Lessons From Putting Claude Into a Live ServiceNow Workflow",
+      "name": "How I Built SmartDesk: Lessons From Putting Claude Into a ServiceNow Workflow",
       "item": "https://www.sdadvisory.in/insights/how-i-built-smart-desk-lessons-from-putting-claude-into-a-live.html"
     }
   ]
 }
 </script>
 <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=29">
+<link rel="stylesheet" href="../site.css?v=31">
 </head>
 <body class="sd-page">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -97,7 +97,7 @@
   </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
   <div class="nav-links" id="nav-menu">
-    <div class="nav-item"><a class="nav-top" href="../index.html#services">Services</a><div class="nav-drop wide" id="menu-services"><div class="nd-in"><div class="nd-cols"><div class="nd-group"><p>Advise</p><ul><li><a href="../ai-transformation-advisory.html"><b>AI Transformation Advisory</b><span>Strategy, roadmap and governance</span></a></li><li><a href="../dpdp-ai-compliance.html"><b>DPDP Compliance for AI</b><span>India’s data protection law, applied to AI</span></a></li><li><a href="../dpdp-readiness-check.html"><b>DPDP Readiness Check</b><span>Free: 8 questions and a score</span></a></li><li><a href="../sample-dpdp-report.html"><b>Sample DPDP Report<em>New</em></b><span>See what you get, made-up company</span></a></li></ul></div><div class="nd-group"><p>Transform</p><ul><li><a href="../intelligent-it-operations.html"><b>Intelligent IT Operations</b><span>The full operations offer</span></a></li><li><a href="../aiops-consulting.html"><b>AIOps Consulting</b><span>Less alert noise, faster diagnosis</span></a></li><li><a href="../machine-learning-it-operations.html"><b>Machine Learning<em>New</em></b><span>Advice on what to predict, build or buy</span></a></li><li><a href="../ai-for-itsm.html"><b>AI for ITSM</b><span>Triage, summaries and self-service</span></a></li><li><a href="../servicenow-automation.html"><b>ServiceNow Automation</b><span>Governed workflows and integrations</span></a></li></ul></div><div class="nd-group"><p>Deliver</p><ul><li><a href="../transformation-delivery.html"><b>Transformation &amp; Delivery</b><span>Programmes, PMO and GCC</span></a></li><li><a href="../managed-services-transformation.html"><b>Managed Services Transformation</b><span>Transitions, SLAs and vendors</span></a></li><li><a href="../itil-governance.html"><b>ITIL 4 Governance</b><span>Incident, problem and change</span></a></li></ul></div></div><div class="nd-foot"><a href="../index.html#services">See all services<span class="arr" aria-hidden="true">→</span></a><a href="../start-here.html">Not sure where to start?<span class="arr" aria-hidden="true">→</span></a></div></div></div></div>
+    <div class="nav-item"><a class="nav-top" href="../index.html#services">Services</a><div class="nav-drop wide" id="menu-services"><div class="nd-in"><div class="nd-cols"><div class="nd-group"><p>Advise</p><ul><li><a href="../ai-transformation-advisory.html"><b>AI Transformation Advisory</b><span>Strategy, roadmap and governance</span></a></li><li class="nd-more"><div class="nd-row"><a href="../dpdp-ai-compliance.html"><b>DPDP Compliance for AI</b><span>India’s data protection law</span></a><button type="button" class="nd-tog" aria-expanded="false" aria-controls="sub-dpdp" aria-label="More on DPDP Compliance for AI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nd-sub" id="sub-dpdp"><ul><li><a href="../dpdp-readiness-check.html"><b>Free readiness check</b><span>8 questions and a score</span></a></li><li><a href="../sample-dpdp-report.html"><b>Sample report<em>New</em></b><span>What you get, made-up company</span></a></li></ul></div></li></ul></div><div class="nd-group"><p>Transform</p><ul><li><a href="../intelligent-it-operations.html"><b>Intelligent IT Operations</b><span>The full operations offer</span></a></li><li><a href="../aiops-consulting.html"><b>AIOps Consulting</b><span>Less alert noise, faster diagnosis</span></a></li><li><a href="../machine-learning-it-operations.html"><b>Machine Learning<em>New</em></b><span>Advice on what to predict, build or buy</span></a></li><li><a href="../ai-for-itsm.html"><b>AI for ITSM</b><span>Triage, summaries and self-service</span></a></li><li><a href="../servicenow-automation.html"><b>ServiceNow Automation</b><span>Governed workflows and integrations</span></a></li></ul></div><div class="nd-group"><p>Deliver</p><ul><li><a href="../transformation-delivery.html"><b>Transformation &amp; Delivery</b><span>Programmes, PMO and GCC</span></a></li><li><a href="../managed-services-transformation.html"><b>Managed Services Transformation</b><span>Transitions, SLAs and vendors</span></a></li><li><a href="../itil-governance.html"><b>ITIL 4 Governance</b><span>Incident, problem and change</span></a></li></ul></div></div><div class="nd-foot"><a href="../index.html#services">See all services<span class="arr" aria-hidden="true">→</span></a><a href="../start-here.html">Not sure where to start?<span class="arr" aria-hidden="true">→</span></a></div></div></div></div>
     <div class="nav-item"><a class="nav-top" href="../accelerators.html">Solutions</a><div class="nav-drop" id="menu-solutions"><div class="nd-in"><div class="nd-cols"><div class="nd-group"><ul><li><a href="../accelerators.html#smartdesk"><b>SmartDesk</b><span>AI triage for support tickets</span></a></li><li><a href="../accelerators.html#ai-incident-copilot"><b>AI Incident Co-Pilot</b><span>Help during major incidents</span></a></li><li><a href="../accelerators.html#enterprise-ai-assistant"><b>Enterprise AI Assistant</b><span>Answers from your own knowledge</span></a></li><li><a href="../ai-resilience-by-design.html"><b>AI Resilience by Design</b><span>Keep running when AI fails</span></a></li></ul></div></div><div class="nd-foot"><a href="../accelerators.html">See all solutions<span class="arr" aria-hidden="true">→</span></a><a href="../smartdesk.html">Try the SmartDesk demo<span class="arr" aria-hidden="true">→</span></a></div></div></div></div>
     <div class="nav-item"><a class="nav-top" href="../case-studies.html">Case Studies</a><div class="nav-drop" id="menu-case-studies"><div class="nd-in"><div class="nd-cols"><div class="nd-group"><ul><li><a href="../case-study-smartdesk.html"><b>SmartDesk</b><span>42% auto-resolved in a prototype</span></a></li><li><a href="../case-study-ai-incident-copilot.html"><b>AI Incident Co-Pilot</b><span>20% lower MTTR in a prototype</span></a></li><li><a href="../case-study-sla-transformation.html"><b>SLA Transformation</b><span>96% to 99.8% on a delivery engagement</span></a></li></ul></div></div><div class="nd-foot"><a href="../case-studies.html">See all case studies<span class="arr" aria-hidden="true">→</span></a></div></div></div></div>
     <div class="nav-item"><a class="nav-top" href="../blog.html">Insights</a><div class="nav-drop" id="menu-insights"><div class="nd-in"><div class="nd-cols"><div class="nd-group"><ul><li><a href="../blog.html#ai-transformation"><b>AI Transformation</b></a></li><li><a href="../blog.html#intelligent-it-operations"><b>Intelligent IT Operations</b></a></li><li><a href="../blog.html#ai-itsm"><b>AI + ITSM</b></a></li><li><a href="../blog.html#ai-resilience-governance"><b>AI Resilience &amp; Governance</b></a></li><li><a href="../blog.html#enterprise-ai-architecture"><b>Enterprise AI Architecture</b></a></li></ul></div></div><div class="nd-foot"><a href="../blog.html">See all articles<span class="arr" aria-hidden="true">→</span></a></div></div></div></div>
@@ -111,43 +111,43 @@
   <div class="sd-wrap">
     <div class="crumbs"><a href="../index.html">Home</a> / <a href="../blog.html">Insights</a> / <a href="../blog.html#ai-itsm">AI + ITSM</a></div>
     <div class="tag">AI + ITSM · GenAI · Case Study</div>
-    <h1>How I Built <em>Smart Desk</em>: Lessons From Putting Claude Into a Live ServiceNow Workflow</h1>
-    <div class="byline"><span>Siddharth Dutt</span><span>Sep 2025</span><span>9 min read</span></div>
+    <h1>How I Built <em>SmartDesk</em>: Lessons From Putting Claude Into a ServiceNow Workflow</h1>
+    <div class="byline"><span>Siddharth Dutt</span><span>Sep 2025</span><span>3 min read</span></div>
   </div>
 </header>
 <div class="article-layout">
 <details class="toc-box" open><summary>In this article</summary><ol><li><a href="#the-starting-point">The Starting Point</a></li><li><a href="#architecture-where-the-ai-actually-sits">Architecture: Where the AI Actually Sits</a></li><li><a href="#the-first-failure-mode-overconfidence">The First Failure Mode: Overconfidence</a></li><li><a href="#the-second-failure-mode-silent-drift">The Second Failure Mode: Silent Drift</a></li><li><a href="#what-i-d-do-differently">What I&#x27;d Do Differently</a></li></ol></details><script>if(window.innerWidth<960){var t=document.querySelector("details.toc-box");if(t)t.removeAttribute("open")}</script>
 <article class="article-body">
 
-      <p>When people ask about Smart Desk, they usually want to talk about the AI model. That's the least interesting part of the build. The architecture decisions around it — how tickets flow in, what happens when the model is wrong, how escalation actually gets triggered — are what determined whether this became a production tool or another abandoned pilot.</p>
+      <p>When people ask about SmartDesk, they usually want to talk about the AI model. That's the least interesting part of the build. The architecture decisions around it — how tickets flow in, what happens when the model is wrong, how escalation actually gets triggered — are what decide whether a build like this becomes a production tool or another abandoned pilot.</p>
 
       <h2 id="the-starting-point">The Starting Point</h2>
       <p>The brief was simple: reduce manual ticket triage effort without disrupting the existing ServiceNow workflow or asking analysts to learn a new tool. That constraint shaped almost every decision that followed.</p>
 
       <h2 id="architecture-where-the-ai-actually-sits">Architecture: Where the AI Actually Sits</h2>
-      <p>Smart Desk uses n8n as the orchestration layer between ServiceNow and Claude API. Tickets land in ServiceNow exactly as they always did. An n8n workflow trigger picks up new tickets, sends the relevant content to Claude for classification, and routes the result back into ServiceNow's existing assignment and priority fields — so from an analyst's point of view, tickets just arrive better-classified, with no new tool to open.</p>
+      <p>SmartDesk uses n8n as the orchestration layer between ServiceNow and Claude API. Tickets land in ServiceNow exactly as they always did. An n8n workflow trigger picks up new tickets, sends the relevant content to Claude for classification, and routes the result back into ServiceNow's existing assignment and priority fields — so from an analyst's point of view, tickets just arrive better-classified, with no new tool to open.</p>
 
       <div class="callout">
         <strong>Design Principle</strong>
-        <p>If your AI layer requires the end user to change their workflow, you've added a tool, not an improvement. Smart Desk's biggest design win was being invisible to the people it helped most.</p>
+        <p>If your AI layer requires the end user to change their workflow, you've added a tool, not an improvement. SmartDesk's biggest design win was being invisible to the people it helped most.</p>
       </div>
 
       <h2 id="the-first-failure-mode-overconfidence">The First Failure Mode: Overconfidence</h2>
-      <p>Early versions auto-resolved too aggressively. A handful of edge cases got incorrectly closed before a human could catch the misclassification — not a disaster, but exactly the kind of trust-eroding mistake that gets a tool shut off. The fix wasn't a better prompt; it was a stricter confidence threshold and a much narrower initial scope, limited to ticket categories with very clear, low-ambiguity patterns.</p>
+      <p>Early versions of the prototype auto-resolved too aggressively. A handful of edge cases got incorrectly closed before a human could catch the misclassification — not a disaster, but exactly the kind of trust-eroding mistake that gets a tool shut off. The fix wasn't a better prompt; it was a stricter confidence threshold and a much narrower initial scope, limited to ticket categories with very clear, low-ambiguity patterns.</p>
 
       <h2 id="the-second-failure-mode-silent-drift">The Second Failure Mode: Silent Drift</h2>
-      <p>Classification accuracy that looks great in week one can quietly degrade as ticket patterns shift — new product launches, seasonal spikes, org changes. Smart Desk now includes a lightweight accuracy-tracking loop that flags when auto-resolution rates or override frequency move outside expected ranges, so drift gets caught before it becomes a trend.</p>
+      <p>Classification accuracy that looks great in week one can quietly degrade as ticket patterns shift — new product launches, seasonal spikes, org changes. SmartDesk now includes a lightweight accuracy-tracking loop that flags when auto-resolution rates or override frequency move outside expected ranges, so drift gets caught before it becomes a trend.</p>
 
       <div class="stat-row">
         <div class="stat-box"><div class="num">42%</div><div class="lbl">Auto-Resolution</div></div>
         <div class="stat-box"><div class="num">~2.5 hrs</div><div class="lbl">Saved Daily</div></div>
-        <div class="stat-box"><div class="num">Live</div><div class="lbl">In Production</div></div>
+        <div class="stat-box"><div class="num">Live</div><div class="lbl">Prototype</div></div>
       </div>
 
       <h2 id="what-i-d-do-differently">What I'd Do Differently</h2>
       <p>I'd build the accuracy-tracking and drift-detection loop from day one rather than retrofitting it after the fact. Everything else — the narrow initial scope, the confidence thresholds, the invisible integration — I'd keep exactly as it was.</p>
 
-      <p>If you want the deeper operational case study with full before/after metrics, <a href="../case-study-smartdesk.html" style="color:var(--rust);">it's written up in detail here</a>.</p>
+      <p>If you want the full case study with the prototype’s figures, <a href="../case-study-smartdesk.html" style="color:var(--rust);">it's written up in detail here</a>.</p>
     
 </article>
 </div>
@@ -223,10 +223,10 @@
   </div>
 </footer>
 <script src="../site.js?v=11" defer></script>
-<script src="../motion.js?v=8" defer></script>
+<script src="../motion.js?v=10" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c2af5f69b5e44c0199b711cf1d4ae370"}'></script>
 <!-- End Cloudflare Web Analytics -->
-  <script src="/ticker-banners.js?v=10" defer></script>
+  <script src="/ticker-banners.js?v=11" defer></script>
 </body>
 </html>
