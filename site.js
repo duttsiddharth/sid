@@ -245,16 +245,14 @@
 
   var form = document.querySelector('#send form'); if (!form) return;
   var OFFERS = {
-    'dpdp-gap-review': ['Quote: DPDP Gap Review for AI', 'Which AI tools do you use, what personal data do they handle, and when do you need this done?'],
-    'service-desk-ai-audit': ['Quote: Service Desk AI Audit', 'Roughly how many tickets do you handle a month, in which ITSM tool, and what takes the most time?'],
-    'ai-resilience-check': ['Quote: AI Resilience Check', 'Which workflow relies on AI today, and what happens when the AI is unavailable?'],
-    'not-sure': ['Quote: not sure which offer', 'What are you trying to solve, and where are you today?']
+    'dpdp': ['Quote for DPDP compliance for AI', 'Which AI tools do you use, what personal data do they handle, and when do you need this done?'],
+    'ml': ['Quote for machine learning for IT operations', 'What would you like to predict, which tools hold the data, and roughly how far back does it go?']
   };
   var o = OFFERS[new URLSearchParams(location.search).get('offer')], sel = form.querySelector('select'), msg = form.querySelector('textarea'), sub = form.querySelector('[name="_subject"]'), btn = form.querySelector('button[type="submit"]'), head = document.querySelector('#send h2'), base = [sub.value, msg.placeholder, btn.textContent, head.textContent];
   if (o) sel.value = o[0];
   function sync() {
     var k = Object.keys(OFFERS).filter(function (x) { return OFFERS[x][0] === sel.value; })[0], c = k && OFFERS[k];
-    head.textContent = c ? 'Request a quote' : base[3]; msg.placeholder = c ? c[1] : base[1]; btn.textContent = c ? 'Request Quote \u2192' : base[2]; sub.value = c ? 'Quote request: ' + c[0].replace('Quote: ', '') : base[0];
+    head.textContent = c ? 'Request a quote' : base[3]; msg.placeholder = c ? c[1] : base[1]; btn.textContent = c ? 'Request Quote \u2192' : base[2]; sub.value = c ? 'Quote request: ' + c[0].replace('Quote for ', '') : base[0];
   }
   sel.addEventListener('change', sync); sync();
   var res = null; try { res = sessionStorage.getItem('sd-dpdp'); } catch (e) { /* storage off */ }
