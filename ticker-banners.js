@@ -26,7 +26,7 @@
 
   var css = [
     ":root{--sdt-bg:#FFFFFF;--sdt-fg:#0F1F47;--sdt-mute:#4A587E;--sdt-cyan:#8FE6E1;--sdt-h:36px}",
-    ".sdt{position:relative;display:flex;align-items:center;height:var(--sdt-h);overflow:hidden;background:var(--sdt-bg);color:var(--sdt-fg);font:650 13px/1 Manrope,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;z-index:9998}",
+    ".sdt{position:relative;display:flex;align-items:center;height:var(--sdt-h);overflow:hidden;background:var(--sdt-bg);color:var(--sdt-fg);font:650 14px/1 Manrope,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;z-index:9998}",
     ".sdt--top{--sdt-bg:#2348E8;--sdt-fg:#FFFFFF}.sdt--bottom{--sdt-cyan:#10A9A4}",
     ".sdt--bottom{position:fixed;left:0;right:0;bottom:0;border-top:1px solid rgba(15,31,71,.12);padding-right:40px}",
     ".sdt__track{display:flex;flex:none;white-space:nowrap;will-change:transform;animation:sdt-scroll var(--sdt-dur,40s) linear infinite}",
