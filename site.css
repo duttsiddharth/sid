@@ -832,3 +832,30 @@ nav .nav-links .nav-drop a::after{display:none}
   .pick-table tbody td{margin-top:.8rem}
   .pick-table tbody td::before{content:attr(data-label);display:block;color:#4A587E;font-weight:650;font-size:.92rem}
 }
+
+/* ---------- sample report ---------- */
+.hero-scene img{display:block;width:100%;height:auto}
+.rp-risk{display:inline-block;white-space:nowrap;font-weight:750;font-size:.92rem;padding:.12rem .7rem;border-radius:999px;background:#DDF4F2;color:#0B5F5C}
+.rp-risk.r-high{background:#FFE1D0;color:#8F3508}.rp-risk.r-medium{background:#DCE6FF;color:#1A38BE}
+.pick-table.rp-reg,.pick-table.rp-gaps{font-size:.98rem}.pick-table.rp-gaps td:nth-child(3){width:30%}
+.pick-table.rp-gaps+.muted{margin-top:1rem}
+ul.rp-scores{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+ul.rp-scores>li{background:#F5F8FF;border-radius:22px;padding:1.4rem 1.6rem;margin:0}ul.rp-scores>li::before{content:none}
+ul.rp-scores p{margin:.5rem 0 0;max-width:none}
+.rp-sc{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:1.12rem;color:#0F1F47}
+.rp-dots{display:flex;gap:.35rem;flex:none}.rp-dots i{width:.85rem;height:.85rem;border-radius:50%;background:#C6D5F8}.rp-dots i.on{background:#2348E8}
+.rp-plan{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.4rem}
+.rp-plan>div{background:#F5F8FF;border-radius:22px;padding:1.5rem 1.5rem 1.2rem}.rp-plan h3{margin:0;font-size:1.3rem}.rp-plan p{margin:.3rem 0 .9rem;color:#4A587E;font-size:.98rem}.rp-plan ul{margin:0}
+.article-body .pick-table{margin:1.4rem 0 2rem}.article-body .pick-table tbody th{width:34%;font-size:1rem}
+@media (max-width:1100px){.rp-plan{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.rp-plan,ul.rp-scores{grid-template-columns:1fr}.pick-table.rp-gaps td:nth-child(3),.article-body .pick-table tbody th{width:auto}.pick-table tbody td .rp-risk{margin-top:.2rem}}
+@media (min-width:761px) and (max-width:1000px){.pick-table.rp-reg,.pick-table.rp-gaps{font-size:.9rem}.pick-table.rp-reg :is(th,td),.pick-table.rp-gaps :is(th,td){padding-left:.8rem;padding-right:.8rem}}
+
+.rp-plan>div h3{margin:0!important;font-size:1.3rem!important}.rp-plan>div p{margin:.3rem 0 .9rem!important}
+/* ---------- article headers: art beside the title on wide screens, below it on phones ---------- */
+@media (min-width:961px){.article-hero.has-cover h1{max-width:50vw}}
+@media (min-width:1500px){.article-hero.has-cover h1{max-width:760px}}
+@media (max-width:960px){
+  .article-hero.has-cover{padding-bottom:calc(min(45vw,300px) + 1rem)}
+  .article-hero.has-cover::after{top:auto;bottom:0;left:0;right:0;width:100%;height:min(45vw,300px);opacity:1;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+}

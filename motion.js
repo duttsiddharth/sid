@@ -24,6 +24,7 @@
   }
   var arr = function (x) { return Array.prototype.slice.call(x); };
   document.querySelectorAll('.c-body').forEach(function (c) {
+    if (c.closest('[data-nofold]')) return;
     var ps = arr(c.children).filter(function (e) { return /^(P|UL|OL|H3)$/.test(e.tagName); }), tags = c.querySelector('.tool-tags'), stop = tags && tags.previousElementSibling && tags.previousElementSibling.tagName === 'H3' ? tags.previousElementSibling : null;
     if (stop) ps = ps.filter(function (e) { return e !== stop; }); if (c.querySelector('.faq,.who-grid,.stat-row') && ps.length < 4) return;
     var keep = phone ? 1 : 2; while (keep < ps.length && ps[keep - 1].tagName === 'H3') keep++;

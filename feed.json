@@ -7,6 +7,38 @@
   "language": "en",
   "items": [
     {
+      "id": "https://www.sdadvisory.in/insights/does-the-dpdp-act-apply-to-your-ai-tools.html",
+      "url": "https://www.sdadvisory.in/insights/does-the-dpdp-act-apply-to-your-ai-tools.html",
+      "title": "Does the DPDP Act Apply to Your AI Tools?",
+      "summary": "Yes, in most cases. Which everyday AI uses count, where the Act stops, what your vendor doesn’t cover, and six things to do before 13 May 2027.",
+      "content_text": "Yes, in most cases. Which everyday AI uses count, where the Act stops, what your vendor doesn’t cover, and six things to do before 13 May 2027.",
+      "date_published": "2026-12-26T09:00:00Z",
+      "tags": [
+        "AI Resilience & Governance"
+      ],
+      "authors": [
+        {
+          "name": "Siddharth Dutt"
+        }
+      ]
+    },
+    {
+      "id": "https://www.sdadvisory.in/insights/machine-learning-or-generative-ai-which-fits-your-it-problem.html",
+      "url": "https://www.sdadvisory.in/insights/machine-learning-or-generative-ai-which-fits-your-it-problem.html",
+      "title": "Machine Learning or Generative AI: Which Fits Your IT Problem?",
+      "summary": "A number, a rank or a category points to machine learning. Text points to generative AI. Six common IT problems matched to the tool that fits.",
+      "content_text": "A number, a rank or a category points to machine learning. Text points to generative AI. Six common IT problems matched to the tool that fits.",
+      "date_published": "2026-12-26T09:00:00Z",
+      "tags": [
+        "Intelligent IT Operations"
+      ],
+      "authors": [
+        {
+          "name": "Siddharth Dutt"
+        }
+      ]
+    },
+    {
       "id": "https://www.sdadvisory.in/insights/the-ai-native-noc-agents-twins-and-humans-share-the-console.html",
       "url": "https://www.sdadvisory.in/insights/the-ai-native-noc-agents-twins-and-humans-share-the-console.html",
       "title": "The AI-Native NOC: Agents, Twins and Humans Share the Console",

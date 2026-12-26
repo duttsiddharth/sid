@@ -10,7 +10,7 @@
       { text: "Built for CIOs, CTOs, IT Operations, ITSM & GCC leaders" },
       { text: "Assess Your AI Readiness", href: "/assessment.html" },
       { text: "Take the Free DPDP Check", href: "/dpdp-readiness-check.html" },
-      { text: "Book a Consultation", href: "https://calendly.com/dutt-siddharth/free-30-min-consultation", external: true }
+      { text: "Book a Consultation", href: "https://calendly.com/dutt-siddharth/free-30-min-consultation?utm_source=website&utm_medium=banner&utm_campaign=" + (location.pathname.split("/").pop().replace(/\.html$/, "").replace(/^index$/, "") || "home"), external: true }
     ],
     bottom: [
       { text: "AI Transformation Advisory", href: "/ai-transformation-advisory.html" },

@@ -6,7 +6,23 @@
     <atom:link href="https://www.sdadvisory.in/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical insights on AI transformation, intelligent IT operations, AI + ITSM, AI resilience and enterprise AI architecture — from someone who has run enterprise IT service delivery.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 18 Nov 2026 19:37:08 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Does the DPDP Act Apply to Your AI Tools?</title>
+      <link>https://www.sdadvisory.in/insights/does-the-dpdp-act-apply-to-your-ai-tools.html</link>
+      <guid isPermaLink="true">https://www.sdadvisory.in/insights/does-the-dpdp-act-apply-to-your-ai-tools.html</guid>
+      <category>AI Resilience &amp; Governance</category>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Yes, in most cases. Which everyday AI uses count, where the Act stops, what your vendor doesn’t cover, and six things to do before 13 May 2027.</description>
+    </item>
+    <item>
+      <title>Machine Learning or Generative AI: Which Fits Your IT Problem?</title>
+      <link>https://www.sdadvisory.in/insights/machine-learning-or-generative-ai-which-fits-your-it-problem.html</link>
+      <guid isPermaLink="true">https://www.sdadvisory.in/insights/machine-learning-or-generative-ai-which-fits-your-it-problem.html</guid>
+      <category>Intelligent IT Operations</category>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0000</pubDate>
+      <description>A number, a rank or a category points to machine learning. Text points to generative AI. Six common IT problems matched to the tool that fits.</description>
+    </item>
     <item>
       <title>The AI-Native NOC: Agents, Twins and Humans Share the Console</title>
       <link>https://www.sdadvisory.in/insights/the-ai-native-noc-agents-twins-and-humans-share-the-console.html</link>

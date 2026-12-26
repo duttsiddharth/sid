@@ -238,6 +238,13 @@
     v = { first: here, from: ref && ref.host !== location.host ? ref.hostname : 'Direct or unknown', utm: utm };
     try { sessionStorage.setItem(K, JSON.stringify(v)); } catch (e) { /* storage off */ }
   }
+  // booking links: add the first page of the visit and the site that brought the visitor, just before the link opens
+  function book(e) {
+    var a = e.target.closest && e.target.closest('a[href*="calendly.com/"]'); if (!a) return;
+    var u = new URL(a.href); u.searchParams.set('utm_content', 'first page: ' + String(v.first).slice(0, 100)); u.searchParams.set('utm_term', 'came from: ' + String(v.utm || v.from).slice(0, 100)); a.href = u.href;
+  }
+  document.addEventListener('click', book, true); document.addEventListener('auxclick', book, true);
+
   document.querySelectorAll('form[action*="formspree.io"]').forEach(function (f) {
     function tag(n, val) { if (!val) return; var i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = String(val).slice(0, 200); f.appendChild(i); }
     tag('Sent from page', here); tag('Previous page', ref && ref.host === location.host ? ref.pathname : ''); tag('First page of visit', v.first); tag('Came from', v.from); tag('Campaign', v.utm);
