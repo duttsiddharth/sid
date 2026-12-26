@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="https://www.sdadvisory.in/img/og/dpdp-readiness-check.jpg">
 
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=31">
+<link rel="stylesheet" href="site.css?v=32">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -100,6 +100,7 @@
 </section>
 
 <section class="content dq" id="check">
+  <p class="fine legal-note">By starting, you accept the <a href="terms.html">Terms of Use</a>. This is general guidance, not legal or professional advice.</p>
   <div class="dq-bar" aria-hidden="true"><i id="dqBar"></i></div>
   <div id="dqCards">
     <div class="quiz-card" data-key="inventory">
@@ -223,8 +224,9 @@
       <input type="hidden" name="DPDP check result" id="dqHidden" value="Not completed">
       <input type="hidden" name="_subject" value="New DPDP readiness check lead">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <label class="agree" for="k-agree"><input type="checkbox" id="k-agree" name="Agreed to terms" value="Yes, terms of 26 December 2026" required><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a> and have read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>. I understand the result is not legal advice or proof of compliance.</span></label>
       <button class="btn btn-primary" type="submit">Email My Breakdown</button>
-      <p class="fine">We use your details only to reply. See the <a href="privacy.html">privacy notice</a>.</p>
+      <p class="fine">We use your details only to reply.</p>
     </form>
     <p class="ok" role="status"><strong>Thanks, your request has been sent.</strong> I’ll reply by email.</p>
     <p class="err" role="alert">Something went wrong sending your request. Please try again in a moment.</p>

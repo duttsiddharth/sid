@@ -61,7 +61,7 @@
 }
 </script>
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=31">
+<link rel="stylesheet" href="site.css?v=32">
 </head>
 <body class="sd-page">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -110,9 +110,10 @@
         <textarea id="c-msg" name="Message" required placeholder="What are you trying to solve, and where are you today?"></textarea>
         <input type="hidden" name="_subject" value="New website enquiry (contact form)">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+        <label class="agree" for="c-agree"><input type="checkbox" id="c-agree" name="Agreed to terms" value="Yes, terms of 26 December 2026" required><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a> and have read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>
         <button class="btn btn-primary" type="submit">Send Message →</button>
         <noscript><p class="fine">JavaScript is off in your browser: the form still works, and will show the form service’s confirmation page after you send.</p></noscript>
-        <p class="fine">We use your details only to reply. See the <a href="privacy.html">privacy notice</a>.</p>
+        <p class="fine">We use your details only to reply.</p>
       </form>
       <p class="ok" role="status"><strong>Thanks — your message has been sent.</strong> We will reply by email.</p>
       <p class="err" role="alert">Something went wrong sending your message. Please try again in a moment.</p>

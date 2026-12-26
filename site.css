@@ -940,3 +940,14 @@ html.js .nd-sub>ul{min-height:0;overflow:hidden;margin-block:0}
 html.js .nd-more.is-more .nd-sub{grid-template-rows:1fr;visibility:inherit;opacity:1;transition:grid-template-rows .38s var(--glide),opacity .3s ease-out .05s}
 @media (max-width:1080px){.nd-tog{width:44px;height:44px;margin-top:-22px;right:4px}.nd-tog:hover{background:var(--sky)}.nav-drop .nd-sub a b{font-weight:500}}
 @media (prefers-reduced-motion:reduce){html.js .nd-sub,.nd-tog svg{transition:none!important}}
+/* agreement tick boxes and short notices */
+form label.agree{display:flex;gap:.7rem;align-items:flex-start;margin:1.3rem 0 1.2rem;font-size:.98rem;font-weight:500;line-height:1.5;color:var(--ink-2);cursor:pointer}
+form label.agree input[type=checkbox]{width:22px;height:22px;min-height:0;margin:.05rem 0 0;padding:0;flex:none;accent-color:var(--accent)}
+form label.agree a{text-decoration:underline;text-underline-offset:3px}
+.brief form label.agree{flex-basis:100%;width:100%;margin:.9rem 0 0;color:#fff;text-align:left}
+.brief form label.agree a{color:#fff}
+body .content .legal-note{margin:0 0 1.4rem;max-width:none}.article-body .legal-note{margin:2.4rem 0 0;padding-top:1.1rem;border-top:1px solid var(--line)}
+body .demo-note{flex:1 0 100%;margin:.35rem 0 0;max-width:none}
+.accel-actions,.proj-foot{flex-wrap:wrap}
+.brief form label.agree{order:3}.brief form .btn{order:2}.brief form .fine{order:4}
+@media (max-width:760px){.brief form label.agree{order:1;margin:.3rem 0 .5rem}}
