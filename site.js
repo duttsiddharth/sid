@@ -266,8 +266,12 @@
     var k = Object.keys(OFFERS).filter(function (x) { return OFFERS[x][0] === sel.value; })[0], c = k && OFFERS[k];
     head.textContent = c ? 'Request a quote' : base[3]; msg.placeholder = c ? c[1] : base[1]; btn.textContent = c ? 'Request Quote \u2192' : base[2]; sub.value = c ? 'Quote request: ' + c[0].replace('Quote for ', '') : base[0];
   }
+  var TOPIC = { advise: 'AI readiness and strategy', ops: 'Intelligent IT operations (AIOps, ITSM automation)', deliver: 'Transformation and delivery (PMO, service transition, GCC)' }[new URLSearchParams(location.search).get('topic')];
+  if (TOPIC) sel.value = TOPIC;
   sel.addEventListener('change', sync); sync();
-  [['sd-dpdp', 'DPDP check result', 'DPDP'], ['sd-aisec', 'AI security check result', 'AI security']].forEach(function (r) {
+  var CH = [['sd-dpdp', 'DPDP check result', 'DPDP'], ['sd-aisec', 'AI security check result', 'AI security']];
+  try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('sd-chk:') === 0) CH.push([k, k.slice(7) + ' check result', k.slice(7)]); }); } catch (e) { /* storage off */ }
+  CH.forEach(function (r) {
     var res = null; try { res = sessionStorage.getItem(r[0]); } catch (e) { /* storage off */ } if (!res) return;
     var l = document.createElement('label'), c = document.createElement('input'); l.className = 'c-attach'; c.type = 'checkbox'; c.name = r[1]; c.value = res; c.checked = true;
     l.appendChild(c); l.appendChild(document.createTextNode(' Include my ' + r[2] + ' check result: ' + res.split('.')[0])); btn.parentNode.insertBefore(l, btn);

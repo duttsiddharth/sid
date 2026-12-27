@@ -2,12 +2,12 @@
 (function () {
   'use strict';
   var D = {
-    record: ['System record', 'Auditors start from an AI inventory and an AI bill of materials: the models, data, prompts and tools inside each system.', 'Write one page for this system: its purpose, owner, model and version, data sources, tools and suppliers.'],
-    testing: ['Security testing', 'The guidelines ask for security testing made for AI, including attempts to trick the model, at least every 12 months.', 'List the ways someone could trick this system or reach its data, then plan a test of the top three.'],
-    access: ['Access and permissions', 'AI agents should have their own identity, approved tools and only the permissions they need.', 'List every tool, account and data source it can use, and remove what it doesn\u2019t need.'],
-    stop: ['Human control', 'Authorised people must be able to interrupt or override the AI, and high-risk systems need an emergency stop.', 'Name who can switch it off, write down the steps, and try them once.'],
-    incident: ['Incidents and logs', 'CERT-In asks for qualifying incidents to be reported within six hours, and for security logs to be kept for at least 180 days.', 'Add this system to your incident plan, and check how long its logs are kept.'],
-    suppliers: ['Suppliers', 'Auditors look for supplier checks, contract terms on security and changes, and a fallback if the supplier fails.', 'Ask your main AI supplier for its security evidence, and how it will warn you about model changes.']
+    record: ['System record', 'Auditors start from an AI inventory and an AI bill of materials: the models, data, prompts and tools inside each system.', 'Write one page for this system: its purpose, owner, model and version, data sources, tools and suppliers.', '% of AI systems with a complete record'],
+    testing: ['Security testing', 'The guidelines ask for security testing made for AI, including attempts to trick the model, at least every 12 months.', 'List the ways someone could trick this system or reach its data, then plan a test of the top three.', '% of serious findings fixed and retested'],
+    access: ['Access and permissions', 'AI agents should have their own identity, approved tools and only the permissions they need.', 'List every tool, account and data source it can use, and remove what it doesn\u2019t need.', 'Number of permissions it has but doesn\u2019t need'],
+    stop: ['Human control', 'Authorised people must be able to interrupt or override the AI, and high-risk systems need an emergency stop.', 'Name who can switch it off, write down the steps, and try them once.', 'Minutes to switch it off in a test'],
+    incident: ['Incidents and logs', 'CERT-In asks for qualifying incidents to be reported within six hours, and for security logs to be kept for at least 180 days.', 'Add this system to your incident plan, and check how long its logs are kept.', 'Hours to prepare a report in a rehearsal'],
+    suppliers: ['Suppliers', 'Auditors look for supplier checks, contract terms on security and changes, and a fallback if the supplier fails.', 'Ask your main AI supplier for its security evidence, and how it will warn you about model changes.', '% of AI suppliers with security evidence on file']
   };
   var RANK = ['access', 'testing', 'incident', 'stop', 'record', 'suppliers']; // ties: what limits harm comes first
   var LEVEL = [
@@ -47,6 +47,9 @@
       clearTimeout(moving); moving = setTimeout(function () { if (at === k) show(k + 1, true); }, calm ? 120 : 420);
     });
   });
+  /* arriving from a service page with the first answer already chosen (#a1 to #a4) */
+  var first = /^#a([1-4])$/.exec(location.hash), one = first && cards[0].querySelectorAll('input')[first[1] - 1];
+  if (one) { one.checked = true; one.dispatchEvent(new Event('change', { bubbles: true })); show(1, true); }
   $('dqBack').addEventListener('click', function () { clearTimeout(moving); if (at) show(at - 1, true); });
   $('dqNext').addEventListener('click', function () {
     clearTimeout(moving);
@@ -89,7 +92,7 @@
       var b = el('div', '', 'bar'), f = document.createElement('i'); f.style.width = Math.max(3, r.s / 3 * 100) + '%'; b.appendChild(f); d.appendChild(b); d.appendChild(el('b', r.s + '/3')); bars.appendChild(d);
     });
     var ol = $('dqGaps'); ol.textContent = ''; $('dqGapsH').textContent = top.length ? (gaps.length > 3 ? 'Close these three first' : 'Close these first') : ''; $('dqGapsH').hidden = !top.length;
-    top.forEach(function (r) { var li = document.createElement('li'); li.appendChild(el('b', D[r.k][0])); li.appendChild(el('span', D[r.k][1])); var p = el('p', ''); p.appendChild(el('strong', 'First step: ')); p.appendChild(document.createTextNode(D[r.k][2])); li.appendChild(p); ol.appendChild(li); });
+    top.forEach(function (r) { var li = document.createElement('li'); li.appendChild(el('b', D[r.k][0])); li.appendChild(el('span', D[r.k][1])); var p = el('p', ''); p.appendChild(el('strong', 'First step: ')); p.appendChild(document.createTextNode(D[r.k][2])); li.appendChild(p); var t = el('p', '', 'gn-track'); t.appendChild(el('strong', 'Track: ')); t.appendChild(document.createTextNode(D[r.k][3])); li.appendChild(t); ol.appendChild(li); });
     var line = L[1] + ' risk ' + risk + '/32, readiness ' + total + '/' + max + (top.length ? '. First gaps: ' + top.map(function (r) { return D[r.k][0] + ' ' + r.s + '/3'; }).join(', ') : '. No gaps') + (why.length ? '. May be rated higher: ' + why.length + ' reason' + (why.length > 1 ? 's' : '') : '');
     $('dqHidden').value = line; try { sessionStorage.setItem('sd-aisec', line); } catch (e) { /* storage off */ }
     box.hidden = true; $('scoreResult').style.display = 'block'; $('dqLead').hidden = false; $('scoreResult').focus({ preventScroll: true }); go($('scoreResult'));

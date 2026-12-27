@@ -2,14 +2,14 @@
 (function () {
   'use strict';
   var D = {
-    inventory: ['AI inventory', 'You can\u2019t meet the other duties for data you don\u2019t know about.', 'List every AI tool in use, including unofficial ones, with its data, purpose and owner.'],
-    consent: ['Notice and consent', 'Notices must state the purpose, and withdrawing must be as easy as agreeing (sections 5 and 6).', 'Compare what your notices say with what your AI tools do, starting with customer-facing ones.'],
-    vendors: ['AI vendors', 'You stay responsible for processing done on your behalf, and you need a valid contract (section 8).', 'Check retention, model training and deletion terms for your most-used AI vendor.'],
-    decisions: ['Decisions about people', 'Data used for a decision that affects someone must be complete, accurate and consistent (section 8(3)).', 'List the decisions AI influences, and add a human check to the ones that matter most.'],
-    erasure: ['Erasure', 'Data must be erased when consent is withdrawn or the purpose is served, unless a law requires you to keep it (section 8(7)).', 'Trace one person\u2019s data through prompts, search indexes and vendor copies, then write down how to remove it.'],
-    security: ['Security', 'Reasonable safeguards are required, and failing here carries the highest penalty: up to \u20B9250 crore.', 'Restrict access, mask personal data in prompts, and keep logs for at least a year.'],
-    breach: ['Breach response', 'You must tell affected people and the Board without delay, then send the Board a detailed report within 72 hours. The penalty is up to \u20B9200 crore.', 'Add AI tools and vendors to your breach plan, and rehearse it once.'],
-    requests: ['Requests and complaints', 'People can ask to see, correct or erase their data, and requests must be handled within 90 days.', 'Publish a named contact and track every request in your service desk tool.']
+    inventory: ['AI inventory', 'You can\u2019t meet the other duties for data you don\u2019t know about.', 'List every AI tool in use, including unofficial ones, with its data, purpose and owner.', '% of AI tools with a completed data record'],
+    consent: ['Notice and consent', 'Notices must state the purpose, and withdrawing must be as easy as agreeing (sections 5 and 6).', 'Compare what your notices say with what your AI tools do, starting with customer-facing ones.', '% of AI uses covered by a clear notice'],
+    vendors: ['AI vendors', 'You stay responsible for processing done on your behalf, and you need a valid contract (section 8).', 'Check retention, model training and deletion terms for your most-used AI vendor.', '% of AI vendors with reviewed terms'],
+    decisions: ['Decisions about people', 'Data used for a decision that affects someone must be complete, accurate and consistent (section 8(3)).', 'List the decisions AI influences, and add a human check to the ones that matter most.', '% of these decisions with a human check'],
+    erasure: ['Erasure', 'Data must be erased when consent is withdrawn or the purpose is served, unless a law requires you to keep it (section 8(7)).', 'Trace one person\u2019s data through prompts, search indexes and vendor copies, then write down how to remove it.', 'Days to remove one person\u2019s data everywhere'],
+    security: ['Security', 'Reasonable safeguards are required, and failing here carries the highest penalty: up to \u20B9250 crore.', 'Restrict access, mask personal data in prompts, and keep logs for at least a year.', '% of AI tools with access limits and logs'],
+    breach: ['Breach response', 'You must tell affected people and the Board without delay, then send the Board a detailed report within 72 hours. The penalty is up to \u20B9200 crore.', 'Add AI tools and vendors to your breach plan, and rehearse it once.', 'Hours to prepare the report in a rehearsal'],
+    requests: ['Requests and complaints', 'People can ask to see, correct or erase their data, and requests must be handled within 90 days.', 'Publish a named contact and track every request in your service desk tool.', '% of requests answered within 90 days']
   };
   var RANK = ['security', 'breach', 'inventory', 'vendors', 'consent', 'erasure', 'requests', 'decisions']; // ties: larger penalties first, then what the rest depends on
   var $ = function (id) { return document.getElementById(id); };
@@ -47,6 +47,9 @@
       clearTimeout(moving); moving = setTimeout(function () { if (at === k) show(k + 1, true); }, calm ? 120 : 420);
     });
   });
+  /* arriving from a service page with the first answer already chosen (#a1 to #a4) */
+  var first = /^#a([1-4])$/.exec(location.hash), one = first && cards[0].querySelectorAll('input')[first[1] - 1];
+  if (one) { one.checked = true; one.dispatchEvent(new Event('change', { bubbles: true })); show(1, true); }
   $('dqBack').addEventListener('click', function () { clearTimeout(moving); if (at) show(at - 1, true); });
   $('dqNext').addEventListener('click', function () {
     clearTimeout(moving);
@@ -73,7 +76,7 @@
       var b = el('div', '', 'bar'), f = document.createElement('i'); f.style.width = Math.max(3, r.s / 3 * 100) + '%'; b.appendChild(f); d.appendChild(b); d.appendChild(el('b', r.s + '/3')); bars.appendChild(d);
     });
     var ol = $('dqGaps'); ol.textContent = ''; $('dqGapsH').textContent = top.length ? (gaps.length > 3 ? 'Close these three first' : 'Close these first') : ''; $('dqGapsH').hidden = !top.length;
-    top.forEach(function (r) { var li = document.createElement('li'); li.appendChild(el('b', D[r.k][0])); li.appendChild(el('span', D[r.k][1])); var p = el('p', ''); p.appendChild(el('strong', 'First step: ')); p.appendChild(document.createTextNode(D[r.k][2])); li.appendChild(p); ol.appendChild(li); });
+    top.forEach(function (r) { var li = document.createElement('li'); li.appendChild(el('b', D[r.k][0])); li.appendChild(el('span', D[r.k][1])); var p = el('p', ''); p.appendChild(el('strong', 'First step: ')); p.appendChild(document.createTextNode(D[r.k][2])); li.appendChild(p); var t = el('p', '', 'gn-track'); t.appendChild(el('strong', 'Track: ')); t.appendChild(document.createTextNode(D[r.k][3])); li.appendChild(t); ol.appendChild(li); });
     var line = total + '/' + max + ' (' + tier.split(':')[0] + ')' + (top.length ? '. First gaps: ' + top.map(function (r) { return D[r.k][0] + ' ' + r.s + '/3'; }).join(', ') : '. No gaps');
     $('dqHidden').value = line; try { sessionStorage.setItem('sd-dpdp', line); } catch (e) { /* storage off */ }
     box.hidden = true; $('scoreResult').style.display = 'block'; $('dqLead').hidden = false; $('scoreResult').focus({ preventScroll: true }); go($('scoreResult'));

@@ -1085,3 +1085,36 @@ body .demo-note{flex:1 0 100%;margin:.35rem 0 0;max-width:none}
 .dq.is-live .dq-nav{justify-content:space-between!important;width:100%;max-width:1000px!important;box-sizing:border-box}#dqNext{margin-left:auto}
 .buddy{transition:opacity .25s ease-out}
 body:has(.dq .quiz-card:hover) .buddy{opacity:0!important}
+/* service checks: three-step scale, first question on service pages, list of all checks */
+.sec-scale.three{grid-template-columns:repeat(3,1fr);max-width:480px}.sec-scale.three li.on:nth-child(1){background:#FFBE93}.sec-scale.three li.on:nth-child(2){background:#B9CBFF}.sec-scale.three li.on:nth-child(3){background:#8FE6E1}
+.dq-teaser h2{max-width:20em}.dq-teaser .muted{margin-bottom:1.6rem}
+.dq-teaser .quiz-card h3.quiz-q{font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.25;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
+.dq-teaser a.q-card{text-decoration:none;color:inherit}.dq .quiz-opts a.q-card:focus-visible{outline:3px solid #8FB0FF;outline-offset:3px}
+.ck-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:2rem}.ck-col h3{margin:0 0 .9rem;font-size:1.15rem}
+.ck{display:flex;align-items:center;gap:14px;margin:0 0 10px;padding:13px 16px;border-radius:20px;background:#F3F7FF;color:inherit;text-decoration:none;transition:background-color .3s ease-out,transform .4s var(--glide)}
+.ck:hover{background:#E6EFFF;transform:translateX(3px)}.ck:focus-visible{outline:3px solid #8FB0FF;outline-offset:3px}
+.ck .q-ico{width:44px;height:44px;border-radius:15px;background:#fff}.ck .q-ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ck b{display:block;color:var(--ink);font-weight:700;line-height:1.3}.ck span span{display:block;color:var(--ink-2);font-size:.93rem}
+@media (max-width:900px){.ck-cols{grid-template-columns:1fr;gap:22px}}
+@media (prefers-reduced-motion:reduce){.ck{transition:none}.ck:hover{transform:none}}
+.dq-nav #dqError{flex:0 0 100%;max-width:none!important;order:3;margin:0!important;text-align:right}
+.dq.dq-teaser>*{max-width:none!important}
+.dq.dq-teaser .quiz-card h3.quiz-q{max-width:30em}
+.dq.is-live #dqNext{margin-left:auto!important}
+/* outcomes and metrics: one scorecard on every service page */
+.gains>.muted{margin-bottom:1.6rem}.gains .fine{margin-top:1.1rem}
+.gn{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 10px;text-align:left}
+.gn thead th{padding:0 26px 2px;color:#4A587E;font-weight:650;font-size:1rem}.gn thead th:first-child{width:32%}.gn thead th:nth-child(2){width:28%}
+.gn tbody th,.gn tbody td{background:#F3F7FF;padding:24px 26px;vertical-align:middle;line-height:1.5;color:var(--ink-2);font-weight:500}
+.gn tbody th{border-radius:24px 0 0 24px;color:var(--ink);font-weight:750;font-size:1.15rem;line-height:1.3;letter-spacing:-.015em}
+.gn tbody th>.q-ico,.gn tbody th>span{vertical-align:middle}.gn tbody th>span:last-child{display:inline-block;width:calc(100% - 68px)}
+.gn .q-ico{display:inline-grid;width:50px;height:50px;margin-right:16px;border-radius:17px;background:#fff}.gn .q-ico svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gn tbody td:last-child{border-radius:0 24px 24px 0;background:#DDF4F2;color:#234560}
+.gn td b{display:block;color:var(--ink);font-weight:750;font-size:1.06rem}.gn-how,.gn-ev{display:block}.gn-ev{margin-top:.5rem;color:#0B5F5B;font-weight:650}
+.dq-gaps li{display:flex;flex-direction:column}#scoreResult .dq-gaps p.gn-track{margin-top:auto;padding:.75rem 1rem;border-radius:16px;background:#DDF4F2;color:#0F1F47}#scoreResult .dq-gaps p:nth-last-child(2){margin-bottom:1.1rem}
+@media (max-width:860px){
+  .gn,.gn tbody,.gn tr,.gn tbody th,.gn tbody td{display:block;width:auto}.gn thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .gn tr{margin-bottom:14px;border-radius:24px;overflow:hidden;background:#F3F7FF}.gn tbody th,.gn tbody td,.gn tbody td:last-child{border-radius:0;padding:18px 20px}.gn tbody th{padding-bottom:0}.gn tbody td{padding-top:12px}.gn tbody td:last-child{padding-top:16px}
+  .gn td::before{content:attr(data-label);display:block;margin-bottom:.15rem;color:#4A587E;font-weight:650;font-size:.95rem}
+}
+@media print{.gn-track{border:1px solid #9ED9D5}}
