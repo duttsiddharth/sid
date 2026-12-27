@@ -125,6 +125,18 @@
     function links(it) { return arr(it.querySelectorAll('.nav-drop a')).filter(function (a) { var s = a.closest('.nd-sub'); return !s || s.parentNode.classList.contains('is-more'); }); }
     function more(li, on) { li.classList.toggle('is-more', on); li.querySelector('.nd-tog').setAttribute('aria-expanded', on ? 'true' : 'false'); if (!on) li._pin = false; }
     var nav = items[0].closest('nav'), sheet = document.createElement('span'); sheet.className = 'nav-sheet'; sheet.setAttribute('aria-hidden', 'true'); nav.insertBefore(sheet, nav.firstChild); nav.classList.add('has-sheet');
+    if (fine) items.forEach(function (it) {   // one soft highlight per panel glides to the row under the pointer
+      var cols = it.querySelector('.nd-cols'); if (!cols) return;
+      var glow = document.createElement('span'); glow.className = 'nd-glow'; glow.setAttribute('aria-hidden', 'true'); cols.insertBefore(glow, cols.firstChild); cols.classList.add('has-glow');
+      cols.addEventListener('mouseover', function (e) {
+        var a = e.target.closest('li a'); if (!a || !cols.contains(a)) { if (!e.target.closest('.nd-tog')) glow.classList.remove('on'); return; }
+        var r = a.getBoundingClientRect(), c = cols.getBoundingClientRect(), first = !glow.classList.contains('on');
+        function put() { glow.style.width = r.width + 'px'; glow.style.height = r.height + 'px'; glow.style.transform = 'translate(' + (r.left - c.left) + 'px,' + (r.top - c.top) + 'px)'; }
+        if (first) { glow.classList.add('jump'); put(); void glow.offsetWidth; glow.classList.add('on'); void glow.offsetWidth; glow.classList.remove('jump'); } else put();
+      });
+      cols.addEventListener('mouseleave', function () { glow.classList.remove('on'); });
+      cols.addEventListener('click', function (e) { if (e.target.closest('.nd-tog')) glow.classList.remove('on'); });
+    });
     function current() { return items.filter(function (o) { return o.classList.contains('is-open'); })[0]; }
     function hold(el, fn) { el.style.transition = 'none'; fn(); void el.offsetWidth; el.style.transition = ''; }   // apply a start position without animating to it
     function lay() {   // sheet follows the open panel; from closed it appears in place, from another tab it glides
@@ -156,7 +168,10 @@
       d.addEventListener('click', function (e) { if (e.target.closest('a')) shut(it); });
       arr(d.querySelectorAll('.nd-more')).forEach(function (li) {
         var b = li.querySelector('.nd-tog'), hv;
-        function size() { setTimeout(lay, 20); setTimeout(lay, 400); }
+        function size() {   // the sheet grows with the submenu, frame by frame, so the text never runs past its edge
+          var end = Date.now() + 520; if (!desk()) return; sheet.classList.add('follow');
+          (function step() { if (it.classList.contains('is-open')) sheet.style.height = d.offsetHeight + 'px'; if (Date.now() < end && it.classList.contains('is-open')) requestAnimationFrame(step); else sheet.classList.remove('follow'); })();
+        }
         b.addEventListener('click', function (e) { e.stopPropagation(); clearTimeout(hv); var shown = li.classList.contains('is-more'); if (shown && !li._pin && fine && desk()) li._pin = true; else { more(li, !shown); li._pin = !shown; } size(); });
         li.addEventListener('keydown', function (e) { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); var on = e.key === 'ArrowRight'; if (!on && li.querySelector('.nd-sub').contains(document.activeElement)) li.querySelector('a').focus(); more(li, on); li._pin = on; size(); });
         if (fine) { li.addEventListener('mouseenter', function () { if (!desk()) return; hv = setTimeout(function () { if (!li.classList.contains('is-more')) { more(li, true); size(); } }, 120); }); li.addEventListener('mouseleave', function () { clearTimeout(hv); }); }
