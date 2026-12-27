@@ -23,24 +23,33 @@
   $('dqDays').textContent = left > 1 ? left + ' days until the main duties begin on 13\u00a0May\u00a02027.' : left === 1 ? 'The main duties begin tomorrow, 13\u00a0May\u00a02027.' : 'The main duties began on 13\u00a0May\u00a02027.';
 
   function picked(c) { return c.querySelector('input:checked'); }
+  /* progress: one step per question, and a finished step takes you back to that question */
+  var steps = cards.map(function (c, k) { var b = document.createElement('i'); if (c.dataset.part === '2' && cards[k - 1].dataset.part === '1') b.className = 'gap'; $('dqBar').appendChild(b); return b; });
+  function paint() { steps.forEach(function (b, k) { b.classList.toggle('done', !!picked(cards[k])); b.classList.toggle('now', k === at); }); }
   function show(i, move) {
     var dir = i >= at ? 1 : -1; at = i;
-    cards.forEach(function (c, k) { c.hidden = k !== i; });
-    $('dqBar').style.width = (i + (picked(cards[i]) ? 1 : 0)) / cards.length * 100 + '%';
+    cards.forEach(function (c, k) { c.hidden = k !== i; }); paint();
     $('dqBack').style.visibility = i ? 'visible' : 'hidden'; $('dqNext').textContent = i === cards.length - 1 ? 'See My Result' : 'Next'; $('dqError').textContent = '';
     if (move) {
-      cards[i].style.setProperty('--tx', 22 * dir + 'px'); cards[i].classList.remove('dq-in'); void cards[i].offsetWidth; cards[i].classList.add('dq-in');
+      cards[i].style.setProperty('--tx', 26 * dir + 'px'); cards[i].classList.remove('dq-in'); void cards[i].offsetWidth; cards[i].classList.add('dq-in');
       cards[i].querySelector('.quiz-q').focus({ preventScroll: true });
-      var top = box.getBoundingClientRect().top; if (top < 0 || top > innerHeight * .5) go(box);
+      var r = box.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight - 40) go($('dqBar'));
     }
   }
   box.classList.add('is-live'); show(0, false);
-  cards.forEach(function (c) { c.addEventListener('change', function (e) {
-    c.querySelectorAll('label').forEach(function (l) { l.classList.toggle('selected', l.contains(e.target)); });
-    $('dqError').textContent = ''; $('dqBar').style.width = (at + 1) / cards.length * 100 + '%';
-  }); });
-  $('dqBack').addEventListener('click', function () { if (at) show(at - 1, true); });
+  /* tapping a card selects it and moves on; arrow keys only select, so keyboard users press Next */
+  var tapped = 0, moving = 0;
+  cards.forEach(function (c, k) {
+    c.addEventListener('pointerup', function (e) { if (e.target.closest('.q-card')) tapped = Date.now(); });
+    c.addEventListener('change', function (e) { c.querySelectorAll('label').forEach(function (l) { l.classList.toggle('selected', l.contains(e.target)); }); $('dqError').textContent = ''; paint(); });
+    c.addEventListener('click', function (e) {
+      if (e.target.tagName !== 'INPUT' || Date.now() - tapped > 700 || k !== at || k === cards.length - 1) return;
+      clearTimeout(moving); moving = setTimeout(function () { if (at === k) show(k + 1, true); }, calm ? 120 : 420);
+    });
+  });
+  $('dqBack').addEventListener('click', function () { clearTimeout(moving); if (at) show(at - 1, true); });
   $('dqNext').addEventListener('click', function () {
+    clearTimeout(moving);
     if (!picked(cards[at])) { $('dqError').textContent = 'Choose the answer closest to your situation to continue.'; return; }
     if (at < cards.length - 1) show(at + 1, true); else result();
   });

@@ -256,7 +256,8 @@
     'ml': ['Quote for machine learning for IT operations', 'What would you like to predict, which tools hold the data, and roughly how far back does it go?'],
     'gov': ['Quote for AI governance', 'Which AI tools do your teams use today, and has a customer, auditor or board asked how you control them?'],
     'res': ['Quote for AI resilience review', 'Which services depend on AI, which provider or model is behind them, and what happens today if it stops?'],
-    'gcc': ['Quote for GCC setup and operating model', 'What work would the centre own, have you chosen a location or model yet, and what is still undecided?']
+    'gcc': ['Quote for GCC setup and operating model', 'What work would the centre own, have you chosen a location or model yet, and what is still undecided?'],
+    'sec': ['Quote for AI security audit readiness', 'Which AI systems do you run, what can they do without approval, and has anyone asked you for an audit?']
   };
   var o = OFFERS[new URLSearchParams(location.search).get('offer')], sel = form.querySelector('select'), msg = form.querySelector('textarea'), sub = form.querySelector('[name="_subject"]'), btn = form.querySelector('button[type="submit"]'), head = document.querySelector('#send h2'), base = [sub.value, msg.placeholder, btn.textContent, head.textContent];
   if (o) sel.value = o[0];
@@ -266,9 +267,9 @@
     head.textContent = c ? 'Request a quote' : base[3]; msg.placeholder = c ? c[1] : base[1]; btn.textContent = c ? 'Request Quote \u2192' : base[2]; sub.value = c ? 'Quote request: ' + c[0].replace('Quote for ', '') : base[0];
   }
   sel.addEventListener('change', sync); sync();
-  var res = null; try { res = sessionStorage.getItem('sd-dpdp'); } catch (e) { /* storage off */ }
-  if (res) {
-    var l = document.createElement('label'), c = document.createElement('input'); l.className = 'c-attach'; c.type = 'checkbox'; c.name = 'DPDP check result'; c.value = res; c.checked = true;
-    l.appendChild(c); l.appendChild(document.createTextNode(' Include my DPDP check result: ' + res.split('.')[0])); btn.parentNode.insertBefore(l, btn);
-  }
+  [['sd-dpdp', 'DPDP check result', 'DPDP'], ['sd-aisec', 'AI security check result', 'AI security']].forEach(function (r) {
+    var res = null; try { res = sessionStorage.getItem(r[0]); } catch (e) { /* storage off */ } if (!res) return;
+    var l = document.createElement('label'), c = document.createElement('input'); l.className = 'c-attach'; c.type = 'checkbox'; c.name = r[1]; c.value = res; c.checked = true;
+    l.appendChild(c); l.appendChild(document.createTextNode(' Include my ' + r[2] + ' check result: ' + res.split('.')[0])); btn.parentNode.insertBefore(l, btn);
+  });
 })();
