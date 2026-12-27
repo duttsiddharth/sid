@@ -162,17 +162,17 @@
   <div class="accel-head"><h3>Enterprise AI Assistant — conversational AI for IT operations</h3><span class="status ">Prototype accelerator</span></div>
   <dl>
     <dt>Problem</dt><dd>Operations teams lose time searching runbooks, knowledge bases and operational documentation for answers.</dd>
-    <dt>Approach</dt><dd>A retrieval-augmented conversational assistant that answers questions in natural language, grounded in your IT knowledge base, runbooks and operational documents.</dd>
-    <dt>Technology</dt><dd>Claude API, RAG with vector search, Python, Streamlit, Hugging Face Spaces. Modular, so domain-specific knowledge bases can be swapped in.</dd>
-    <dt>Outcome</dt><dd>A working natural-language query interface over IT knowledge. No performance metric is claimed for this accelerator.</dd>
+    <dt>Approach</dt><dd>An assistant that finds the most relevant documents, then answers from them in plain language and names its sources. It is designed to work with your own knowledge base and runbooks.</dd>
+    <dt>Technology</dt><dd>Large language model on Groq, vector search with ChromaDB, Python, Streamlit, Hugging Face Spaces. Modular, so the model and the knowledge base can be swapped.</dd>
+    <dt>Outcome</dt><dd>A working question-and-answer tool over a small library of technology notes. No performance metric is claimed for this accelerator.</dd>
     <dt>Evidence</dt><dd>Public live demo on Hugging Face Spaces.</dd>
   </dl>
   <div class="sample">
     <h4>Sample result</h4>
-    <p class="fine">An example we wrote to show the kind of answer the assistant is designed to give.</p>
+    <p class="fine">An example we wrote from one of the notes in the demo. A live answer will be longer and worded differently.</p>
     <div class="sample-grid">
-      <div class="sample-in"><h5>What goes in</h5><p>“An agent is stuck in Not Ready. What should I do?”</p></div>
-      <div class="sample-out"><h5>What comes back</h5><dl><div><dt>Answer</dt><dd>Log the agent out from the admin console, then restart their desktop application. If the state is still wrong, check the message queue on the telephony server.</dd></div><div><dt>Knowledge used</dt><dd>Contact centre runbook, agent state section</dd></div></dl></div>
+      <div class="sample-in"><h5>What goes in</h5><p>“How do AI agents work?”</p></div>
+      <div class="sample-out"><h5>What comes back</h5><dl><div><dt>Answer</dt><dd>They work towards a goal without being told each step. They respond to changes around them, plan ahead, and work with other agents and systems.</dd></div><div><dt>What to watch in production</dt><dd>Track response times and error rates, control what each agent can access, and plan for failures</dd></div><div><dt>Source named</dt><dd>AI Agents note</dd></div></dl></div>
     </div>
   </div>
   <div class="accel-actions"><a class="btn btn-primary" href="contact.html?topic=pilot">Ask About a Pilot</a><a class="btn btn-secondary" href="https://huggingface.co/spaces/duttsiddharth/enterprise-ai-assistant" target="_blank" rel="noopener">View demo</a><p class="fine demo-note">Prototype for evaluation only. Do not enter personal or confidential data. If the demo is asleep, select “Restart this Space” on its page.</p></div>
