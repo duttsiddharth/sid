@@ -257,6 +257,7 @@
   };
   var o = OFFERS[new URLSearchParams(location.search).get('offer')], sel = form.querySelector('select'), msg = form.querySelector('textarea'), sub = form.querySelector('[name="_subject"]'), btn = form.querySelector('button[type="submit"]'), head = document.querySelector('#send h2'), base = [sub.value, msg.placeholder, btn.textContent, head.textContent];
   if (o) sel.value = o[0];
+  if (new URLSearchParams(location.search).get('topic') === 'pilot') { sel.value = 'Accelerators (SmartDesk, Co-Pilot, AI Assistant)'; base[1] = 'Which solution interests you, which ticket or monitoring tools do you use, and what would you like to improve?'; }
   function sync() {
     var k = Object.keys(OFFERS).filter(function (x) { return OFFERS[x][0] === sel.value; })[0], c = k && OFFERS[k];
     head.textContent = c ? 'Request a quote' : base[3]; msg.placeholder = c ? c[1] : base[1]; btn.textContent = c ? 'Request Quote \u2192' : base[2]; sub.value = c ? 'Quote request: ' + c[0].replace('Quote for ', '') : base[0];

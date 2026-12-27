@@ -790,6 +790,7 @@ body{background-image:none}
 .page.active{animation:pageIn .4s cubic-bezier(.22,1,.36,1)}
 @keyframes pageIn{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.page.active{animation:none}.nav-tab{transition:none}}
+.sd-next{margin-top:18px;padding:18px 20px;border-radius:18px;background:#E8F0FF}.sd-next strong{font-size:16px}.sd-next p{margin:6px 0 14px;font-size:15px;line-height:1.55;color:var(--text2)}.sd-next a{display:inline-block;padding:11px 20px;border-radius:999px;background:#2348E8;color:#fff;font-weight:600;font-size:15px;text-decoration:none}.sd-next a:hover{background:#1B3BC4}.sd-next a:focus-visible{outline:3px solid #0F1F47;outline-offset:2px}
 </style>
 <meta property="og:image" content="https://www.sdadvisory.in/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -1419,6 +1420,7 @@ function renderAIResult(r, ticketId) {
     </div>
     <div class="card-title">Auto-Response Drafted for User</div>
     <div class="ai-response-box">${esc(r.autoResponse).replace(/\n/g, '<br>')}</div>
+    <div class="sd-next"><strong>Want this on your own tickets?</strong><p>Tell us which ticket tool you use and what slows your team down. Please don’t send real ticket data.</p><a href="contact.html?topic=pilot">Ask About a Pilot</a></div>
   `;
 }
 

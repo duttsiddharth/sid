@@ -79,7 +79,7 @@
 }
 </script>
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=32">
+<link rel="stylesheet" href="site.css?v=33">
 </head>
 <body class="sd-page">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -125,7 +125,15 @@
     <dt>Outcome</dt><dd>In the prototype, roughly 38–42% of tickets were auto-resolved, ~2.5 hours per day of manual triage saved, and triage time cut from about 8 minutes to about 90 seconds.</dd>
     <dt>Evidence</dt><dd>Interactive prototype and written case study. Figures are prototype benchmarks, not a named-client result.</dd>
   </dl>
-  <div class="accel-actions"><a class="btn btn-secondary" href="case-study-smartdesk.html">Read case study</a><a class="btn btn-secondary" href="smartdesk.html">View simulated demo</a></div>
+  <div class="sample">
+    <h4>Sample result</h4>
+    <p class="fine">Taken from the SmartDesk simulation on this site, which runs on preset rules.</p>
+    <div class="sample-grid">
+      <div class="sample-in"><h5>What goes in</h5><p>“VPN not connecting. I get ‘Authentication failed, server unreachable’ and I have a client demo in 30 minutes.”</p></div>
+      <div class="sample-out"><h5>What comes back</h5><dl><div><dt>Category</dt><dd>Network</dd></div><div><dt>Priority</dt><dd>High</dd></div><div><dt>Route</dt><dd>L2 support</dd></div><div><dt>Response target</dt><dd>2 hours</dd></div><div><dt>Reply drafted for the user</dt><dd>“Your ticket has been flagged as High priority and escalated to our L2 engineering team. A senior engineer has been briefed on your issue and will contact you shortly.”</dd></div></dl></div>
+    </div>
+  </div>
+  <div class="accel-actions"><a class="btn btn-primary" href="contact.html?topic=pilot">Ask About a Pilot</a><a class="btn btn-secondary" href="case-study-smartdesk.html">Read case study</a><a class="btn btn-secondary" href="smartdesk.html">View simulated demo</a></div>
 </article></section>
 </div>
 <div class="tab-panel" id="ai-incident-copilot" data-tab-title="AI Incident Co-Pilot">
@@ -138,7 +146,15 @@
     <dt>Outcome</dt><dd>20% MTTR reduction (prototype benchmark), with faster, more consistent incident communication.</dd>
     <dt>Evidence</dt><dd>Live prototype and written case study. Treat the figure as an accelerator benchmark, not a client claim.</dd>
   </dl>
-  <div class="accel-actions"><a class="btn btn-secondary" href="case-study-ai-incident-copilot.html">Read case study</a><a class="btn btn-secondary" href="https://ai-incident-co-pilot-1.onrender.com/" target="_blank" rel="noopener">View demo</a><p class="fine demo-note">Prototype for evaluation only. Do not enter personal or confidential data.</p></div>
+  <div class="sample">
+    <h4>Sample result</h4>
+    <p class="fine">An example we wrote from the prototype’s own priority rules and runbooks. A live result will be worded differently.</p>
+    <div class="sample-grid">
+      <div class="sample-in"><h5>What goes in</h5><p>“All 150 contact centre agents are unable to log in. Phones show ‘Registering’. SIP 408 timeouts in the logs. Call server CPU at 95%.”</p></div>
+      <div class="sample-out"><h5>What comes back</h5><dl><div><dt>Priority</dt><dd>P1, more than 100 users affected</dd></div><div><dt>Likely cause</dt><dd>The call server is overloaded, so phone registrations are timing out</dd></div><div><dt>Next steps</dt><dd>Check the processes using the most CPU, test the network path to the server, then review its registration logs</dd></div><div><dt>Update drafted for stakeholders</dt><dd>“Agents cannot log in or take calls. The call server is overloaded and engineers are working to restore it.”</dd></div><div><dt>Before anyone acts</dt><dd>An engineer reviews the analysis and the update</dd></div></dl></div>
+    </div>
+  </div>
+  <div class="accel-actions"><a class="btn btn-primary" href="contact.html?topic=pilot">Ask About a Pilot</a><a class="btn btn-secondary" href="case-study-ai-incident-copilot.html">Read case study</a><a class="btn btn-secondary" href="https://ai-incident-co-pilot-1.onrender.com/" target="_blank" rel="noopener">View demo</a><p class="fine demo-note">Prototype for evaluation only. Do not enter personal or confidential data.</p></div>
 </article></section>
 </div>
 <div class="tab-panel" id="enterprise-ai-assistant" data-tab-title="Enterprise AI Assistant">
@@ -151,7 +167,15 @@
     <dt>Outcome</dt><dd>A working natural-language query interface over IT knowledge. No performance metric is claimed for this accelerator.</dd>
     <dt>Evidence</dt><dd>Public live demo on Hugging Face Spaces.</dd>
   </dl>
-  <div class="accel-actions"><a class="btn btn-secondary" href="https://duttsiddharth-enterprise-ai-assistant.hf.space/" target="_blank" rel="noopener">View demo</a><p class="fine demo-note">Prototype for evaluation only. Do not enter personal or confidential data.</p></div>
+  <div class="sample">
+    <h4>Sample result</h4>
+    <p class="fine">An example we wrote to show the kind of answer the assistant is designed to give.</p>
+    <div class="sample-grid">
+      <div class="sample-in"><h5>What goes in</h5><p>“An agent is stuck in Not Ready. What should I do?”</p></div>
+      <div class="sample-out"><h5>What comes back</h5><dl><div><dt>Answer</dt><dd>Log the agent out from the admin console, then restart their desktop application. If the state is still wrong, check the message queue on the telephony server.</dd></div><div><dt>Knowledge used</dt><dd>Contact centre runbook, agent state section</dd></div></dl></div>
+    </div>
+  </div>
+  <div class="accel-actions"><a class="btn btn-primary" href="contact.html?topic=pilot">Ask About a Pilot</a><a class="btn btn-secondary" href="https://huggingface.co/spaces/duttsiddharth/enterprise-ai-assistant" target="_blank" rel="noopener">View demo</a><p class="fine demo-note">Prototype for evaluation only. Do not enter personal or confidential data. If the demo is asleep, select “Restart this Space” on its page.</p></div>
 </article></section>
 </div>
 <div class="tab-panel" id="ai-resilience" data-tab-title="AI Resilience by Design">
@@ -164,6 +188,11 @@
     <dt>Outcome</dt><dd>8 failure simulations, a 14-dimension resilience scorecard and a CIO dashboard. All figures in the model are illustrative.</dd>
     <dt>Evidence</dt><dd>Interactive model and overview page.</dd>
   </dl>
+  <div class="sample">
+    <h4>Sample result</h4>
+    <p class="fine">From the interactive model, with illustrative figures.</p>
+    <a class="sample-pic" href="ai-resilience/"><img src="img/resilience-model.webp" alt="The interactive model in AI-degraded mode: business capabilities keep running on a local model, rules, runbooks, cached knowledge and people." loading="lazy" width="1100" height="546"></a>
+  </div>
   <div class="accel-actions"><a class="btn btn-secondary" href="ai-resilience-by-design.html">Read overview</a><a class="btn btn-secondary" href="ai-resilience/">Launch model</a></div>
 </article></section>
 </div>
@@ -244,7 +273,7 @@
     <span>ITIL Expert · PRINCE2 Practitioner · AWS Certified Solutions Architect</span>
   </div>
 </footer>
-<script src="site.js?v=11" defer></script>
+<script src="site.js?v=12" defer></script>
 <script src="motion.js?v=10" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c2af5f69b5e44c0199b711cf1d4ae370"}'></script>
