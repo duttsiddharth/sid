@@ -966,3 +966,7 @@ body .demo-note{flex:1 0 100%;margin:.35rem 0 0;max-width:none}
 @media (max-width:760px){.sample-grid{grid-template-columns:minmax(0,1fr)}.accel .sample dl>div{grid-template-columns:minmax(0,1fr)}}
 .accel .accel-actions{align-items:center}.accel .accel-actions>.demo-note,.proj-foot>.demo-note{flex:1 0 100%!important;max-width:none!important;margin:.35rem 0 0!important}
 .accel .sample-in p{margin:0}
+
+/* overview tag on the two parent services */
+.nav-drop em.ov{background:#E6EFFF;color:#2140C4}
+.nav-drop.wide{width:min(1010px,calc(100vw - 48px))}

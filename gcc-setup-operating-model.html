@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; form-action 'self' https://formspree.io; frame-src 'self'; object-src 'none'; base-uri 'self'">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js')</script>
+
+<title>GCC Setup and Operating Model Advisory | SD Advisory</title>
+<meta name="description" content="Advice on setting up a Global Capability Centre: compare captive, managed and BOT models, then plan the operating model, people, transition and governance.">
+<meta name="author" content="Siddharth Dutt">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.sdadvisory.in/gcc-setup-operating-model.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="GCC Setup and Operating Model Advisory">
+<meta property="og:description" content="Advice on setting up a Global Capability Centre: compare captive, managed and BOT models, then plan the operating model, people, transition and governance.">
+<meta property="og:url" content="https://www.sdadvisory.in/gcc-setup-operating-model.html">
+<meta property="og:site_name" content="SD Advisory">
+<meta property="og:image" content="https://www.sdadvisory.in/img/og/gcc-setup-operating-model.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GCC Setup and Operating Model Advisory">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GCC Setup and Operating Model Advisory">
+<meta name="twitter:description" content="Advice on setting up a Global Capability Centre: compare captive, managed and BOT models, then plan the operating model, people, transition and governance.">
+<meta name="twitter:image" content="https://www.sdadvisory.in/img/og/gcc-setup-operating-model.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "GCC Setup and Operating Model",
+  "serviceType": "GCC Setup and Operating Model",
+  "description": "Advice on setting up a Global Capability Centre: compare captive, managed and BOT models, then plan the operating model, people, transition and governance.",
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "SD Advisory",
+    "url": "https://www.sdadvisory.in/"
+  },
+  "url": "https://www.sdadvisory.in/gcc-setup-operating-model.html"
+}
+</script>
+
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=34">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.sdadvisory.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "GCC Setup and Operating Model",
+      "item": "https://www.sdadvisory.in/gcc-setup-operating-model.html"
+    }
+  ]
+}
+</script>
+</head>
+<body class="sd-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<nav aria-label="Primary">
+  <a href="index.html" class="nav-logo" aria-label="SD Advisory home">
+    <img src="logo-mark.svg?v=2" width="42" height="42" alt="">
+    <span class="nav-brand">
+      <span class="nav-brand-name">SD Advisory</span>
+      <span class="nav-brand-tag">Enterprise AI Transformation</span>
+    </span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="nav-menu">
+    <div class="nav-item is-current"><a class="nav-top" href="index.html#services">Services</a><div class="nav-drop wide" id="menu-services"><div class="nd-in"><div class="nd-cols"><div class="nd-group"><p>Advise</p><ul><li><a href="ai-transformation-advisory.html"><b>AI Transformation Advisory</b><span>Strategy, roadmap and governance</span></a></li><li><a href="ai-governance.html"><b>AI Governance<em>New</em></b><span>Register, risk levels and owners</span></a></li><li class="nd-more"><div class="nd-row"><a href="dpdp-ai-compliance.html"><b>DPDP Compliance for AI</b><span>Data protection for your AI tools</span></a><button type="button" class="nd-tog" aria-expanded="false" aria-controls="sub-dpdp" aria-label="More on DPDP Compliance for AI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nd-sub" id="sub-dpdp"><ul><li><a href="dpdp-readiness-check.html"><b>Free readiness check</b><span>8 questions and a score</span></a></li><li><a href="sample-dpdp-report.html"><b>Sample report<em>New</em></b><span>What you get, made-up company</span></a></li></ul></div></li><li><a href="ai-resilience-review.html"><b>AI Resilience Review<em>New</em></b><span>What happens when your AI fails</span></a></li><li><a href="machine-learning-it-operations.html"><b>Machine Learning Advice</b><span>What to predict, build or buy</span></a></li></ul></div><div class="nd-group"><p>Transform</p><ul><li><a href="intelligent-it-operations.html"><b>Intelligent IT Operations<em class="ov">Overview</em></b><span>The full operations offer</span></a></li><li><a href="aiops-consulting.html"><b>AIOps Consulting</b><span>Less alert noise, faster diagnosis</span></a></li><li><a href="ai-for-itsm.html"><b>AI for ITSM</b><span>Triage, summaries and self-service</span></a></li><li><a href="servicenow-automation.html"><b>ServiceNow Automation</b><span>Governed workflows and integrations</span></a></li><li><a href="itil-governance.html"><b>ITSM &amp; ITIL Governance</b><span>Incident, problem and change</span></a></li></ul></div><div class="nd-group"><p>Deliver</p><ul><li><a href="transformation-delivery.html"><b>Transformation &amp; Delivery<em class="ov">Overview</em></b><span>Programmes, PMO and transitions</span></a></li><li><a href="managed-services-transformation.html"><b>Managed Services Transformation</b><span>Transitions, SLAs and vendors</span></a></li><li><a href="gcc-setup-operating-model.html" aria-current="page"><b>GCC Setup &amp; Operating Model<em>New</em></b><span>Captive, managed or BOT</span></a></li></ul></div></div><div class="nd-foot"><a href="index.html#services">See all services<span class="arr" aria-hidden="true">→</span></a><a href="start-here.html">Not sure where to start?<span class="arr" aria-hidden="true">→</span></a></div></div></div></div>
+    <div class="nav-item"><a class="nav-top" href="accelerators.html">Solutions</a><div class="nav-drop" id="menu-solutions"><div class="nd-in"><div class="nd-cols"><div class="nd-group"><ul><li><a href="accelerators.html#smartdesk"><b>SmartDesk</b><span>AI triage for support tickets</span></a></li><li><a href="accelerators.html#ai-incident-copilot"><b>AI Incident Co-Pilot</b><span>Help during major incidents</span></a></li><li><a href="accelerators.html#enterprise-ai-assistant"><b>Enterprise AI Assistant</b><span>Answers from your own knowledge</span></a></li><li><a href="ai-resilience-by-design.html"><b>AI Resilience by Design</b><span>Keep running when AI fails</span></a></li></ul></div></div><div class="nd-foot"><a href="accelerators.html">See all solutions<span class="arr" aria-hidden="true">→</span></a><a href="smartdesk.html">Try the SmartDesk demo<span class="arr" aria-hidden="true">→</span></a></div></div></div></div>
+    <div class="nav-item"><a class="nav-top" href="case-studies.html">Case Studies</a><div class="nav-drop" id="menu-case-studies"><div class="nd-in"><div class="nd-cols"><div class="nd-group"><ul><li><a href="case-study-smartdesk.html"><b>SmartDesk</b><span>42% auto-resolved in a prototype</span></a></li><li><a href="case-study-ai-incident-copilot.html"><b>AI Incident Co-Pilot</b><span>20% lower MTTR in a prototype</span></a></li><li><a href="case-study-sla-transformation.html"><b>SLA Transformation</b><span>96% to 99.8% on a delivery engagement</span></a></li></ul></div></div><div class="nd-foot"><a href="case-studies.html">See all case studies<span class="arr" aria-hidden="true">→</span></a></div></div></div></div>
+    <div class="nav-item"><a class="nav-top" href="blog.html">Insights</a><div class="nav-drop" id="menu-insights"><div class="nd-in"><div class="nd-cols"><div class="nd-group"><ul><li><a href="blog.html#ai-transformation"><b>AI Transformation</b></a></li><li><a href="blog.html#intelligent-it-operations"><b>Intelligent IT Operations</b></a></li><li><a href="blog.html#ai-itsm"><b>AI + ITSM</b></a></li><li><a href="blog.html#ai-resilience-governance"><b>AI Resilience &amp; Governance</b></a></li><li><a href="blog.html#enterprise-ai-architecture"><b>Enterprise AI Architecture</b></a></li></ul></div></div><div class="nd-foot"><a href="blog.html">See all articles<span class="arr" aria-hidden="true">→</span></a></div></div></div></div>
+    <div class="nav-item"><a class="nav-top" href="index.html#about">About</a><div class="nav-drop" id="menu-about"><div class="nd-in"><div class="nd-cols"><div class="nd-group"><ul><li><a href="index.html#about"><b>Why SD Advisory</b><span>Who runs it and how we think</span></a></li><li><a href="index.html#method"><b>How we work</b><span>Six steps, from discover to scale</span></a></li><li><a href="experiments.html"><b>Built in Public</b><span>Prototypes and experiments</span></a></li></ul></div></div></div></div></div>
+    <div class="nav-item"><a class="nav-top" href="contact.html">Contact</a><div class="nav-drop" id="menu-contact"><div class="nd-in"><div class="nd-cols"><div class="nd-group"><ul><li><a href="contact.html#send"><b>Send a message</b><span>Replies come by email</span></a></li><li><a href="https://calendly.com/dutt-siddharth/free-30-min-consultation?utm_source=website&amp;utm_medium=menu&amp;utm_campaign=gcc-setup-operating-model" target="_blank" rel="noopener"><b>Book a consultation</b><span>Free, 30 minutes</span></a></li><li><a href="https://www.linkedin.com/company/sd-advisory-consulting/" target="_blank" rel="noopener"><b>SD Advisory on LinkedIn</b><span>Follow the company page</span></a></li><li><a href="https://www.linkedin.com/in/siddharth-dutt" target="_blank" rel="noopener"><b>Siddharth on LinkedIn</b><span>Connect with the founder</span></a></li></ul></div></div></div></div></div>
+    <a href="assessment.html" class="nav-cta">Assess Your AI Readiness</a>
+  </div>
+</nav>
+<main id="main">
+
+<section class="page-hero has-scene t-mint">
+  <div class="hero-scene"><video class="loop" width="800" height="600" muted loop playsinline preload="none" poster="img/robot/gcc.webp?v=3" aria-hidden="true" tabindex="-1"><source src="img/robot/gcc.mp4?v=3" type="video/mp4"></video></div>
+  <div class="breadcrumb"><a href="index.html">Home</a> / <a href="index.html#services">Services</a> / GCC Setup and Operating Model</div>
+  <div class="section-label">Advisory service</div>
+  <h1>GCC Setup &amp; Operating Model</h1>
+  <p class="lede">Advice for companies planning a Global Capability Centre, or fixing one that has drifted into a back office. We help you choose the model, design how the centre works and plan the move of each service.</p>
+  <div class="hero-cta">
+    <a href="assessment.html" class="btn btn-primary">Assess Your AI Readiness<span class="arr" aria-hidden="true">→</span></a>
+    <a href="https://calendly.com/dutt-siddharth/free-30-min-consultation?utm_source=website&amp;utm_medium=page&amp;utm_campaign=gcc-setup-operating-model" target="_blank" rel="noopener" class="btn btn-secondary">Book a Consultation</a>
+  </div>
+</section>
+
+<div class="sd-tabs" data-tabs data-label="GCC Setup and Operating Model sections">
+<div class="tab-panel" id="decisions" data-tab-title="Decisions to make">
+<section class="content"><div class="c-head">
+  <div class="section-label">The problem</div>
+  <h2>A centre can open well and still not work</h2></div><div class="c-body">
+  <p>Office, hiring and legal set-up get the attention, because they have visible dates. How the centre will make decisions, take over services and show its value is often left for later.</p>
+  <p>That is when head office keeps approving everything, knowledge stays with the old team, and the centre becomes a cheaper pair of hands. We help you settle those questions first.</p>
+</div></section>
+<section class="content wide">
+  <div class="section-label">What we cover</div>
+  <h2>Six decisions, in a sensible order</h2>
+  <div class="sd-card-grid c3"><div class="sd-card"><h3>Purpose and scope</h3><p>What the centre will own, what stays with head office, and how you will know it is working.</p></div><div class="sd-card"><h3>Sourcing model</h3><p>Captive, managed or Build-Operate-Transfer, compared on control, risk, effort and exit.</p></div><div class="sd-card"><h3>Location and entity</h3><p>The questions to settle on talent, cost, risk and structure, ready for your legal and tax advisers.</p></div><div class="sd-card"><h3>Operating model</h3><p>Teams, roles, decision rights and service levels, and how the centre works with head office day to day.</p></div><div class="sd-card"><h3>Transition</h3><p>Which service moves first, how knowledge is handed over, and what must be true before go-live.</p></div><div class="sd-card"><h3>Governance and AI</h3><p>Reviews, measures and controls for steady state, with AI planned into the work from the start.</p></div></div>
+</section>
+</div>
+<div class="tab-panel" id="models" data-tab-title="Which model fits">
+<section class="content wide">
+  <div class="section-label">Choosing the model</div>
+  <h2>Captive, managed or <span class="nb">Build-Operate-Transfer</span></h2>
+  <table class="pick-table">
+    <thead><tr><th scope="col">Model</th><th scope="col">How it works</th><th scope="col">Suits you when</th><th scope="col">Watch for</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Captive</th><td data-label="How it works">You own the entity, the people and the operation</td><td data-label="Suits you when">The work is core to your business and you want full control</td><td data-label="Watch for">You carry all the set-up effort and the early hiring risk</td></tr>
+      <tr><th scope="row">Managed</th><td data-label="How it works">A partner runs the centre for you under a contract</td><td data-label="Suits you when">You want to begin with less set-up, or the work is well defined</td><td data-label="Watch for">Knowledge can build up with the partner, so plan the exit first</td></tr>
+      <tr><th scope="row">Build-Operate-Transfer (BOT)</th><td data-label="How it works">A partner sets it up and runs it, then hands it to you</td><td data-label="Suits you when">You want to own it later but lack local experience today</td><td data-label="Watch for">Agree the transfer price, people terms and handover tests at the start</td></tr>
+    </tbody>
+  </table>
+  <p class="muted pick-note">Many centres mix models: core work in a captive team, with specialist or peak work through a partner.</p>
+</section>
+<section class="content"><div class="c-head">
+  <div class="section-label">Is it right for you?</div>
+  <h2>When a GCC may not be the answer</h2></div><div class="c-body">
+  <ul>
+    <li><strong>The work isn’t stable yet.</strong> Moving an unclear process moves the confusion with it.</li>
+    <li><strong>The team would be very small.</strong> Fixed costs and management time may outweigh the benefit. A managed service can be simpler.</li>
+    <li><strong>Cost is the only reason.</strong> Savings alone rarely keep leaders interested. Decide what else the centre should be good at.</li>
+    <li><strong>No senior sponsor.</strong> Without someone at head office who wants it to succeed, decisions stall.</li>
+  </ul>
+</div></section>
+</div>
+<div class="tab-panel" id="how-it-works" data-tab-title="How it works">
+<section class="content"><div class="c-head">
+  <div class="section-label">How it works</div>
+  <h2>Five steps from idea to steady state</h2></div><div class="c-body">
+  <ol class="steps">
+    <li><strong>Set the purpose.</strong> We agree the reasons, the scope and the measures with your leadership.</li>
+    <li><strong>Compare the options.</strong> We compare models and locations on the points that matter to you, with the assumptions written down.</li>
+    <li><strong>Design the operating model.</strong> We define teams, roles, decision rights, service levels and how work passes between sites.</li>
+    <li><strong>Plan the transition.</strong> We order the services, set the knowledge-transfer plan and agree the checks before each go-live.</li>
+    <li><strong>Set up steady state.</strong> We put in place reviews, reporting and improvement, so the centre keeps growing in value.</li>
+  </ol>
+</div></section>
+<section class="content"><div class="c-head">
+  <div class="section-label">What you get</div>
+  <h2>A plan your leadership can decide on</h2></div><div class="c-body">
+  <ul>
+    <li><strong>Options paper</strong> that compares the models, with a clear recommendation.</li>
+    <li><strong>Operating model design</strong> with roles, decision rights and service levels.</li>
+    <li><strong>Transition plan</strong> with the order of services and go-live checks.</li>
+    <li><strong>Governance calendar</strong> with the reviews, reports and measures for steady state.</li>
+    <li><strong>Risk register</strong> for set-up, people, transition and exit.</li>
+    <li><strong>GCC Setup Toolkit</strong> with the checklists and templates behind the plan.</li>
+  </ul>
+  <p class="muted">We advise on the model, the operation and the transition. Company registration, tax, employment law and property stay with your specialist advisers, and we give them clear questions to answer.</p>
+</div></section>
+<section class="content"><div class="c-head">
+  <div class="section-label">Who this is for</div>
+  <h2>Built for the people who will own the result</h2></div><div class="c-body">
+  <div class="who-grid"><div>CIOs and COOs weighing up a first centre</div><div>Leaders of a centre that has become a back office</div><div>Programme managers handed a GCC plan</div><div>IT service providers asked to propose a BOT model</div></div>
+</div></section>
+</div>
+<div class="tab-panel" id="faq" data-tab-title="FAQ">
+<section class="content"><div class="c-head">
+  <div class="section-label">Common questions</div>
+  <h2>Frequently asked questions</h2></div><div class="c-body">
+  <div class="faq"><details class="faq-item" open><summary>What is a GCC?</summary><div class="faq-a"><p>A Global Capability Centre is a team in another location that does work for its own parent company, such as IT, engineering, finance or analytics. It differs from outsourcing because the parent company sets the direction.</p></div></details><details class="faq-item"><summary>What is this advice based on?</summary><div class="faq-a"><p>It draws on hands-on work in IT service transition, service delivery and ITIL-based governance, along with a structured GCC Setup Toolkit. Those skills decide whether a centre runs well after it opens.</p></div></details><details class="faq-item"><summary>Do you handle registration, tax or hiring?</summary><div class="faq-a"><p>No. Those need licensed or specialist advisers. We define what you need from each of them and keep their work in step with the plan.</p></div></details><details class="faq-item"><summary>We already have a centre. Can you still help?</summary><div class="faq-a"><p>Yes. We can review the operating model, the decision rights and the service levels, and recommend what to change first.</p></div></details><details class="faq-item"><summary>Where does AI fit in?</summary><div class="faq-a"><p>AI changes how many people a task needs and which skills to hire. We plan for it in the operating model instead of adding it later. See <a href="ai-transformation-advisory.html">AI Transformation Advisory</a>.</p></div></details></div>
+</div></section>
+</div>
+</div>
+<div class="cta-band">
+  <div class="section-label" style="color:var(--rust);">Let's Talk</div>
+  <h2>Thinking about a Global Capability Centre?</h2>
+  <p>Book a free 30-minute call. We will talk through why you want a centre, which work it would own and which decisions come first.</p>
+  <div class="hero-cta">
+    <a href="assessment.html" class="btn btn-primary">Assess Your AI Readiness<span class="arr" aria-hidden="true">→</span></a>
+    <a href="https://calendly.com/dutt-siddharth/free-30-min-consultation?utm_source=website&amp;utm_medium=page&amp;utm_campaign=gcc-setup-operating-model" target="_blank" rel="noopener" class="btn btn-secondary">Book a Consultation</a>
+  </div>
+</div>
+
+<section class="funnel-links" aria-labelledby="keep-going">
+  <div class="sd-wrap">
+    <h2 id="keep-going">Keep going</h2>
+    <div class="sd-card-grid c4" style="max-width:none;margin:0">
+      <a class="sd-card" href="insights/the-hidden-cost-of-bad-service-transitions-and-how-to-avoid-sev-1s.html"><h3>Further reading</h3><p>The hidden cost of bad service transitions, and how to avoid Sev-1s.</p><span class="more">Read <span class="arr" aria-hidden="true">→</span></span></a>
+      <a class="sd-card" href="blog.html#intelligent-it-operations"><h3>Insights</h3><p>Articles on Intelligent IT Operations.</p><span class="more">Read <span class="arr" aria-hidden="true">→</span></span></a>
+      <a class="sd-card" href="contact.html?offer=gcc#send"><h3>Request a quote</h3><p>Tell us what the centre would do, and we will reply with a scope and price for the advice.</p><span class="more">Ask <span class="arr" aria-hidden="true">→</span></span></a>
+      <a class="sd-card" href="https://calendly.com/dutt-siddharth/free-30-min-consultation?utm_source=website&amp;utm_medium=page&amp;utm_campaign=gcc-setup-operating-model" target="_blank" rel="noopener"><h3>Talk</h3><p>A 30-minute consultation about your operations.</p><span class="more">Book <span class="arr" aria-hidden="true">→</span></span></a>
+    </div>
+    <h3 class="related-h">Explore Other Services</h3>
+    <div class="related-grid"><a class="related-card" href="transformation-delivery.html"><div class="rc-label">Service</div><div class="rc-title">Transformation &amp; Delivery</div></a><a class="related-card" href="managed-services-transformation.html"><div class="rc-label">Service</div><div class="rc-title">Managed Services Transformation</div></a><a class="related-card" href="itil-governance.html"><div class="rc-label">Service</div><div class="rc-title">ITSM &amp; ITIL Governance</div></a><a class="related-card" href="ai-governance.html"><div class="rc-label">Service</div><div class="rc-title">AI Governance</div></a></div>
+  </div>
+</section>
+
+</main>
+<footer class="sd-footer">
+  <div class="sd-footer-top">
+    <div>
+      <p class="f-kicker">SD Advisory · Enterprise AI Transformation Advisory</p>
+      <p class="f-statement">Enterprise IT, <span>Intelligently Run.</span></p>
+    </div>
+    <a href="assessment.html" class="btn btn-primary">Assess Your AI Readiness<span class="arr" aria-hidden="true">→</span></a>
+  </div>
+  <div class="sd-footer-grid">
+    <div>
+      <div class="f-brand"><img src="logo-mark.svg?v=2" width="46" height="46" alt="">SD Advisory</div>
+      <p class="f-tag">Enterprise AI transformation for IT operations. From reactive IT operations to intelligent, resilient and AI-enabled operations.</p>
+      <ul>
+        <li><a href="contact.html">Contact us</a></li>
+        <li><a href="https://www.linkedin.com/company/sd-advisory-consulting/" rel="noopener" target="_blank">Follow us on LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Services</h2>
+      <ul>
+        <li><a href="ai-transformation-advisory.html">AI Transformation Advisory</a></li>
+        <li><a href="intelligent-it-operations.html">Intelligent IT Operations</a></li>
+        <li><a href="accelerators.html">AI &amp; ITSM Accelerators</a></li>
+        <li><a href="transformation-delivery.html">Transformation &amp; Delivery</a></li>
+        <li><a href="gcc-setup-operating-model.html">GCC Setup &amp; Operating Model</a></li>
+        <li><a href="machine-learning-it-operations.html">Machine Learning Advice</a></li>
+        <li><a href="dpdp-ai-compliance.html">DPDP Compliance for AI</a></li>
+        <li><a href="ai-governance.html">AI Governance</a></li>
+        <li><a href="ai-resilience-review.html">AI Resilience Review</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="assessment.html">Free AI Readiness Assessment</a></li>
+        <li><a href="dpdp-readiness-check.html">Free DPDP Readiness Check</a></li>
+        <li><a href="ai-resilience-by-design.html">AI Resilience by Design</a></li>
+        <li><a href="case-studies.html">Case Studies</a></li>
+        <li><a href="blog.html">Insights</a></li>
+        <li><a href="start-here.html">Where to Start</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Company</h2>
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://calendly.com/dutt-siddharth/free-30-min-consultation?utm_source=website&amp;utm_medium=footer&amp;utm_campaign=gcc-setup-operating-model" rel="noopener" target="_blank">Book a Consultation</a></li>
+        <li><a href="experiments.html">Built in Public</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sd-footer-base">
+    <span>© 2026 SD Advisory. All rights reserved.</span>
+    <span>ITIL Expert · PRINCE2 Practitioner · AWS Certified Solutions Architect</span>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c2af5f69b5e44c0199b711cf1d4ae370"}'></script>
+<!-- End Cloudflare Web Analytics -->
+<script src="site.js?v=13" defer></script>
+<script src="motion.js?v=10" defer></script>
+  <script src="/ticker-banners.js?v=11" defer></script>
+</body>
+</html>

@@ -253,7 +253,10 @@
   var form = document.querySelector('#send form'); if (!form) return;
   var OFFERS = {
     'dpdp': ['Quote for DPDP compliance for AI', 'Which AI tools do you use, what personal data do they handle, and when do you need this done?'],
-    'ml': ['Quote for machine learning for IT operations', 'What would you like to predict, which tools hold the data, and roughly how far back does it go?']
+    'ml': ['Quote for machine learning for IT operations', 'What would you like to predict, which tools hold the data, and roughly how far back does it go?'],
+    'gov': ['Quote for AI governance', 'Which AI tools do your teams use today, and has a customer, auditor or board asked how you control them?'],
+    'res': ['Quote for AI resilience review', 'Which services depend on AI, which provider or model is behind them, and what happens today if it stops?'],
+    'gcc': ['Quote for GCC setup and operating model', 'What work would the centre own, have you chosen a location or model yet, and what is still undecided?']
   };
   var o = OFFERS[new URLSearchParams(location.search).get('offer')], sel = form.querySelector('select'), msg = form.querySelector('textarea'), sub = form.querySelector('[name="_subject"]'), btn = form.querySelector('button[type="submit"]'), head = document.querySelector('#send h2'), base = [sub.value, msg.placeholder, btn.textContent, head.textContent];
   if (o) sel.value = o[0];
