@@ -146,6 +146,7 @@
       if (!sheet.classList.contains('is-on') && +getComputedStyle(sheet).opacity < .05) hold(sheet, put); else put();
       sheet.classList.add('is-on');
     }
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { var it = current(); if (it && desk() && sheet.classList.contains('is-on') && Math.abs(sheet.offsetHeight - it._drop.offsetHeight) > 1) sheet.style.height = it._drop.offsetHeight + 'px'; }); items.forEach(function (it) { var d = it.querySelector('.nav-drop'); if (d) ro.observe(d); }); }   // on slow screens the sheet still ends at the full height
     function follow(it) {   // the sheet grows with a submenu, frame by frame, so the text never runs past its edge
       if (!desk()) return; var end = Date.now() + 520; sheet.classList.add('follow');
       (function step() { if (it.classList.contains('is-open')) sheet.style.height = it._drop.offsetHeight + 'px'; if (Date.now() < end && it.classList.contains('is-open')) requestAnimationFrame(step); else sheet.classList.remove('follow'); })();
