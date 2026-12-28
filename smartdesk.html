@@ -124,7 +124,7 @@ nav {
 
 /* PAGE HEADER */
 .page-header { margin-bottom: 32px; }
-.page-header h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 6px; }
+.page-header :is(h1,h2) { font-size: 26px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 6px; }
 .page-header p { color: var(--text2); font-size: 15px; }
 
 /* CARDS */
@@ -939,7 +939,7 @@ body{background-image:none}
 <!-- PAGE: TICKET QUEUE -->
 <div class="page" id="page-queue">
   <div class="page-header">
-    <h1>Ticket Queue</h1>
+    <h2>Ticket Queue</h2>
     <p>Tickets you submit here are triaged by the simulation. Click any ticket to view full details.</p>
   </div>
   <div id="ticketList">
@@ -953,7 +953,7 @@ body{background-image:none}
 <!-- PAGE: DASHBOARD -->
 <div class="page" id="page-dashboard">
   <div class="page-header">
-    <h1>Analytics Dashboard</h1>
+    <h2>Analytics Dashboard</h2>
     <p>Counts only the simulated tickets you submit in this browser session.</p>
   </div>
 
@@ -1006,7 +1006,7 @@ body{background-image:none}
 <!-- PAGE: WORKFLOW -->
 <div class="page" id="page-workflow">
   <div class="page-header">
-    <h1>How SmartDesk Works</h1>
+    <h2>How SmartDesk Works</h2>
     <p>The SmartDesk prototype pipeline, built on n8n + Claude API. This page simulates its steps.</p>
   </div>
 
@@ -2666,6 +2666,6 @@ loadScenario(1);
 })();
 
 </script>
-  <script src="/ticker-banners.js?v=12" defer></script>
+  <script src="/ticker-banners.js?v=13" defer></script>
 </body>
 </html>

@@ -43,7 +43,7 @@
   /* ---------- four pillars: hover or focus a pillar to bring its scene forward ---------- */
   var wide = window.matchMedia('(min-width: 1081px)'), jps = arr(document.querySelectorAll('.jp'));
   function pick(li) { jps.forEach(function (x) { x.classList.toggle('on', x === li); var v = x.querySelector('video'); if (v) sync(v); }); }
-  jps.forEach(function (li) { li.addEventListener('pointerenter', function () { if (wide.matches) pick(li); }); li.addEventListener('focusin', function () { if (wide.matches) pick(li); }); });
+  jps.forEach(function (li) { li.addEventListener('pointerenter', function () { clearTimeout(pick.t); if (wide.matches) pick.t = setTimeout(function () { pick(li); }, 180); }); li.addEventListener('pointerleave', function () { clearTimeout(pick.t); }); li.addEventListener('focusin', function () { if (wide.matches) pick(li); }); });
 
   /* ---------- short scene videos: play only while on screen ---------- */
   var vids = Array.prototype.slice.call(document.querySelectorAll('video.loop')), seen = new Set();

@@ -39,6 +39,7 @@
     ".sdt--bottom a.sdt__item:hover{color:#2348E8;text-decoration:underline}",
     ".sdt__close{position:absolute;right:0;top:0;height:100%;width:40px;border:0;background:linear-gradient(90deg,transparent,var(--sdt-bg) 35%);color:var(--sdt-mute);font-size:18px;cursor:pointer}",
     ".sdt__close:hover{color:#2348E8}",
+    ".sdt--bottom.is-away{transform:translateY(100%);visibility:hidden;transition:transform .3s ease-out,visibility 0s .3s}",
     "@keyframes sdt-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}",
     "@media (max-width:600px){:root{--sdt-h:32px}.sdt{font-size:12px}.sdt__item{padding:0 14px}.sdt__item::after{margin-left:28px}}",
     "@media (prefers-reduced-motion:reduce){.sdt__track{animation:none}.sdt{overflow-x:auto}}",
@@ -85,7 +86,10 @@
     var basePad = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
 
     function barH() { return top.bar.offsetHeight || 0; }
-    function botH() { return bottomOn ? bot.bar.offsetHeight : 0; }
+    /* the bottom banner shows at the top of a page and slides away while the visitor reads */
+    function room() { return document.documentElement.scrollHeight - (parseFloat(document.body.style.paddingBottom) || 0) + basePad - window.innerHeight; }
+    function away() { return room() > 160 && (window.pageYOffset || 0) > 120; }
+    function botH() { return bottomOn && !away() ? bot.bar.offsetHeight : 0; }
 
     function hideBottom() { bottomOn = false; bot.bar.remove(); document.body.style.paddingBottom = basePad + "px"; layout(); }
     try { if (sessionStorage.getItem(KEY)) { bottomOn = false; bot.bar.remove(); } } catch (e) {}
@@ -112,7 +116,8 @@
     }
     function layout() {
       var h = barH(), y = window.pageYOffset || 0, bh = botH();
-      document.body.style.paddingBottom = (basePad + bh) + "px";
+      bot.bar.classList.toggle("is-away", away());
+      document.body.style.paddingBottom = (basePad + (bottomOn && room() <= 160 ? bh : 0)) + "px";
       document.documentElement.style.scrollPaddingBottom = bh + "px";
       tracked.forEach(function (o) {
         if (o.kind === "top") o.el.style.top = Math.max(o.base, h - y + o.base) + "px";
