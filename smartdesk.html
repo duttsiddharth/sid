@@ -734,7 +734,7 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
       <div class="card">
         <div class="card-title">System architecture</div>
         <ol class="steps">
-          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><div><strong>1. Ticket intake</strong><p>Employee submits via Google Form or email. An n8n webhook captures it and parses the fields.</p></div></li>
+          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><div><strong>1. Ticket intake</strong><p>Works with any ticketing tool that can be integrated, such as ServiceNow. Connected in a pilot.</p></div></li>
           <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></span><div><strong>2. AI analysis (Claude API)</strong><p>n8n sends the ticket to Claude with a strict JSON prompt. AI returns category, priority, route, the ticket wording it relied on and a draft response.</p></div></li>
           <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg></span><div><strong>3. Smart routing (n8n IF nodes)</strong><p>Auto-Resolve emails the user and closes the ticket. L1 goes to an agent with a summary. L2 goes to a senior engineer with a briefing. Escalate alerts the manager on Slack.</p></div></li>
           <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><strong>4. Auto notification</strong><p>The user receives an AI-drafted email with a fix or an ETA. The agent receives a pre-filled summary. The manager receives critical alerts on Slack.</p></div></li>
@@ -1355,9 +1355,9 @@ loadScenario(1);
 
   // ── SCENE 1: TICKET INTAKE ──
   function scene1(t){
-    clr(); title('Step 1: Ticket intake','A form or email becomes a clean, structured ticket.');
+    clr(); title('Step 1: Ticket intake','A ticket from your own tool, ready for triage.');
     const L=stages(0.35,0.18,0.35,small()?122:0,small()?48:0,small()?146:0), s=small();
-    show(reveal(t,0.02,0.12),()=>sheet(...L.A,'Google Form or email',BLUE,ICE,[['Name','Rahul Mehta'],['Dept','Engineering'],['Title','VPN not working'],['Urgency','High',HOTT]],false,0.08,t));
+    show(reveal(t,0.02,0.12),()=>sheet(...L.A,'Your ticketing tool',BLUE,ICE,[['Name','Rahul Mehta'],['Dept','Engineering'],['Title','VPN not working'],['Urgency','High',HOTT]],false,0.08,t));
     flow(...L.j1,BLUE,reveal(t,0.3,0.12));
     show(reveal(t,0.4,0.12),()=>node(L.B,'n8n','Workflow engine',()=>icon('nodes',0,0,s?24:36,BLUE)));
     flow(...L.j2,TEAL,reveal(t,0.52,0.12));
@@ -1534,7 +1534,7 @@ loadScenario(1);
   const SCRIPTS = [
     "Hi! I am Alex, your SmartDesk guide. Let me show you how AI solves a real IT problem.",
     "The problem: IT teams spend time every day just sorting tickets. There had to be a smarter way.",
-    "Step one — Ticket Intake. Employee submits a ticket. n8n captures it instantly. No manual work needed.",
+    "Step one — Ticket Intake. A ticket starts in your ticketing tool. In a pilot, n8n picks it up.",
     "Step two — AI Triage. Claude reads the ticket, detects urgency, classifies it, and returns a decision.",
     "Step three — Smart Routing. n8n routes automatically. Low priority gets auto-resolved. Critical issues alert the manager on Slack.",
     "The results: in a pilot, we measure triage time and auto-resolution before and after, against your target."
