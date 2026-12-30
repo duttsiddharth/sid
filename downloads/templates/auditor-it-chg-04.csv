@@ -1,0 +1,3 @@
+release_id,service,environment,change_ref,authorised_by,authorised_on,released_by,released_on,version_authorised,version_released
+REL9001,Customer portal,Production,CHG62106,E1042,2026-11-12,E1059,2026-11-14,5.17.8,5.17.8
+REL9002,Mobile app,Test,,,,pipeline,2026-10-16,,5.4.1

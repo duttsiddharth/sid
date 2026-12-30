@@ -1,0 +1,3 @@
+account_id,owner,system,privileged,account_status,employment_status,mfa_enabled,created_on,last_sign_in,approved_by,last_reviewed_on
+adm-E1042,E1042,Cloud console,Yes,Enabled,Active,Yes,2024-05-31,2026-11-23,E1059,2026-11-05
+adm-E1076,E1076,Cloud console,Yes,Enabled,Active,Yes,2024-07-21,2026-11-25,E1093,2026-10-18

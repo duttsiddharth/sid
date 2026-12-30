@@ -1,0 +1,3 @@
+source_id,system,importance,logging_on,admin_actions_logged,last_event_on,kept_days,last_reviewed_on
+LOG302,Payments gateway 2,High,Yes,Yes,2026-11-30,400,2026-10-30
+LOG303,Payments gateway 3,High,Yes,Yes,2026-11-29,365,2026-10-28

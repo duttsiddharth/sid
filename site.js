@@ -156,6 +156,7 @@
     if (!id) return;
     var target = document.getElementById(id);
     if (!target) return;
+    if (target.matches('details.cg')) target.open = true; // a link to one control in the guide
     var hit = false;
     tabGroups.forEach(function (g) {
       g.panels.forEach(function (p, i) { if (p === target || p.contains(target)) { g.select(i, false, false, true); hit = true; } });

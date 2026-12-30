@@ -1,0 +1,3 @@
+problem_id,status,owner,opened_on,root_cause,fix_due_on,fixed_on,linked_incidents
+PRB3001,Closed,Network team,2026-05-15,Expired certificate not on the renewal list,2026-06-09,2026-06-04,4
+PRB3002,Closed,Network team,2026-06-15,Expired certificate not on the renewal list,2026-07-10,2026-07-05,12

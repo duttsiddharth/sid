@@ -1,0 +1,3 @@
+incident_id,priority,service,status,owner,opened_on,resolved_on,resolution,review_ref
+INC82001,P1,Network management,Resolved,Database team,2026-09-12,2026-09-12,Service restored and confirmed with the user,PRB3346
+INC82002,P3,Core banking,Closed,Service desk,2026-09-13,2026-09-17,Service restored and confirmed with the user,

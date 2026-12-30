@@ -1,0 +1,3 @@
+user_id,system,create_supplier,create_payment,approve_payment,develop_code,deploy_code,exception_approved_by,exception_expires_on
+E1042,Code platform,Yes,No,No,No,No,,
+E1059,Code platform,No,Yes,No,No,No,,
