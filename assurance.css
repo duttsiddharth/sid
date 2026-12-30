@@ -1,0 +1,22 @@
+/* Product screens on the audit testing page. Uses the tokens in site.css. */
+.shot{margin:0;padding:10px;border-radius:24px;background:#fff;box-shadow:0 1px 2px rgba(16,32,80,.06),0 18px 44px -18px rgba(16,32,80,.28)}
+.shot img{display:block;width:100%;height:auto;border-radius:15px;border:1px solid #DCE3EF}
+.shot figcaption{padding:.6rem .5rem .15rem;color:var(--ink-2);font-size:.9375rem;line-height:1.45}
+.page-hero.has-shot .hero-scene{-webkit-mask-image:none;mask-image:none;bottom:auto;top:50%;transform:translateY(-42%);right:var(--edge);width:min(41vw,580px)}
+section.content.proof{padding-top:0}
+.proof-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:1.8rem;padding:clamp(18px,3vw,40px);border-radius:32px;background:#EAF1FF}
+.proof-row.is-flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:#E6F6F4}.is-flip .proof-txt{order:2}
+section.content .proof-txt h3{margin:0 0 .7rem;font-size:1.45rem;line-height:1.25}
+.proof-txt dl{margin:1.2rem 0 0}
+.proof-txt dl>div{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:.2rem 1rem;padding:.7rem 0;border-top:1px solid rgba(33,64,196,.16)}
+.proof-txt dt{font-weight:600;color:var(--ink-2)}
+.proof-txt dd{margin:0;color:var(--ink);font-weight:650;line-height:1.45}
+.proof-link{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.1rem .5rem;min-height:44px;margin-top:.8rem;font-weight:700;text-decoration:none!important;border:0!important;background:none!important}
+.proof-link>span{text-decoration:underline;text-underline-offset:4px}
+.proof-link small{color:var(--ink-2);font-weight:500;font-size:.9375rem}
+@media (min-width:761px){.gn.chk thead th:not(:first-child),.gn.chk td{text-align:right;font-variant-numeric:tabular-nums}.gn.chk thead th:first-child{width:34%}}
+.gn.chk td b{font-size:inherit}
+@media (max-width:960px){.page-hero.has-shot .hero-scene{position:static;transform:none;width:100%;max-width:640px;margin:1.2rem 0 0}
+  .proof-row,.proof-row.is-flip{grid-template-columns:minmax(0,1fr)}.is-flip .proof-txt{order:0}}
+@media (max-width:640px){.proof-row{border-radius:26px}.shot{padding:7px;border-radius:19px}.shot img{border-radius:12px}}
+@media print{.shot{box-shadow:none;border:1px solid #B9CBF3}}

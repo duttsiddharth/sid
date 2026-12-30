@@ -269,11 +269,12 @@
   };
   var o = OFFERS[new URLSearchParams(location.search).get('offer')], sel = form.querySelector('select'), msg = form.querySelector('textarea'), sub = form.querySelector('[name="_subject"]'), btn = form.querySelector('button[type="submit"]'), head = document.querySelector('#send h2'), base = [sub.value, msg.placeholder, btn.textContent, head.textContent];
   if (o) sel.value = o[0];
-  if (new URLSearchParams(location.search).get('topic') === 'pilot') { sel.value = 'Accelerators (SmartDesk, Co-Pilot, AI Assistant)'; base[1] = 'Which solution interests you, which ticket or monitoring tools do you use, and what would you like to improve?'; 
+  if (new URLSearchParams(location.search).get('topic') === 'pilot') { sel.value = 'Accelerators (SmartDesk, Co-Pilot, AI Assistant, AUDHIT)'; base[1] = 'Which solution interests you, which ticket or monitoring tools do you use, and what would you like to improve?'; 
     var PILOT = {
       smartdesk: ['SmartDesk', 'Which ticket types take the most sorting, roughly how many do you get a week, and which ITSM tool do you use?'],
       copilot: ['AI Incident Co-Pilot', 'Which service has the most painful incidents, which monitoring tools do you use, and how long do incidents take to fix today?'],
-      assistant: ['Enterprise AI Assistant', 'Which documents do people search most, where are they kept, and who is allowed to see them?']
+      assistant: ['Enterprise AI Assistant', 'Which documents do people search most, where are they kept, and who is allowed to see them?'],
+      audhit: ['AUDHIT', 'Which control would you like to test, which system holds the records, and roughly how many hours does the review take today?']
     }, pl = PILOT[new URLSearchParams(location.search).get('product')];
     if (pl) { base[0] = 'Pilot enquiry: ' + pl[0]; base[1] = pl[1]; base[3] = 'Ask about a pilot of ' + pl[0]; }
   }
