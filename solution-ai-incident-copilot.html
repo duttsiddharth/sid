@@ -76,6 +76,7 @@
 </script>
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=47">
+<link rel="stylesheet" href="product-status.css?v=1">
 </head>
 <body class="sd-page">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -130,12 +131,20 @@
   </div>
 </section>
 </div>
+<div class="tab-panel" id="status" data-tab-title="What works today">
+<section class="content wide">
+  <div class="section-label">Where it stands</div>
+  <h2>What is real today, and what is not yet</h2>
+  <p class="muted">As of 30 December 2026.</p>
+  <div class="pst"><div class="is-stage"><h3>Current maturity</h3><ul><li><b>Prototype accelerator</b></li><li>Not in client use. No client result yet.</li></ul></div><div class="is-works"><h3>What works today</h3><ul><li>AI analysis of the incident details you paste in</li><li>Likely causes, each with its sources or marked as unsupported</li><li>A timeline, draft updates and a post-incident report</li></ul></div><div class="is-sim"><h3>What is simulated</h3><ul><li>The Monitoring screen. Its Splunk and Dynatrace figures are made up</li><li>The sample incidents, alerts, changes and past incidents</li></ul></div><div class="is-live"><h3>Integrations live now</h3><ul><li>The AI model service only</li><li>No monitoring or ITSM tool is connected</li></ul></div><div class="is-plan"><h3>Integrations planned</h3><ul><li>Splunk and Dynatrace, for alerts</li><li>Your ITSM tool, for incidents and changes</li><li>Your own runbooks, in place of the five samples</li></ul></div><div class="is-need"><h3>What a pilot needs</h3><ul><li>Closed major incidents with customer data removed</li><li>The runbooks your team uses most</li><li>An incident manager to judge the suggestions</li></ul></div></div>
+</section>
+</div>
 <div class="tab-panel" id="how-it-works" data-tab-title="How it works">
 <section class="content wide">
   <div class="section-label">Architecture</div>
   <h2>What runs today, and what a pilot adds</h2>
   <figure class="adm" aria-label="AI Incident Co-Pilot architecture, in three steps">
-    <div class="adm-lanes"><div class="adm-lane"><p class="adm-h">An incident comes in</p><ul><li class="is-demo"><b>Incident text</b><span>Pasted in by the responder</span><em>In the demo</em></li><li class="is-pilot"><b>Splunk and Dynatrace signals</b><span>Not connected in the prototype</span><em>Added in a pilot</em></li></ul></div><div class="adm-lane"><p class="adm-h">The Co-Pilot works on it</p><ul><li class="is-demo"><b>Runbook search</b><span>Finds the closest passages in five sample runbooks</span><em>In the demo</em></li><li class="is-demo"><b>AI model writes the analysis</b><span>A second model takes over if the first fails</span><em>In the demo</em></li><li class="is-pilot"><b>Your own runbooks</b><span>Replace the sample ones</span><em>Added in a pilot</em></li></ul></div><div class="adm-lane"><p class="adm-h">Your responder gets</p><ul><li class="is-demo"><b>Priority, likely cause and next steps</b><span>Marked for review</span><em>In the demo</em></li><li class="is-demo"><b>Draft stakeholder update</b><span>Ready to edit</span><em>In the demo</em></li><li class="is-team"><b>An engineer checks and acts</b><span>The Co-Pilot changes nothing itself</span><em>Your team</em></li></ul></div></div>
+    <div class="adm-lanes"><div class="adm-lane"><p class="adm-h">An incident comes in</p><ul><li class="is-demo"><b>Incident details</b><span>Pasted in by the responder, with alerts and recent changes if they have them</span><em>In the demo</em></li><li class="is-pilot"><b>Splunk and Dynatrace signals</b><span>Not connected in the prototype</span><em>Added in a pilot</em></li></ul></div><div class="adm-lane"><p class="adm-h">The Co-Pilot works on it</p><ul><li class="is-demo"><b>Runbook search</b><span>Finds the closest passages in five sample runbooks</span><em>In the demo</em></li><li class="is-demo"><b>AI model writes the analysis</b><span>A second model takes over if the first fails</span><em>In the demo</em></li><li class="is-pilot"><b>Your own runbooks</b><span>Replace the sample ones</span><em>Added in a pilot</em></li></ul></div><div class="adm-lane"><p class="adm-h">Your responder gets</p><ul><li class="is-demo"><b>Priority, likely causes and next steps</b><span>Each cause shows its sources, or is marked as unsupported</span><em>In the demo</em></li><li class="is-demo"><b>Draft stakeholder update</b><span>Ready to edit</span><em>In the demo</em></li><li class="is-team"><b>An engineer checks and acts</b><span>The Co-Pilot changes nothing itself</span><em>Your team</em></li></ul></div></div>
     <p class="adm-band">The Co-Pilot only suggests. It can’t restart, change or fix a system, and your incident process works without it.</p>
     <figcaption>AI Incident Co-Pilot architecture. The parts marked “Added in a pilot” are designed but not connected today.</figcaption>
   </figure>

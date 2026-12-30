@@ -76,6 +76,7 @@
 </script>
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=47">
+<link rel="stylesheet" href="product-status.css?v=1">
 </head>
 <body class="sd-page">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -130,6 +131,14 @@
   </div>
 </section>
 </div>
+<div class="tab-panel" id="status" data-tab-title="What works today">
+<section class="content wide">
+  <div class="section-label">Where it stands</div>
+  <h2>What is real today, and what is not yet</h2>
+  <p class="muted">As of 30 December 2026.</p>
+  <div class="pst"><div class="is-stage"><h3>Current maturity</h3><ul><li><b>Prototype accelerator</b></li><li>Not in client use. No client result yet.</li></ul></div><div class="is-works"><h3>What works today</h3><ul><li>Questions in plain language</li><li>Search by meaning across 24 technology notes</li><li>A short answer with numbered sources</li></ul></div><div class="is-sim"><h3>What is simulated</h3><ul><li>Nothing in the answers. A live AI model writes them</li><li>The library is a sample. It holds general notes, not company documents</li></ul></div><div class="is-live"><h3>Integrations live now</h3><ul><li>The AI model service only</li><li>No company document store is connected</li></ul></div><div class="is-plan"><h3>Integrations planned</h3><ul><li>Your runbooks and knowledge base</li><li>Your sign-in and document permissions</li></ul></div><div class="is-need"><h3>What a pilot needs</h3><ul><li>A small set of documents people often search</li><li>Who is allowed to see each one</li><li>About twenty real questions with the right answers</li></ul></div></div>
+</section>
+</div>
 <div class="tab-panel" id="how-it-works" data-tab-title="How it works">
 <section class="content wide">
   <div class="section-label">Architecture</div>
@@ -138,6 +147,16 @@
     <div class="adm-lanes"><div class="adm-lane"><p class="adm-h">Someone asks</p><ul><li class="is-demo"><b>A question in plain language</b><span>Up to 500 characters</span><em>In the demo</em></li><li class="is-pilot"><b>Your sign-in and permissions</b><span>People only see what they are allowed to</span><em>Added in a pilot</em></li></ul></div><div class="adm-lane"><p class="adm-h">The Assistant looks it up</p><ul><li class="is-demo"><b>Search by meaning</b><span>Finds the closest passages in 24 technology notes</span><em>In the demo</em></li><li class="is-demo"><b>AI model writes the answer</b><span>Uses the passages it found</span><em>In the demo</em></li><li class="is-pilot"><b>Your runbooks and knowledge base</b><span>Replace the sample notes</span><em>Added in a pilot</em></li></ul></div><div class="adm-lane"><p class="adm-h">The reader gets</p><ul><li class="is-demo"><b>A short answer</b><span>In plain language</span><em>In the demo</em></li><li class="is-demo"><b>Numbered sources</b><span>To open and check</span><em>In the demo</em></li><li class="is-team"><b>The reader checks the source</b><span>Before acting on the answer</span><em>Your team</em></li></ul></div></div>
     <p class="adm-band">The AI model and the document library are separate parts, so you can change one without rebuilding the other.</p>
     <figcaption>Enterprise AI Assistant architecture. The parts marked “Added in a pilot” are designed but not in the demo today.</figcaption>
+  </figure>
+</section>
+<section class="content wide">
+  <div class="section-label">Inside the search</div>
+  <h2>From your documents to a sourced answer</h2>
+  <p>This method is called retrieval-augmented generation (RAG). The model answers from passages it is given, so a reader can trace each answer back to a document.</p>
+  <figure class="rag" aria-label="How a document becomes a sourced answer, in seven steps">
+    <div class="rag-part"><p class="rag-h">Prepared once, before anyone asks</p><ol><li><b>Documents</b><span>24 technology notes in the demo</span></li><li><b>Chunking</b><span>Split into 161 short sections</span></li><li><b>Embeddings</b><span>Each section becomes numbers that capture its meaning</span></li></ol></div>
+    <div class="rag-part"><p class="rag-h">For every question</p><ol start="4"><li><b>Vector search</b><span>Finds the sections closest in meaning to the question</span></li><li><b>LLM</b><span>Reads the question and those sections</span></li><li><b>Grounded answer</b><span>Written from what was found</span></li><li><b>Source citation</b><span>Numbered, so the reader can check</span></li></ol></div>
+    <figcaption>In the demo: BAAI/bge-base-en-v1.5 embeddings, a ChromaDB vector store, and openai/gpt-oss-120b on Groq as the LLM. Each part can be changed in a pilot. Naming sources makes an answer easier to check, but doesn’t guarantee that it is right.</figcaption>
   </figure>
 </section>
 <section class="content"><div class="c-head">
