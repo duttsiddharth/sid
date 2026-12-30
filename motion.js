@@ -139,6 +139,13 @@
     });
     function current() { return items.filter(function (o) { return o.classList.contains('is-open'); })[0]; }
     function hold(el, fn) { el.style.transition = 'none'; fn(); void el.offsetWidth; el.style.transition = ''; }   // apply a start position without animating to it
+    function place(it) {   // large panels span the page, edge to edge with the logo and the button; small ones start under their label
+      var d = it._drop; d.style.width = d.style.top = ''; d.style.setProperty('--dx', '0px'); if (!desk()) return;
+      var L = nav.querySelector('.nav-logo').getBoundingClientRect().left, R = nav.querySelector('.nav-cta').getBoundingClientRect().right, r = it.getBoundingClientRect(), wide = d.classList.contains('wide');
+      d.style.top = Math.round(nav.getBoundingClientRect().bottom + 6 - r.top) + 'px';
+      if (wide) d.style.width = Math.round(R - L) + 'px';
+      var x = r.left + d.offsetLeft, dx = wide ? L - x : Math.min(0, R - (x + d.offsetWidth)); d.style.setProperty('--dx', Math.round(dx) + 'px');
+    }
     function lay() {   // sheet follows the open panel; from closed it appears in place, from another tab it glides
       var it = current(); if (!it || !desk()) { sheet.classList.remove('is-on'); return; }
       var d = it._drop, n = nav.getBoundingClientRect(), r = it.getBoundingClientRect();
@@ -158,11 +165,11 @@
       var was = current(), dir = was && was !== it && desk() ? (items.indexOf(it) > items.indexOf(was) ? 1 : -1) : 0, d = it._drop;
       if (was !== it) {
         if (was) { drop(was, -18 * dir); close(was); }
-        if (desk()) hold(d, function () { drop(it, 26 * dir); d.style.setProperty('--dx', '0px'); var over = it.getBoundingClientRect().left + d.offsetLeft + d.offsetWidth - (document.documentElement.clientWidth - 16); if (over > 0) d.style.setProperty('--dx', -Math.round(over) + 'px'); });   // keep the panel on screen
+        if (desk()) hold(d, function () { drop(it, 26 * dir); place(it); });
       }
       if (was !== it) arr(it.querySelectorAll('.nd-more.is-in')).forEach(function (li) { more(li, true); li._pin = true; });   // on a page inside the group, show where you are
       it.classList.add('is-open'); if (pin) it._pin = true; it._top.setAttribute('aria-expanded', 'true'); lay(); if (was !== it && it.querySelector('.nd-more.is-more')) follow(it);
-      if (!desk() && was !== it) setTimeout(function () { if (it.classList.contains('is-open')) it._top.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); }, 400);
+      if (!desk() && was !== it) setTimeout(function () { if (it.classList.contains('is-open')) { var box = it.closest('.nav-links'); box.scrollTo({ top: box.scrollTop + it.getBoundingClientRect().top - box.getBoundingClientRect().top, behavior: calm ? 'auto' : 'smooth' }); } }, 400);
     }
     items.forEach(function (it) {
       var top = it._top = it.querySelector('.nav-top'), d = it._drop = it.querySelector('.nav-drop'), tm;
@@ -189,7 +196,7 @@
     });
     document.addEventListener('click', function (e) { if (desk() && !e.target.closest('.nav-item')) items.forEach(shut); });
     document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; items.forEach(function (it) { if (it.classList.contains('is-open')) { var had = it.contains(document.activeElement); shut(it); if (had) it._top.focus(); } }); });
-    var was = desk(); window.addEventListener('resize', function () { if (desk() !== was) { was = desk(); items.forEach(shut); } else lay(); });
+    var was = desk(); window.addEventListener('resize', function () { if (desk() !== was) { was = desk(); items.forEach(shut); items.forEach(place); } else { var it = current(); if (it) place(it); lay(); } });
   })();
 
   /* ---------- music: off until asked for, nothing downloads before that, carries on across pages in this visit ---------- */
