@@ -77,7 +77,7 @@
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=47">
 <link rel="stylesheet" href="product-status.css?v=1">
-<link rel="stylesheet" href="assurance.css?v=6">
+<link rel="stylesheet" href="assurance.css?v=8">
 </head>
 <body class="sd-page">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -106,10 +106,10 @@
   <div class="breadcrumb"><a href="index.html">Home</a> / <a href="accelerators.html">Products &amp; Accelerators</a> / AUDITOR-IT</div>
   <div class="section-label">Software <span class="status">Prototype accelerator</span></div>
   <h1><span class="nb">AUDITOR-IT</span></h1>
-  <p class="svc-q">Did the control work every time, and can you prove it?</p>
-  <p class="lede"><span class="nb">AUDITOR-IT</span> tests IT, service and AI controls against every record, not a sample. Each exception links back to its evidence, and the workpaper is ready for your reviewer.</p>
-  <div class="hero-cta"><a href="contact.html?topic=pilot&amp;product=auditor-it#send" class="btn btn-primary">Request a Walkthrough<span class="arr" aria-hidden="true">→</span></a><a href="downloads/auditor-it-sample-privileged-access-workpaper.pdf" class="btn btn-secondary">See a Sample Workpaper</a></div>
-  <p class="fine sol-note">New to audits? <a href="auditor-it-guide.html">See how one works, step by step</a>. The sample is an 8-page PDF of a made-up audit. <span class="nb">AUDITOR-IT</span> has no public login yet.</p>
+  <p class="svc-q is-claim">Test every record, not just a sample.</p>
+  <p class="lede"><span class="nb">AUDITOR-IT</span> shows whether your IT, service and AI controls worked every time, and proves it. Each failure links back to its evidence, and the workpaper is ready for your reviewer.</p>
+  <div class="hero-cta"><a href="auditor-it-try.html" class="btn btn-primary">Try It in Your Browser<span class="arr" aria-hidden="true">→</span></a><a href="contact.html?topic=pilot&amp;product=auditor-it#send" class="btn btn-secondary">Request a Walkthrough</a></div>
+  <p class="fine sol-note">New to audits? <a href="auditor-it-guide.html">See how one works, step by step</a>, or read a <a href="downloads/auditor-it-sample-privileged-access-workpaper.pdf">sample workpaper</a> (PDF, 8 pages, made-up audit). The full <span class="nb">AUDITOR-IT</span> has no public login yet.</p>
 </section>
 
 <div class="sd-tabs" data-tabs data-label="AUDITOR-IT sections">
@@ -168,7 +168,7 @@
   <div class="section-label">Where it stands</div>
   <h2>What is real today, and what is not yet</h2>
   <p class="muted">As of 30 December 2026.</p>
-  <div class="pst"><div class="is-stage"><h3>Current maturity</h3><ul><li><b>Prototype accelerator</b></li><li>Not in client use. No client result yet.</li></ul></div><div class="is-works"><h3>What works today</h3><ul><li>47 controls with automated tests: 19 for AI, 18 IT general and 10 service management</li><li>Your own headings and words, matched on screen</li><li>Every record checked, up to 200,000 in a file</li><li>Findings, owners, retests, and PDF and Excel workpapers</li></ul></div><div class="is-sim"><h3>What is simulated</h3><ul><li>The data. Every person, account and event in the demo is made up</li></ul></div><div class="is-live"><h3>Integrations live now</h3><ul><li>None. You upload an export from your own system</li></ul></div><div class="is-plan"><h3>Integrations planned</h3><ul><li>Microsoft Entra ID, for account lists</li><li>ServiceNow and Jira, for changes and findings</li><li>GitHub, for code changes</li></ul></div><div class="is-need"><h3>What a pilot needs</h3><ul><li>An audit you have already closed</li><li>Its export, with personal data removed</li><li>An auditor to judge the workpaper</li></ul></div></div>
+  <div class="pst"><div class="is-stage"><h3>Current maturity</h3><ul><li><b>Prototype accelerator</b></li><li>Not in client use. No client result yet.</li></ul></div><div class="is-works"><h3>What works today</h3><ul><li>47 controls with automated tests: 19 for AI, 18 IT general and 10 service management</li><li>Your own headings and words, matched on screen</li><li>Every record checked, up to 200,000 in a file</li><li>Findings, owners, retests, and PDF and Excel workpapers</li><li>Two-step sign-in, single sign-on and a custody record for each file</li></ul></div><div class="is-sim"><h3>What is simulated</h3><ul><li>The data. Every person, account and event in the demo is made up</li></ul></div><div class="is-live"><h3>Integrations live now</h3><ul><li>None. You upload an export from your own system</li></ul></div><div class="is-plan"><h3>Integrations planned</h3><ul><li>Microsoft Entra ID, for account lists</li><li>ServiceNow and Jira, for changes and findings</li><li>GitHub, for code changes</li></ul></div><div class="is-need"><h3>What a pilot needs</h3><ul><li>An audit you have already closed</li><li>Its export, with personal data removed</li><li>An auditor to judge the workpaper</li></ul></div></div>
 </section>
 <section class="content wide">
   <div class="section-label">Our own check</div>
@@ -184,7 +184,7 @@
 <section class="content"><div class="c-head">
   <div class="section-label">Before live client data</div>
   <h2>What still has to happen</h2></div><div class="c-body" data-nofold>
-  <ul><li>An independent security test</li><li>Single sign-on and two-step sign-in</li><li>Malware scanning of uploaded files</li><li>Legal advice on masking personal data under the DPDP Act</li></ul>
+  <ul><li>An independent security test</li><li>Single sign-on tried with your own provider</li><li>A key service to hold the encryption key</li><li>Legal advice on masking personal data under the DPDP Act</li></ul>
   <p>Until these are done, pilots use exports with personal data removed.</p>
 </div></section>
 </div>
@@ -201,7 +201,32 @@
 <section class="content"><div class="c-head">
   <div class="section-label">Control</div>
   <h2>Why a reviewer can rely on the record</h2></div><div class="c-body" data-nofold>
-  <ul><li>A test can pass only when the file’s record count matches the source.</li><li>The person who runs a test can’t approve it.</li><li>Evidence files are encrypted, and checked for changes each time they are opened.</li><li>Each entry in the activity history is linked to the one before, so a later edit shows up.</li><li>Each client gets a separate installation and database.</li></ul>
+  <ul><li>A test can pass only when the file’s record count matches the source.</li><li>The person who runs a test can’t approve it.</li><li>Evidence files are encrypted, and checked for changes each time they are opened.</li><li>Each entry in the activity history is linked to the one before, so a later edit shows up.</li><li>An outside auditor can check a file’s custody record without our software.</li><li>Each client gets a <a href="#security">separate installation and database</a>.</li></ul>
+</div></section>
+</div>
+<div class="tab-panel" id="security" data-tab-title="Security">
+<section class="content wide">
+  <div class="section-label">Security and architecture</div>
+  <h2>Your data sits in an installation of your own</h2>
+  <p>Each client gets a separate application, database, evidence store and set of keys. Nothing is shared with another client except the program itself.</p>
+  <figure class="adm" aria-label="How one client’s installation is built">
+    <div class="adm-lanes"><div class="adm-lane"><p class="adm-h">Your people</p><ul><li class="is-demo"><b>Sign in</b><span>Through your own provider, or a password and a code</span><em>Works today</em></li><li class="is-demo"><b>11 roles</b><span>Nobody can approve their own test or close their own finding</span><em>Works today</em></li></ul></div><div class="adm-lane"><p class="adm-h">Your installation</p><ul><li class="is-demo"><b>Application</b><span>Runs in containers, over HTTPS</span><em>Works today</em></li><li class="is-demo"><b>Database</b><span>PostgreSQL blocks edits to results and history</span><em>Works today</em></li><li class="is-demo"><b>Evidence store</b><span>Each file has its own AES-256 key</span><em>Works today</em></li><li class="is-pilot"><b>Key service</b><span>So that whoever runs the server cannot read the key</span><em>Planned</em></li></ul></div><div class="adm-lane"><p class="adm-h">Your outside auditor</p><ul><li class="is-demo"><b>Custody record</b><span>Checked on their own computer, without our software</span><em>Works today</em></li></ul></div></div>
+    <figcaption>One client’s installation. The part marked “Planned” is not built yet.</figcaption>
+  </figure>
+</section>
+<section class="content wide">
+  <div class="section-label">Protection</div>
+  <h2>What protects your data, and how we checked it</h2>
+  <table class="gn">
+    <thead><tr><th scope="col">Protection</th><th scope="col">How it works</th><th scope="col">How we checked</th></tr></thead>
+    <tbody><tr><th scope="row">Isolation</th><td data-label="How it works">Separate database, network and keys for each client. The database itself also blocks access across clients.</td><td data-label="How we checked">We tried every address in the system from a second client. None answered.</td></tr><tr><th scope="row">Encryption</th><td data-label="How it works">AES-256 for every evidence file, with a key of its own. HTTPS in transit.</td><td data-label="How we checked">We changed one byte in a stored file. The test, the download and the report all refused or flagged it.</td></tr><tr><th scope="row">Access</th><td data-label="How it works">Single sign-on through OpenID Connect, or a password with a code from a phone.</td><td data-label="How we checked">We sent 21 false sign-in answers, six with forged signatures. All were refused.</td></tr><tr><th scope="row">Evidence integrity</th><td data-label="How it works">A SHA-256 fingerprint on arrival, checked again each time the file is opened.</td><td data-label="How we checked">We altered exported custody records in seven ways. The checking script caught each one.</td></tr><tr><th scope="row">History</th><td data-label="How it works">Every entry is linked to the one before it. Reports print the latest link, so you hold a copy.</td><td data-label="How we checked">We rebuilt the whole history with one line changed. The value on an earlier report gave it away.</td></tr><tr><th scope="row">Malware</th><td data-label="How it works">With a ClamAV scanner connected, a file that cannot be checked is not stored.</td><td data-label="How we checked">We uploaded the standard test file to a real scanner. It was refused.</td></tr></tbody>
+  </table>
+  <p class="muted">These are our own tests. No independent firm has tested <span class="nb">AUDITOR-IT</span> yet, so please don’t treat this as a security certificate.</p>
+</section>
+<section class="content"><div class="c-head">
+  <div class="section-label">Deployment</div>
+  <h2>Where it can run</h2></div><div class="c-body" data-nofold>
+  <ul class="sol-facts"><li><b>On your servers</b><span>Works today, on Linux with Docker. Your team holds the keys.</span></li><li><b>In your cloud</b><span>The same package, on a virtual machine in your account. Not yet tried with a client.</span></li><li><b>Hosted by us</b><span>Not offered until the independent security test is done.</span></li><li><b>Shared with other clients</b><span>Not offered. Separate installations are safer for audit evidence.</span></li></ul>
 </div></section>
 </div>
 <div class="tab-panel" id="pilot" data-tab-title="Run a pilot">
@@ -233,13 +258,13 @@
 <div class="cta-band">
   <div class="section-label">Next step</div>
   <h2>Would your reviewer accept this workpaper?</h2>
-  <p>Read the sample, then see <span class="nb">AUDITOR-IT</span> run on a <span class="nb">30-minute</span> call. We’d like to hear what is missing.</p>
+  <p>Read the <a href="downloads/auditor-it-sample-privileged-access-workpaper.pdf">sample</a>, then see <span class="nb">AUDITOR-IT</span> run on a <span class="nb">30-minute</span> call. We’d like to hear what is missing.</p>
   <div class="hero-cta"><a href="contact.html?topic=pilot&amp;product=auditor-it#send" class="btn btn-primary">Request a Walkthrough<span class="arr" aria-hidden="true">→</span></a><a href="https://calendly.com/dutt-siddharth/free-30-min-consultation?utm_source=website&amp;utm_medium=page&amp;utm_campaign=solution-auditor-it" target="_blank" rel="noopener" class="btn btn-secondary">Book a Consultation</a></div>
 </div>
 <section class="funnel-links" aria-labelledby="keep-going">
   <div class="sd-wrap">
     <h2 id="keep-going">Keep going</h2>
-    <div class="related-grid"><a class="related-card" href="ai-security-audit-readiness.html"><div class="rc-label">Consulting service</div><div class="rc-title">AI Security &amp; Audit Readiness</div></a><a class="related-card" href="auditor-it-guide.html"><div class="rc-label">Guide</div><div class="rc-title">How an IT audit works, step by step</div></a><a class="related-card" href="ai-audit-register.html"><div class="rc-label">Free tool</div><div class="rc-title">AI Audit Register</div></a><a class="related-card" href="ai-security-check.html"><div class="rc-label">Free check</div><div class="rc-title">Is your AI ready for a security audit?</div></a></div>
+    <div class="related-grid"><a class="related-card" href="auditor-it-try.html"><div class="rc-label">Try it</div><div class="rc-title">Run a real test on sample data</div></a><a class="related-card" href="ai-security-audit-readiness.html"><div class="rc-label">Consulting service</div><div class="rc-title">AI Security &amp; Audit Readiness</div></a><a class="related-card" href="auditor-it-guide.html"><div class="rc-label">Guide</div><div class="rc-title">How an IT audit works, step by step</div></a><a class="related-card" href="ai-audit-register.html"><div class="rc-label">Free tool</div><div class="rc-title">AI Audit Register</div></a></div>
     <p class="muted sol-all"><a href="accelerators.html">Compare all six solutions</a></p>
   </div>
 </section>
