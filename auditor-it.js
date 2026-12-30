@@ -18,6 +18,17 @@
     document.getElementById('axAll').addEventListener('click', function () { clear(); box.classList.add('is-all'); say.textContent = 'All 64 tested. Both leavers are found, in red. So are 17 other accounts that broke a rule, in orange.'; });
   }
 
+  /* mark the current section in the page menu */
+  var nav = document.getElementById('axNav');
+  if (nav && 'IntersectionObserver' in window) {
+    var links = [].slice.call(nav.querySelectorAll('div div a[href^="#"]')), seen = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+      links.forEach(function (a) { if (seen[a.hash.slice(1)]) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    links.forEach(function (a) { var t = document.querySelector(a.hash); if (t) io.observe(t); });
+  }
+
   var zoom = document.getElementById('axZoom');
   if (zoom && zoom.showModal) {
     var big = zoom.querySelector('img'), from = null;
