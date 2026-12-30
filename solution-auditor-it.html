@@ -77,7 +77,7 @@
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=47">
 <link rel="stylesheet" href="product-status.css?v=1">
-<link rel="stylesheet" href="auditor-it.css?v=6">
+<link rel="stylesheet" href="auditor-it.css?v=7">
 </head>
 <body class="sd-page">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -183,6 +183,7 @@
   <h2>We hid the failures. <span class="nb">AUDITOR-IT</span> found&nbsp;them.</h2>
   <dl class="ax-figs"><div><dt>records tested</dt><dd>18,012</dd></div><div><dt>failing records hidden</dt><dd>879</dd></div><div class="is-hit"><dt>detected</dt><dd>879</dd></div><div><dt>false alarms</dt><dd>0</dd></div></dl>
   <p class="ax-qual"><b>Our own test, on synthetic data.</b> This is not an independent certification or a client result. Made-up files are cleaner than real ones, so it shows that the rules work, not how <span class="nb">AUDITOR-IT</span> performs on your data. A pilot does.</p>
+  <p class="ax-qual">Why 879 here and 870 on the dashboard? The demo dashboard covers 46 of the 47 tests. The change approval test is left for visitors to run. It adds 194 records, of which 9 fail.</p>
   <details class="ax-x"><summary>How we tested, and the results by area</summary><div>
     <p>A separate script hid failing records in 47 made-up files, one for each test. <span class="nb">AUDITOR-IT</span> had to find those records and no others.</p>
     <table>

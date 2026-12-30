@@ -102,3 +102,4 @@ body:has(main.ax)>nav{top:0!important;background:#fff!important}
 @media (max-width:900px){.ax-case,.ax-case.is-flip{grid-template-columns:minmax(0,1fr)}.ax-stage .ax-win{width:100%}.ax-two figure{max-width:640px;margin-inline:auto}}
 @media (max-width:640px){.ax .ax-flow{grid-template-columns:minmax(0,1fr);gap:0}.ax .ax-flow li,.ax .ax-flow li:first-child{padding:.8rem 0 .8rem 2.2rem;background:none;clip-path:none}.ax .ax-flow li::after{content:"";position:absolute;left:.3rem;top:1.15rem;width:12px;height:12px;border-radius:50%;background:var(--b)}.ax .ax-flow li:not(:last-child)::before{display:block!important;content:"";position:absolute;left:calc(.3rem + 5px);top:1.5rem;bottom:-1.2rem;width:2px;background:#C5D6FA}.ax .ax-lvl{flex-direction:column}.ax-demo{font-size:.8125rem}}
 @media (max-width:640px){.ax section.ax-hero{background:linear-gradient(var(--n) 0 calc(100% - 15rem),#fff 0)}.ax-two{gap:2.6rem}}
+.ax .ax-qual+.ax-qual{margin-top:1rem;font-size:1rem}
