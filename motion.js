@@ -169,6 +169,7 @@
       }
       if (was !== it) arr(it.querySelectorAll('.nd-more.is-in')).forEach(function (li) { more(li, true); li._pin = true; });   // on a page inside the group, show where you are
       it.classList.add('is-open'); if (pin) it._pin = true; it._top.setAttribute('aria-expanded', 'true'); lay(); if (was !== it && it.querySelector('.nd-more.is-more')) follow(it);
+      if (!desk() && was !== it) d.firstElementChild.scrollTop = 0;   // each section opens at its first item
       if (!desk() && was !== it) setTimeout(function () { if (it.classList.contains('is-open')) { var box = it.closest('.nav-links'); box.scrollTo({ top: box.scrollTop + it.getBoundingClientRect().top - box.getBoundingClientRect().top, behavior: calm ? 'auto' : 'smooth' }); } }, 400);
     }
     items.forEach(function (it) {
