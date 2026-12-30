@@ -9,9 +9,11 @@
   var toggle = document.querySelector('nav .nav-toggle');
   var menu = document.getElementById('nav-menu');
   if (toggle && menu) {
+    var fit = function () { menu.style.setProperty('--menu-h', Math.max(240, window.innerHeight - Math.round(menu.parentNode.getBoundingClientRect().bottom)) + 'px'); }; // the phone menu ends at the bottom of the screen
     var setOpen = function (open) {
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (open) fit();
       menu.classList.toggle('open', open);
     };
     toggle.addEventListener('click', function () { setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
@@ -19,7 +21,7 @@
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
     });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 1080) setOpen(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1080) setOpen(false); else if (menu.classList.contains('open')) fit(); });
   }
 
   /* ---------------- Header: compact, solid state once the page scrolls ---------------- */
