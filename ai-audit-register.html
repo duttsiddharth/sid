@@ -33,7 +33,7 @@
 
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=47">
-<link rel="stylesheet" href="ai-audit-register.css?v=1">
+<link rel="stylesheet" href="ai-audit-register.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -118,14 +118,57 @@
   </figure>
 </section>
 
+<section class="content wide" id="guidelines">
+  <div class="section-label">The guidelines behind it</div>
+  <h2>Which guidelines the register follows</h2>
+  <ul class="ar-facts">
+    <li><span>Document</span><b>AI Security Auditing Guidelines</b></li>
+    <li><span>Published by</span><b>CERT-In, Government of India</b></li>
+    <li><span>Version</span><b>1.0</b></li>
+    <li><span>Published on</span><b>4 November 2026</b></li>
+  </ul>
+  <p><a href="https://www.cert-in.org.in/s2cMainServlet?pageid=GUIDLNVIEW02&amp;refcode=CISG-2026-04" target="_blank" rel="noopener">Read the official document on CERT-In’s website</a>. We last checked it on 30 December 2026.</p>
+  <p class="ar-indep"><b>SD Advisory is independent of CERT-In.</b> We are not a CERT-In empanelled auditor, and CERT-In has not reviewed, approved or endorsed this tool or our services.</p>
+</section>
+
+<section class="content wide" id="risk-factors">
+  <div class="section-label">Risk level</div>
+  <h2>How the eight risk factors are covered</h2>
+  <p>Section 5.3 of the guidelines sets eight risk factors. The register asks one question for each and scores it from 1 to 4. CERT-In’s own name is under each of ours, and the questions are in our words.</p>
+  <table class="pick-table ar-map two">
+    <thead><tr><th scope="col">Risk factor</th><th scope="col">What the register asks</th></tr></thead>
+    <tbody><tr><th scope="row">Impact<span class="ar-sub">F1: Impact Severity</span></th><td data-label="What the register asks">If it got something badly wrong, how bad could it be?</td></tr><tr><th scope="row">What it can do<span class="ar-sub">F2: Autonomy and Actionability</span></th><td data-label="What the register asks">What can it do before a person approves it?</td></tr><tr><th scope="row">Data<span class="ar-sub">F3: Data Sensitivity</span></th><td data-label="What the register asks">What is the most sensitive data it can reach?</td></tr><tr><th scope="row">Reach<span class="ar-sub">F4: Scale and Exposure</span></th><td data-label="What the register asks">How many people use it or are affected by it?</td></tr><tr><th scope="row">Undoing mistakes<span class="ar-sub">F5: Reversibility and Recoverability</span></th><td data-label="What the register asks">If it did the wrong thing, how easily could you undo it?</td></tr><tr><th scope="row">Importance<span class="ar-sub">F6: Operational / Sector Criticality</span></th><td data-label="What the register asks">How important is the work it supports?</td></tr><tr><th scope="row">Exposure<span class="ar-sub">F7: Adversarial Exposure</span></th><td data-label="What the register asks">Who could try to attack or trick it?</td></tr><tr><th scope="row">Complexity<span class="ar-sub">F8: Complexity and Auditability</span></th><td data-label="What the register asks">How well can you explain how it works?</td></tr></tbody>
+  </table>
+</section>
+
+<section class="content wide" id="audit-domains">
+  <div class="section-label">Evidence</div>
+  <h2>How the nine audit domains are covered</h2>
+  <p>Sections 8.1 to 8.9 set nine core audit domains. The register lists evidence for all nine, and asks for more as the risk level rises. CERT-In’s own name is under each of ours.</p>
+  <table class="pick-table ar-map ar-dom">
+    <thead><tr><th scope="col">Audit domain</th><th scope="col">Section</th><th scope="col">Evidence the register lists</th><th scope="col">Mandatory at</th></tr></thead>
+    <tbody><tr><th scope="row">Governance<span class="ar-sub">AI Governance and Accountability</span></th><td data-label="Section">8.1</td><td data-label="Evidence the register lists">AI policy, impact assessment, and who oversees the system</td><td data-label="Mandatory at">Every level</td></tr><tr><th scope="row">Data<span class="ar-sub">Data Lifecycle, Quality and Privacy</span></th><td data-label="Section">8.2</td><td data-label="Evidence the register lists">Approved sources, access rules, quality checks and data monitoring</td><td data-label="Mandatory at">Moderate and above</td></tr><tr><th scope="row">Model<span class="ar-sub">Model Risk Management</span></th><td data-label="Section">8.3</td><td data-label="Evidence the register lists">Model card, validation and a plan for retiring it</td><td data-label="Mandatory at">Moderate and above</td></tr><tr><th scope="row">Fairness<span class="ar-sub">AI Ethics, Bias and Fairness</span></th><td data-label="Section">8.4</td><td data-label="Evidence the register lists">Ethics policy, fairness tests and independent review</td><td data-label="Mandatory at">Moderate and above</td></tr><tr><th scope="row">Explaining decisions<span class="ar-sub">Explainability and Transparency</span></th><td data-label="Section">8.5</td><td data-label="Evidence the register lists">Decision logs and a tested way to explain results</td><td data-label="Mandatory at">Moderate and above</td></tr><tr><th scope="row">Security<span class="ar-sub">Security, Adversarial Resilience and Incident Reporting</span></th><td data-label="Section">8.6</td><td data-label="Evidence the register lists">Incident process, logs, security tests and attack exercises</td><td data-label="Mandatory at">Every level</td></tr><tr><th scope="row">Monitoring<span class="ar-sub">Continuous Monitoring, Drift Management and Validation</span></th><td data-label="Section">8.7</td><td data-label="Evidence the register lists">Performance reviews, drift checks and alerts</td><td data-label="Mandatory at">Moderate and above</td></tr><tr><th scope="row">Human control<span class="ar-sub">Human Oversight and Decision Accountability</span></th><td data-label="Section">8.8</td><td data-label="Evidence the register lists">Ways to step in, override and stop the system</td><td data-label="Mandatory at">Moderate and above</td></tr><tr><th scope="row">Suppliers<span class="ar-sub">Third-Party and AI Supply-Chain Assurance</span></th><td data-label="Section">8.9</td><td data-label="Evidence the register lists">Supplier checks, contract terms and an AI bill of materials</td><td data-label="Mandatory at">Moderate and above</td></tr></tbody>
+  </table>
+  <p class="muted pick-note">At Low, the guidelines recommend the other seven domains but don’t require them. AI agents get two more items, from section 9.7: their own identity with limited permissions, and a tested way to stop them. The list is a summary, so covering a domain here doesn’t mean you have met everything in it.</p>
+</section>
+
+<section class="content wide" id="self-assessment">
+  <div class="section-label">Know the difference</div>
+  <h2>A self-assessment is not an independent audit</h2>
+  <table class="pick-table ar-map ar-vs">
+    <thead><tr><th scope="col">Question</th><th scope="col">This register (self-assessment)</th><th scope="col">Independent audit</th></tr></thead>
+    <tbody><tr><th scope="row">Who does it</th><td data-label="This register (self-assessment)">Your own team</td><td data-label="Independent audit">An auditor on CERT-In’s approved list, who doesn’t review their own work</td></tr><tr><th scope="row">What it checks</th><td data-label="This register (self-assessment)">What your team enters. Nobody else checks it</td><td data-label="Independent audit">The evidence itself, with the auditor’s own score for each system</td></tr><tr><th scope="row">What you get</th><td data-label="This register (self-assessment)">A likely risk level and a list of missing evidence</td><td data-label="Independent audit">An audit report from an independent party</td></tr><tr><th scope="row">When it applies</th><td data-label="This register (self-assessment)">Low risk, where a yearly self-assessment or basic internal review is accepted</td><td data-label="Independent audit">Asked for at Moderate (at least once a year), High and Critical</td></tr></tbody>
+  </table>
+  <p class="muted pick-note"><b>The value to you:</b> fewer gaps left for the auditor to find. The register measures it as evidence in place, out of the evidence needed. Record your figure before you start, agree a target, and compare.</p>
+</section>
+
 <section class="content"><div class="c-head">
   <div class="section-label">About this register</div>
   <h2>What it covers, and what it doesn’t</h2></div><div class="c-body">
   <p>The eight factors, the four score ranges and the reasons for a higher level come from CERT-In’s guidelines. The wording is ours. The evidence list is our summary of sections 8 and 9, so it doesn’t replace the full document. The guidelines don’t name a start date or a penalty, so ask your legal counsel how they apply to you.</p>
   <p>A level counts as settled when the system has an owner, every question has a real answer, and any decision to keep, raise or lower the level has a name against it. “I’m not sure” counts as 3 out of 4, because the guidelines don’t accept missing evidence as a reason for a low score.</p>
-  <p>This is a self-assessment, not an audit or legal advice. An auditor scores each system separately, and if the two levels differ, the higher one sets the scope of the audit. SD Advisory is not a CERT-In empanelled auditor, and CERT-In has not reviewed or endorsed this tool.</p>
+  <p>This is a self-assessment, not an audit or legal advice. An auditor scores each system separately, and if the two levels differ, the higher one sets the scope of the audit.</p>
   <p>Only have one system, and five minutes? Take the <a href="ai-security-check.html">AI security check</a> instead.</p>
-  <p class="muted law-src">Source: <a href="https://www.cert-in.org.in/s2cMainServlet?pageid=GUIDLNVIEW02&amp;refcode=CISG-2026-04" target="_blank" rel="noopener">CERT-In, Artificial Intelligence (AI) Security Auditing Guidelines, version 1.0</a>, 4 November 2026. Last checked on 28 December 2026.</p>
 </div></section>
 
 <div class="cta-band">
@@ -211,6 +254,6 @@
 <script src="site.js?v=18" defer></script>
 <script src="motion.js?v=16" defer></script>
   <script src="/ticker-banners.js?v=14" defer></script>
-<script src="ai-audit-register.js?v=1" defer></script>
+<script src="ai-audit-register.js?v=2" defer></script>
 </body>
 </html>

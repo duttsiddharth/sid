@@ -18,7 +18,7 @@
   var LEVELS = [null,
     { name: 'Low', max: 12, audit: 'A yearly self-assessment or basic internal review', aiia: 'Recommended', body: 'A named owner' },
     { name: 'Moderate', max: 19, audit: 'An internal audit, plus an independent audit at least once a year', aiia: 'Required, simplified version', body: 'An AI governance function' },
-    { name: 'High', max: 26, audit: 'An independent audit at least once a year, or every six months where the risk calls for it', aiia: 'Required, full version', body: 'An AI governance committee' },
+    { name: 'High', max: 26, audit: 'Regular independent audits, every six months where the risk or a major change calls for it', aiia: 'Required, full version', body: 'An AI governance committee' },
     { name: 'Critical', max: 32, audit: 'Independent audits with continuous monitoring', aiia: 'Required, full version with independent review where appropriate', body: 'The board or senior management' }
   ];
   /* Reasons to consider a higher level: section 5.4 for every system, section 9.5 for generative AI and agents.
