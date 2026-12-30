@@ -228,6 +228,76 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(35,72,232,.22);ou
   .table td::before{content:attr(data-l);flex:none;color:var(--text3);font-weight:600}
   .table td.lead{display:block;padding-bottom:6px;text-align:left}.table td.lead::before{content:none}
 }
+/* Colour: pale blue marks what goes in, navy marks what comes out, and each tint keeps one meaning */
+.panel-head,.ai-panel-header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;padding:8px 18px;border:0}
+.panel-head{background:var(--blue-bg);border-bottom:1px solid #CBD6FA}
+.panel-head h2,.ai-panel-header h2{font-size:15px;font-weight:700}
+.panel-head .ic{color:var(--accent)}
+.panel-head p{margin-left:auto;color:var(--text2)}
+.ai-panel-header{background:linear-gradient(90deg,var(--navy) 35%,#1B3BC4);color:#fff}
+.ai-panel-header .ic{color:#9DB4FF}
+#aiStatus{display:inline-flex;align-items:center;gap:7px;color:#D5DEF8;font-weight:600}
+#aiStatus::before{content:'';width:8px;height:8px;border-radius:50%;background:#8FA0CC}
+#aiStatus.is-done::before{background:#3ED6B5}
+.work{align-items:stretch}
+.ai-panel{display:flex;flex-direction:column}
+.ai-panel-body{flex:1;display:flex;flex-direction:column}
+.ai-panel-body .empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ai-panel-body{padding-bottom:14px}
+.sd-next{margin-top:auto;padding:5px 5px 5px 14px}
+.ai-response-box{margin-bottom:11px}
+.modal .ai-response-box{margin:0}
+.work .card{align-self:start;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.work .form-body{flex:1;display:flex;flex-direction:column;padding:12px 18px 14px}
+.work .form-grid{flex:1;grid-template-rows:auto auto 1fr auto}
+.work textarea{flex:1}
+.sample[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sample[aria-pressed=true]::before{background:#fff}
+
+.tone-critical,.tone-escalate{--tint:var(--red-bg);--ink:var(--red);--line:#F5C3CD}
+.tone-high,.tone-l2{--tint:var(--amber-bg);--ink:var(--amber);--line:#F3D6A6}
+.tone-medium,.tone-l1,.tone-info{--tint:var(--blue-bg);--ink:var(--accent-dark);--line:#CBD6FA}
+.tone-low{--tint:var(--green-bg);--ink:var(--green);--line:#B5E0D6}
+.tone-auto-resolve{--tint:var(--violet-bg);--ink:var(--accent2);--line:#D6CCFB}
+.tone-plain{--tint:#ECEFF7;--ink:var(--navy);--line:#D3DAEA}
+.facts{gap:10px;border:0;border-radius:0;overflow:visible}
+.facts>div,.facts>div:first-child{min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--tint)}
+.facts dt{color:var(--text2)}
+.facts dd,.facts .ic{color:var(--ink)}
+.facts dd{white-space:nowrap}
+.next-step{padding:0}
+.sub{display:flex;align-items:center;gap:8px;margin:13px 0 6px;color:var(--text);font-weight:700}
+.sub .ic{box-sizing:border-box;width:26px;height:26px;padding:5px;border-radius:7px;background:var(--accent);color:#fff}
+.sub.reply .ic{background:var(--green);color:#fff}
+.reason-list{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.reason-list li{grid-template-columns:88px minmax(0,1fr);gap:0;padding:0}
+.reason-list strong{padding:5px 12px;background:var(--bg3);border-right:1px solid var(--border)}
+.reason-list li>span{padding:5px 12px}
+.reason-list mark{padding:0 6px;border-radius:5px;background:var(--blue-bg);color:var(--accent-dark);font-weight:650;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ai-response-box{border-color:#B5E0D6;border-radius:10px;background:#F0FAF7;color:var(--text)}
+.promises .ic,.stat-label .ic{box-sizing:border-box;width:32px;height:32px;padding:6px;border-radius:9px;background:var(--tint);color:var(--ink)}
+.promises .ic{display:block;margin-bottom:8px}
+.stat-card{border-top:0}
+.stat-label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stat-value{line-height:1.2}
+.table th{background:var(--blue-bg);color:var(--navy);border-bottom-color:#CBD6FA}
+.cat{display:inline-flex;align-items:center;gap:7px;color:var(--text)}
+.cat .ic{width:18px;height:18px;color:var(--accent)}
+.modal{padding-top:0}
+.modal-header{position:sticky;top:0;margin:0 -24px 16px;padding:14px 24px;background:linear-gradient(90deg,var(--navy) 35%,#1B3BC4);color:#fff}
+.modal-header .modal-text{color:#D5DEF8}
+.modal-close{border-color:transparent;color:var(--navy)}
+.steps li:nth-child(3) .tile,.tools>div:nth-child(1) .tile{background:var(--amber-bg);color:var(--amber)}
+.steps li:nth-child(2) .tile,.tools>div:nth-child(2) .tile{background:var(--violet-bg);color:var(--accent2)}
+.steps li:nth-child(4) .tile,.tools>div:nth-child(3) .tile{background:var(--green-bg);color:var(--green)}
+@media (max-width:760px){
+  .facts>div,.facts>div:nth-child(n+3){border:1px solid var(--line)}
+  .reason-list li{grid-template-columns:minmax(0,1fr)}
+  .reason-list strong{border-right:0}
+  .panel-head p,.ai-panel-header>.ic{display:none}
+  .ai-panel-header{padding:8px 14px;gap:4px 8px}
+  .work .card{align-self:auto}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.spinner{animation-duration:3s}}
 /* ── EXPLAINER VIDEO ── */
 .video-card {
@@ -431,7 +501,7 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
 <symbol id="i-brain" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M9 12h6M12 9v6"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4z"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.5"/></symbol>
 <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19zM12 10v4.5M12 17.2v.1"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
@@ -477,9 +547,11 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
   </div>
 
   <div class="work">
-    <section class="card" aria-label="Ticket details">
+    <section class="card" aria-labelledby="ticketFormTitle">
+      <div class="panel-head"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg><h2 id="ticketFormTitle">Your ticket</h2><p>Use a sample or type your own</p></div>
+      <div class="form-body">
       <div class="samples" role="group" aria-label="Sample tickets">
-        <span>Try a sample:</span>
+        <span>Samples:</span>
         <button class="sample" style="--c:#C42847" onclick="loadScenario(0)">Server down</button>
         <button class="sample" style="--c:#E08A1E" onclick="loadScenario(1)">VPN fault</button>
         <button class="sample" style="--c:#2348E8" onclick="loadScenario(2)">Slow laptop</button>
@@ -536,11 +608,12 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
         <button class="btn btn-primary" id="submitBtn" onclick="submitTicket()">Run simulated triage</button>
         <button class="btn btn-ghost" onclick="loadSample()">Load sample</button>
       </div>
+      </div>
     </section>
 
     <section class="ai-panel" id="aiPanel" aria-labelledby="resultTitle">
       <div class="ai-panel-header">
-        <h2 id="resultTitle">Triage result</h2><span class="sim-chip">Simulated</span>
+        <svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg><h2 id="resultTitle">Triage result</h2><span class="sim-chip">Simulated</span>
         <span id="aiStatus" role="status">Waiting for ticket</span>
       </div>
       <div class="ai-panel-body" id="aiPanelBody" style="padding:0">
@@ -550,9 +623,9 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
           Pick a sample or type your own, then run the triage.
         </div>
         <div class="promises">
-          <div><strong>Category and priority</strong>What the ticket is about, and how urgent it is.</div>
-          <div><strong>Reasons you can check</strong>Each result shows the ticket wording behind it.</div>
-          <div><strong>Route and reply</strong>Who should take it, with a reply drafted.</div>
+          <div class="tone-high"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><strong>Category and priority</strong>What the ticket is about, and how urgent it is.</div>
+          <div class="tone-info"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><strong>Reasons you can check</strong>Each result shows the ticket wording behind it.</div>
+          <div class="tone-low"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><strong>Route and reply</strong>Who should take it, with a reply drafted.</div>
         </div>
       </div>
     </section>
@@ -577,22 +650,22 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
 
   <div class="stats-grid">
     <div class="stat-card">
-      <div class="stat-label">Total tickets</div>
+      <div class="stat-label tone-info">Total tickets<svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg></div>
       <div class="stat-value" id="stat-total">0</div>
       <div class="stat-trend">From this simulation</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Auto-resolved</div>
+      <div class="stat-label tone-auto-resolve">Auto-resolved<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
       <div class="stat-value" id="stat-auto">0</div>
       <div class="stat-trend" id="stat-auto-pct">0% of total</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Critical or escalated</div>
+      <div class="stat-label tone-critical">Critical or escalated<svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></div>
       <div class="stat-value" id="stat-critical">0</div>
       <div class="stat-trend" id="stat-critical-label">Need immediate action</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Average triage time</div>
+      <div class="stat-label tone-plain">Average triage time<svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></div>
       <div class="stat-value" id="stat-avg-time">n/a</div>
       <div class="stat-trend">Measured in a pilot</div>
     </div>
@@ -874,6 +947,7 @@ async function submitTicket() {
 
   // Show thinking state
   document.getElementById('aiStatus').textContent = 'Processing';
+  document.getElementById('aiStatus').className = '';
   const panel = document.getElementById('aiPanelBody');
   panel.style.padding = '';
   panel.innerHTML = `<p class="working"><span class="spinner"></span>Simulating AI triage</p>
@@ -910,15 +984,16 @@ const priorityBadge = p => `<span class="badge badge-${p.toLowerCase()}">${p}</s
 const slaText = h => h < 1 ? h * 60 + ' min' : h + ' hours';
 
 function reasonsHtml(reasons) {
-  return `<ul class="reason-list">${reasons.map(([k, v]) => `<li><strong>${k}</strong><span>${esc(v)}</span></li>`).join('')}</ul>`;
+  return `<ul class="reason-list">${reasons.map(([k, v]) => `<li><strong>${k}</strong><span>${esc(v).replace(/“([^”]*)”/g, '<mark>$1</mark>')}</span></li>`).join('')}</ul>`;
 }
 
 function factsHtml(r) {
+  const low = v => v.toLowerCase();
   return `<dl class="facts">
-    <div><dt>Category</dt><dd>${catIcon(r.category)}${r.category}</dd></div>
-    <div><dt>Priority</dt><dd class="t-${r.priority.toLowerCase()}"><span class="dot"></span>${r.priority}</dd></div>
-    <div><dt>Route</dt><dd class="t-${r.route.toLowerCase()}">${r.route}</dd></div>
-    <div><dt>SLA target</dt><dd>${slaText(r.sla)}</dd></div>
+    <div class="tone-info"><dt>Category</dt><dd>${catIcon(r.category)}${r.category}</dd></div>
+    <div class="tone-${low(r.priority)}"><dt>Priority</dt><dd><span class="dot"></span>${r.priority}</dd></div>
+    <div class="tone-${low(r.route)}"><dt>Route</dt><dd>${icon('flow')}${r.route}</dd></div>
+    <div class="tone-plain"><dt>SLA target</dt><dd>${icon('clock')}${slaText(r.sla)}</dd></div>
   </dl>`;
 }
 
@@ -929,17 +1004,19 @@ function renderAIResult(r, ticketId) {
     'L2': 'this would go to a senior engineer.',
     'Escalate': 'the manager would be alerted on Slack.'
   }[r.route];
-  document.getElementById('aiStatus').textContent = 'Triage complete';
+  const status = document.getElementById('aiStatus');
+  status.textContent = 'Triage complete';
+  status.className = 'is-done';
   const body = document.getElementById('aiPanelBody');
   body.style.padding = '';
   body.innerHTML = `
     <p class="next-step">${icon('check')}<span>${ticketId}. Simulated: ${nextStep}</span></p>
     ${factsHtml(r)}
-    <h3 class="sub">Why this result</h3>
+    <h3 class="sub">${icon('check')}Why this result</h3>
     ${reasonsHtml(r.reasons)}
-    <h3 class="sub">Reply drafted for the user</h3>
+    <h3 class="sub reply">${icon('chat')}Reply drafted for the user</h3>
     <div class="ai-response-box" tabindex="0" role="region" aria-label="Drafted reply">${esc(r.autoResponse).replace(/\n/g, '<br>')}</div>
-    <div class="sd-next"><p><strong>Want this on your own tickets?</strong> Tell us which ticket tool you use and what slows your team down. Please don’t send real ticket data.</p><a class="btn btn-primary" href="contact.html?topic=pilot">Ask About a Pilot</a></div>
+    <div class="sd-next"><p><strong>Want this on your own tickets?</strong> Please send no real ticket data.</p><a class="btn btn-primary" href="contact.html?topic=pilot">Ask About a Pilot</a></div>
   `;
   // On a phone the result sits below the form, so bring it into view
   if (matchMedia('(max-width:1000px)').matches) document.getElementById('aiPanel').scrollIntoView({ block: 'start' });
@@ -954,7 +1031,7 @@ function ticketTable(list) {
     <tbody>${list.map(t => `
       <tr onclick="showTicketModal('${t.id}')">
         <td class="lead"><button class="ticket-link" aria-haspopup="dialog"><b>${esc(t.title)}</b>${t.id}</button></td>
-        <td data-l="Category">${t.category}</td>
+        <td data-l="Category"><span class="cat">${catIcon(t.category)}${t.category}</span></td>
         <td data-l="Priority">${priorityBadge(t.priority)}</td>
         <td data-l="Route">${routeBadge(t.route)}</td>
         <td data-l="SLA" class="nowrap">${slaText(t.sla)}</td>
@@ -983,11 +1060,11 @@ function showTicketModal(id) {
       <button class="modal-close" aria-label="Close ticket details" onclick="closeModal()">${icon('close')}</button>
     </div>
     ${factsHtml(t)}
-    <h3 class="sub">Ticket description</h3>
+    <h3 class="sub">${icon('ticket')}Ticket description</h3>
     <p class="modal-text">${esc(t.body)}</p>
-    <h3 class="sub">Why this result</h3>
+    <h3 class="sub">${icon('check')}Why this result</h3>
     ${reasonsHtml(t.reasons)}
-    <h3 class="sub">Reply drafted for the user, not sent</h3>
+    <h3 class="sub reply">${icon('chat')}Reply drafted for the user, not sent</h3>
     <div class="ai-response-box">${esc(t.autoResponse).replace(/\n/g, '<br>')}</div>
   `;
   document.getElementById('modalOverlay').classList.add('open');
