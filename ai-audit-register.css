@@ -187,3 +187,30 @@ section.content.ar .ar-ref{margin-top:.5rem;font-size:.92rem;color:var(--muted)}
   #arPrint thead{display:table-header-group}
   @page{margin:14mm}
 }
+
+/* guideline facts and coverage tables */
+section.content ul.ar-facts{list-style:none;margin:1.4rem 0 1.6rem;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+section.content ul.ar-facts li{margin:0;padding:1.2rem 1.3rem;border-radius:20px;background:#EDF4FF;font-size:1rem;line-height:1.4}
+section.content ul.ar-facts li::before{content:none}
+.ar-facts span{display:block;color:#4A587E;font-weight:650;font-size:.95rem;margin-bottom:.25rem}
+.ar-facts b{color:var(--ink);font-weight:750;font-size:1.08rem}
+body.sd-page section.content.wide>p.ar-indep{background:#FFF0E6;border-radius:18px;padding:1rem 1.2rem;color:var(--ink);max-width:none}
+.pick-table.ar-map{border-spacing:0 .45rem}
+.pick-table.ar-map tbody :is(th,td){padding-top:.85rem;padding-bottom:.85rem}
+.pick-table.ar-map tbody th{font-size:1.05rem}
+@media (max-width:900px){section.content ul.ar-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .pick-table.ar-map tr{padding:.9rem 1.1rem;margin-bottom:.6rem}
+  .pick-table.ar-map tbody :is(th,td),.pick-table.ar-map tbody td:last-child{padding:0}
+  .pick-table.ar-map tbody td{margin-top:.45rem}
+  .pick-table.ar-map.two tbody td::before{content:none}
+  .pick-table.ar-dom tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem}
+  .pick-table.ar-dom tbody td{margin-top:.3rem}
+  .pick-table.ar-dom tbody td::before{content:none}
+  .pick-table.ar-dom tbody td:nth-child(2)::before{content:"Section ";display:inline}
+  .pick-table.ar-dom tbody td:nth-child(2){margin-top:.1rem;color:#4A587E}
+  .pick-table.ar-dom tbody td:nth-child(n+3){grid-column:1/-1}
+  .pick-table.ar-dom tbody td:nth-child(4)::before{content:"Needed at: ";display:inline}
+}
+@media (max-width:420px){section.content ul.ar-facts{gap:.6rem}section.content ul.ar-facts li{padding:.9rem 1rem}}
+@media print{#guidelines,#risk-factors,#audit-domains,#self-assessment{display:none}}
