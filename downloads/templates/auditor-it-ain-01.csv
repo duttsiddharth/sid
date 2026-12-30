@@ -1,0 +1,3 @@
+incident_id,system,kind,severity,status,owner,detected_on,contained_on,cause,people_affected,people_told,added_to_tests
+AII501,Code assistant,Outage,Low,Closed,E1042,2026-09-15,2026-09-15,Old policy document still in the knowledge base,No,No,Yes
+AII503,Contract summariser,Wrong answer,High,Closed,E1059,2026-10-05,2026-10-05,Old policy document still in the knowledge base,No,No,Yes

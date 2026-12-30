@@ -1,0 +1,3 @@
+dataset_id,system,used_for_training,source,right_to_use,has_personal_data,legal_basis,prepared_by,approved_by,fingerprint,quality_checked_on
+DS602,Hiring screener,Yes,Support tickets 2025,Yes,No,,E1042,E1059,f6fe0ec1a2ad,2026-02-13
+DS604,Knowledge search,Yes,Licensed news archive,Yes,Yes,"Consent, form v3",E1076,E1059,08fc57088929,2026-09-02

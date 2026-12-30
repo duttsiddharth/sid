@@ -1,0 +1,3 @@
+figure_id,system,target_percent,reported_percent,measured_percent,incident_ref,slowest_seconds,allowed_seconds
+AV202610-01,Customer care agent,99.5,99.88,99.88,,5.1,8
+AV202611-01,Customer care agent,99.5,99.60,99.60,,3.0,8

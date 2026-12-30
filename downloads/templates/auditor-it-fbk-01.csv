@@ -1,0 +1,3 @@
+system_id,live,importance,off_switch,fallback,tested_on,test_result,minutes_allowed,minutes_taken
+AIS101,Yes,Medium,Yes,Staff use the manual checklist,2026-09-16,Passed,60,15
+AIS103,Yes,Low,Yes,,,,60,

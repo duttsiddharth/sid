@@ -1,0 +1,3 @@
+action_id,system,agent_id,action,approver,decision,seconds_to_decide,action_done,reason
+ACT90001,Customer care agent,care-agent-prod,Issue refund,E1042,Approved,449,Yes,
+ACT90002,Customer care agent,care-agent-prod,Send contract,E1059,Approved,463,Yes,

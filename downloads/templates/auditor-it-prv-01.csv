@@ -1,0 +1,3 @@
+message_id,system,sent_on,direction,scanned,data_type,action,approved_use,incident_ref
+MSG1000001,Loan pre-check,2026-09-24,Input,Yes,None,Allowed,No,
+MSG1000002,Customer care agent,2026-10-15,Input,Yes,Health,Masked,No,

@@ -1,0 +1,3 @@
+run_id,system,in_your_log,in_supplier_log,steps_recorded,steps_taken,user_recorded,model_recorded,protected,kept_days
+RUN-880001,Customer care agent,Yes,Yes,10,10,Yes,Yes,Yes,365
+RUN-880002,Customer care agent,Yes,Yes,6,6,Yes,Yes,Yes,365

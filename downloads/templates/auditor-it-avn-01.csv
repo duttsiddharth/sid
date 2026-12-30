@@ -1,0 +1,3 @@
+supplier_id,service,in_use,contract_ref,assessed_on,first_used_on,trains_on_your_data,training_agreed,tells_you_of_changes,exit_plan
+SUP901,Document reading,Yes,CT-2200,2026-03-01,2026-03-17,No,No,Yes,Yes
+SUP902,Chat model,Yes,CT-2201,2026-03-10,2026-03-10,No,No,Yes,Yes

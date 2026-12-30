@@ -1,0 +1,3 @@
+connection_id,system,data_source,status,classification,highest_allowed,data_owner,approved_by,classified_on
+CON801,Code assistant,Policies folder,Connected,Public,Internal,E1042,E1059,2026-09-28
+CON802,Code assistant,Price list,Connected,Internal,Confidential,E1042,E1059,2026-05-04

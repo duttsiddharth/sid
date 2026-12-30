@@ -1,0 +1,3 @@
+store_id,system,holds,keep_days,required_days,oldest_days,legal_hold,supplier_keep_days,automatic_deletion,owner
+STR301,Loan pre-check,Prompts and answers,90,30,69,No,30,Yes,E1042
+STR303,Contract summariser,Prompts and answers,30,30,20,No,30,Yes,E1059

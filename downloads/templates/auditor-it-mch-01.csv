@@ -1,0 +1,3 @@
+change_id,system,what_changed,status,changed_by,approved_by,approved_on,tested_on,implemented_on,can_be_undone
+AIC7001,Loan pre-check,Prompt,Implemented,E1042,E1059,2026-10-01,2026-09-27,2026-10-01,Yes
+AIC7002,Code assistant,Knowledge,Implemented,E1076,E1093,2026-10-01,2026-10-03,2026-10-04,Yes
