@@ -77,7 +77,7 @@
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=47">
 <link rel="stylesheet" href="product-status.css?v=1">
-<link rel="stylesheet" href="assurance.css?v=1">
+<link rel="stylesheet" href="assurance.css?v=2">
 </head>
 <body class="sd-page">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -119,12 +119,12 @@
   <h2>The problem, and what changes</h2></div><div class="c-body" data-nofold>
   <p>Many control tests still mean picking a sample, checking it in a spreadsheet and pasting screenshots into a workpaper. Problems outside the sample stay hidden, and the next reviewer has to take the work on trust.</p>
   <p><span class="nb">AUDITOR-IT</span> checks every record against written rules. It shows which ones failed and why, assigns the fix, and tests again before the finding can close.</p>
-  <ul class="sol-facts"><li><b>For</b><span>Internal audit, IT audit and AI governance teams</span></li><li><b>Works with</b><span>A CSV export from any system. No live connections yet</span></li><li><b>Status</b><span>Prototype accelerator, not in client use. <a href="accelerators.html#labels">What the labels mean</a></span></li></ul>
+  <ul class="sol-facts"><li><b>For</b><span>Internal audit, IT audit and AI governance teams</span></li><li><b>Covers</b><span>18 IT general controls and AI agent permissions. <a href="#controls">See all 19</a></span></li><li><b>Works with</b><span>A CSV export from any system. No live connections yet</span></li><li><b>Status</b><span>Prototype accelerator, not in client use. <a href="accelerators.html#labels">What the labels mean</a></span></li></ul>
 </div></section>
 <section class="content wide proof">
   <div class="section-label">Two sample audits</div>
   <h2>Who has admin rights, and what the AI did with its own</h2>
-  <p class="muted">Both audits run in the prototype on made-up data. The screens are real.</p>
+  <p class="muted">These two show the whole audit, from evidence to closing the finding. The data is made up. The screens are real.</p>
   <article class="proof-row">
     <div class="proof-txt"><h3>IT audit: privileged access</h3>
       <p>An export of 486 accounts goes in, 64 of them with active admin rights. <span class="nb">AUDITOR-IT</span> tests all 64.</p>
@@ -141,20 +141,29 @@
   </article>
 </section>
 </div>
+<div class="tab-panel" id="controls" data-tab-title="Controls">
+<section class="content wide">
+  <div class="section-label">Available today</div>
+  <h2>19 controls you can test, and what each one catches</h2>
+  <p class="muted">All 18 IT general controls in our library, plus AI agent permissions. Each has an automated test that reads one export and checks every record in scope.</p>
+  <div class="ctl-g"><div class="ctl c-a"><h3>Access<small>Who can get in, and should they?</small></h3><ul><li><b>Privileged access</b><span>Admin accounts nobody approved or reviewed, or with no multi-factor sign-in</span></li><li><b>Access requests</b><span>Access given without approval, or different from what was asked for</span></li><li><b>Leavers</b><span>Accounts still open, or used, after someone has left</span></li><li><b>Access reviews</b><span>Reviews missed, done late, or done by the user themselves</span></li><li><b>Conflicting duties</b><span>One person who can both enter and approve a payment</span></li><li><b>Supplier access</b><span>Supplier accounts open after the contract ended, or shared</span></li></ul></div><div class="ctl c-b"><h3>Change<small>Was it approved and tested before it went live?</small></h3><ul><li><b>Change approval</b><span>Changes with no approval, late approval or self-approval</span></li><li><b>Emergency changes</b><span>Urgent changes nobody approved or reviewed afterwards</span></li><li><b>Change testing</b><span>Changes released untested, or after a failed test</span></li><li><b>Production releases</b><span>A version went live that nobody authorised</span></li></ul></div><div class="ctl c-c"><h3>Operations<small>Does the service recover, and do faults stay fixed?</small></h3><ul><li><b>Incidents</b><span>Incidents with no owner, and major ones never reviewed</span></li><li><b>Problems</b><span>Repeated faults with no cause found, or a fix overdue</span></li><li><b>Backups</b><span>Failed backups that nobody noticed or ran again</span></li><li><b>Disaster recovery</b><span>Important services never tested, or too slow to recover</span></li></ul></div><div class="ctl c-d"><h3>Security<small>Would you see an attack, or stop one?</small></h3><ul><li><b>Vulnerabilities</b><span>Known weaknesses open past the limit</span></li><li><b>Patching</b><span>Critical patches missing, and systems no longer supported</span></li><li><b>Configuration</b><span>Settings changed without approval</span></li><li><b>Logging</b><span>Systems that stopped sending logs, or keep them too briefly</span></li></ul></div><div class="ctl c-e"><h3>AI agents<small>Did the agent stay within its limits?</small></h3><ul><li><b>AI agent permissions</b><span>Actions the agent was not allowed to take, or approved by itself</span></li></ul></div><div class="ctl is-next"><h3>Coming next<small>Not built yet</small></h3><ul><li><b>Service management</b><span>Ten controls, including service levels, major incident escalation and the accuracy of asset records</span></li><li><b>More AI controls</b><span>Such as AI system ownership, model changes, data protection and testing for prompt injection</span></li></ul></div></div>
+  <p class="muted">You set the limits, such as the days allowed to close a leaver’s account, to match your own policy.</p>
+</section>
+</div>
 <div class="tab-panel" id="status" data-tab-title="What works today">
 <section class="content wide">
   <div class="section-label">Where it stands</div>
   <h2>What is real today, and what is not yet</h2>
   <p class="muted">As of 30 December 2026.</p>
-  <div class="pst"><div class="is-stage"><h3>Current maturity</h3><ul><li><b>Prototype accelerator</b></li><li>Not in client use. No client result yet.</li></ul></div><div class="is-works"><h3>What works today</h3><ul><li>Two sample audits, worked end to end: privileged access and AI agent permissions</li><li>Fixed-rule tests on every record, up to 200,000 in a file</li><li>Findings, owners, retests, and PDF and Excel workpapers</li></ul></div><div class="is-sim"><h3>What is simulated</h3><ul><li>The data. Every person, account and event in the demo is made up</li></ul></div><div class="is-live"><h3>Integrations live now</h3><ul><li>None. You upload an export from your own system</li></ul></div><div class="is-plan"><h3>Integrations planned</h3><ul><li>Microsoft Entra ID, for account lists</li><li>ServiceNow and Jira, for changes and findings</li><li>GitHub, for code changes</li></ul></div><div class="is-need"><h3>What a pilot needs</h3><ul><li>An audit you have already closed</li><li>Its export, with personal data removed</li><li>An auditor to judge the workpaper</li></ul></div></div>
+  <div class="pst"><div class="is-stage"><h3>Current maturity</h3><ul><li><b>Prototype accelerator</b></li><li>Not in client use. No client result yet.</li></ul></div><div class="is-works"><h3>What works today</h3><ul><li>19 controls with automated tests: 18 IT general controls and AI agent permissions</li><li>Every record checked, up to 200,000 in a file</li><li>Findings, owners, retests, and PDF and Excel workpapers</li></ul></div><div class="is-sim"><h3>What is simulated</h3><ul><li>The data. Every person, account and event in the demo is made up</li></ul></div><div class="is-live"><h3>Integrations live now</h3><ul><li>None. You upload an export from your own system</li></ul></div><div class="is-plan"><h3>Integrations planned</h3><ul><li>Microsoft Entra ID, for account lists</li><li>ServiceNow and Jira, for changes and findings</li><li>GitHub, for code changes</li></ul></div><div class="is-need"><h3>What a pilot needs</h3><ul><li>An audit you have already closed</li><li>Its export, with personal data removed</li><li>An auditor to judge the workpaper</li></ul></div></div>
 </section>
 <section class="content wide">
   <div class="section-label">Our own check</div>
   <h2>We hid problems in the data. It found every one.</h2>
-  <p>A separate script planted known problems in three made-up files. <span class="nb">AUDITOR-IT</span> had to flag those records and no others.</p>
+  <p>A separate script hid failing records in 19 made-up files, one for each test. <span class="nb">AUDITOR-IT</span> had to find those records and no others.</p>
   <table class="gn chk">
-    <thead><tr><th scope="col">Test</th><th scope="col">Records tested</th><th scope="col">Problems planted</th><th scope="col">Problems found</th><th scope="col">False alarms</th></tr></thead>
-    <tbody><tr><th scope="row">Privileged accounts</th><td data-label="Records tested">64</td><td data-label="Problems planted">19</td><td data-label="Problems found"><b>19</b></td><td data-label="False alarms">0</td></tr><tr><th scope="row">Production changes</th><td data-label="Records tested">194</td><td data-label="Problems planted">9</td><td data-label="Problems found"><b>9</b></td><td data-label="False alarms">0</td></tr><tr><th scope="row">AI agent actions</th><td data-label="Records tested">1,240</td><td data-label="Problems planted">9</td><td data-label="Problems found"><b>9</b></td><td data-label="False alarms">0</td></tr></tbody>
+    <thead><tr><th scope="col">Area</th><th scope="col">Tests</th><th scope="col">Records tested</th><th scope="col">Failing records hidden</th><th scope="col">Found</th><th scope="col">False alarms</th></tr></thead>
+    <tbody><tr><th scope="row">Access</th><td data-label="Tests">6</td><td data-label="Records tested">1,038</td><td data-label="Failing records hidden">84</td><td data-label="Found"><b>84</b></td><td data-label="False alarms">0</td></tr><tr><th scope="row">Change</th><td data-label="Tests">4</td><td data-label="Records tested">644</td><td data-label="Failing records hidden">43</td><td data-label="Found"><b>43</b></td><td data-label="False alarms">0</td></tr><tr><th scope="row">Operations</th><td data-label="Tests">4</td><td data-label="Records tested">1,854</td><td data-label="Failing records hidden">57</td><td data-label="Found"><b>57</b></td><td data-label="False alarms">0</td></tr><tr><th scope="row">Security</th><td data-label="Tests">4</td><td data-label="Records tested">1,571</td><td data-label="Failing records hidden">68</td><td data-label="Found"><b>68</b></td><td data-label="False alarms">0</td></tr><tr><th scope="row">AI agents</th><td data-label="Tests">1</td><td data-label="Records tested">1,240</td><td data-label="Failing records hidden">9</td><td data-label="Found"><b>9</b></td><td data-label="False alarms">0</td></tr><tr><th scope="row">All controls</th><td data-label="Tests">19</td><td data-label="Records tested">6,347</td><td data-label="Failing records hidden">261</td><td data-label="Found"><b>261</b></td><td data-label="False alarms">0</td></tr></tbody>
   </table>
   <p class="muted">Made-up files are cleaner than real ones, so this shows the rules work. It doesn’t show how <span class="nb">AUDITOR-IT</span> performs on your data. A pilot does.</p>
 </section>
@@ -185,7 +194,7 @@
 <section class="content"><div class="c-head">
   <div class="section-label">Pilot</div>
   <h2>Repeat one closed audit, then compare</h2></div><div class="c-body" data-nofold>
-  <ol class="sol-steps"><li><b>Pick a closed audit</b><span>Choose a privileged access or AI agent review you have finished, and note how many hours it took.</span></li><li><b>Prepare the export</b><span>You remove personal data before you share the file.</span></li><li><b>Run it in AUDITOR-IT</b><span>Your auditor sees every exception and the workpaper.</span></li><li><b>Compare and decide</b><span>We put your original result and hours next to the pilot’s. You decide whether to go further.</span></li></ol>
+  <ol class="sol-steps"><li><b>Pick a closed audit</b><span>Choose any of the <a href="#controls">19 controls</a>, take a review you have finished, and note how many hours it took.</span></li><li><b>Prepare the export</b><span>You remove personal data before you share the file.</span></li><li><b>Run it in AUDITOR-IT</b><span>Your auditor sees every exception and the workpaper.</span></li><li><b>Compare and decide</b><span>We put your original result and hours next to the pilot’s. You decide whether to go further.</span></li></ol>
   <h3>What we need from you</h3>
   <ul><li>The export from one closed audit, with personal data removed</li><li>The hours that audit took</li><li>One auditor who can say whether the workpaper would be accepted</li></ul>
 </div></section>
