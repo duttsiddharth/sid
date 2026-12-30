@@ -174,6 +174,12 @@
     });
   }
 
+  /* ---------------- Insights: a topic picked from the menu also works when you are already on the page ---------------- */
+  window.addEventListener('hashchange', function () {
+    var b = document.querySelector('.filter-btn[data-filter="' + location.hash.slice(1).replace(/[^a-z0-9-]/gi, '') + '"]');
+    if (b) b.click();
+  });
+
   /* ---------------- Article contents box: collapsed by default on small screens ---------------- */
   var toc = document.querySelector('details.toc-box');
   if (toc && window.innerWidth < 960) toc.removeAttribute('open');
@@ -261,7 +267,14 @@
   };
   var o = OFFERS[new URLSearchParams(location.search).get('offer')], sel = form.querySelector('select'), msg = form.querySelector('textarea'), sub = form.querySelector('[name="_subject"]'), btn = form.querySelector('button[type="submit"]'), head = document.querySelector('#send h2'), base = [sub.value, msg.placeholder, btn.textContent, head.textContent];
   if (o) sel.value = o[0];
-  if (new URLSearchParams(location.search).get('topic') === 'pilot') { sel.value = 'Accelerators (SmartDesk, Co-Pilot, AI Assistant)'; base[1] = 'Which solution interests you, which ticket or monitoring tools do you use, and what would you like to improve?'; }
+  if (new URLSearchParams(location.search).get('topic') === 'pilot') { sel.value = 'Accelerators (SmartDesk, Co-Pilot, AI Assistant)'; base[1] = 'Which solution interests you, which ticket or monitoring tools do you use, and what would you like to improve?'; 
+    var PILOT = {
+      smartdesk: ['SmartDesk', 'Which ticket types take the most sorting, roughly how many do you get a week, and which ITSM tool do you use?'],
+      copilot: ['AI Incident Co-Pilot', 'Which service has the most painful incidents, which monitoring tools do you use, and how long do incidents take to fix today?'],
+      assistant: ['Enterprise AI Assistant', 'Which documents do people search most, where are they kept, and who is allowed to see them?']
+    }, pl = PILOT[new URLSearchParams(location.search).get('product')];
+    if (pl) { base[0] = 'Pilot enquiry: ' + pl[0]; base[1] = pl[1]; base[3] = 'Ask about a pilot of ' + pl[0]; }
+  }
   function sync() {
     var k = Object.keys(OFFERS).filter(function (x) { return OFFERS[x][0] === sel.value; })[0], c = k && OFFERS[k];
     head.textContent = c ? 'Request a quote' : base[3]; msg.placeholder = c ? c[1] : base[1]; btn.textContent = c ? 'Request Quote \u2192' : base[2]; sub.value = c ? 'Quote request: ' + c[0].replace('Quote for ', '') : base[0];

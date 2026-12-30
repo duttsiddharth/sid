@@ -74,7 +74,8 @@
 
   function init() {
     var top = build(CONFIG.top, "sdt--top", "Announcements");
-    document.body.insertBefore(top.bar, document.body.firstChild);
+    var skip = document.querySelector("body > .skip-link"); /* the skip link stays first for keyboard users */
+    document.body.insertBefore(top.bar, skip ? skip.nextSibling : document.body.firstChild);
 
     var bot = build(CONFIG.bottom, "sdt--bottom", "Capabilities");
     var close = document.createElement("button");
