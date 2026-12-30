@@ -154,8 +154,8 @@
       "id": "https://www.sdadvisory.in/insights/n8n-claude-the-itsm-power-combo.html",
       "url": "https://www.sdadvisory.in/insights/n8n-claude-the-itsm-power-combo.html",
       "title": "n8n + Claude: The ITSM Power Combo",
-      "summary": "How I built SmartDesk — an AI triage system that auto-resolves about 42% of tickets in the prototype — using n8n workflows and Claude API. A complete walkthrough of the architecture, prompt design, and lessons learned.",
-      "content_text": "How I built SmartDesk — an AI triage system that auto-resolves about 42% of tickets in the prototype — using n8n workflows and Claude API. A complete walkthrough of the architecture, prompt design, and lessons learned.",
+      "summary": "How I built SmartDesk — an AI triage system that sorts, routes and answers IT tickets — using n8n workflows and Claude API. A complete walkthrough of the architecture, prompt design, and lessons learned.",
+      "content_text": "How I built SmartDesk — an AI triage system that sorts, routes and answers IT tickets — using n8n workflows and Claude API. A complete walkthrough of the architecture, prompt design, and lessons learned.",
       "date_published": "2026-04-01T09:00:00Z",
       "tags": [
         "AI + ITSM"
