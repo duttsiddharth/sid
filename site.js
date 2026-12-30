@@ -9,7 +9,7 @@
   var toggle = document.querySelector('nav .nav-toggle');
   var menu = document.getElementById('nav-menu');
   if (toggle && menu) {
-    var fit = function () { menu.style.setProperty('--menu-h', Math.max(240, window.innerHeight - Math.round(menu.parentNode.getBoundingClientRect().bottom)) + 'px'); }; // the phone menu ends at the bottom of the screen
+    var fit = function () { menu.style.setProperty('--menu-h', Math.max(160, window.innerHeight - Math.round(menu.parentNode.getBoundingClientRect().bottom)) + 'px'); }; // the phone menu ends at the bottom of the screen
     var setOpen = function (open) {
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
