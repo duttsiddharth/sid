@@ -133,7 +133,7 @@
   <article class="proof-row is-flip">
     <div class="proof-txt"><h3>AI audit: agent permissions</h3>
       <p>A log of 1,240 actions by a customer care AI agent goes in. <span class="nb">AUDITOR-IT</span> compares each one with what the agent was allowed to do.</p>
-      <dl><div><dt>Failed</dt><dd>9 of 1,240 actions</dd></div><div><dt>Includes</dt><dd>A refund the agent approved by itself</dd></div><div><dt>Now</dt><dd>Two findings are open, each with an owner</dd></div></dl>
+      <dl><div><dt>Failed</dt><dd>9 of 1,240 actions. 5 more were blocked, so they do not count as failed</dd></div><div><dt>Includes</dt><dd>A refund the agent approved by itself</dd></div><div><dt>Now</dt><dd>Two findings are open, each with an owner</dd></div></dl>
       <a class="proof-link" href="downloads/auditor-it-sample-ai-agent-workpaper.pdf"><span>Open the workpaper</span><small>PDF, 5 pages</small></a></div>
     <figure class="shot"><img src="img/assurance/finding-ai-agent.webp?v=2" width="1520" height="1247" alt="A finding about refunds issued without independent human approval, with its cause, impact, recommendation, owner and plan to fix it." loading="lazy" decoding="async"><figcaption>A finding with its cause, its owner and the plan to fix it.</figcaption></figure>
   </article>
@@ -199,7 +199,7 @@
 <section class="content"><div class="c-head">
   <div class="section-label">Control</div>
   <h2>Why a reviewer can rely on the record</h2></div><div class="c-body" data-nofold>
-  <ul><li>A test can pass only when the file’s record count matches the source.</li><li>The person who runs a test can’t approve it.</li><li>Evidence files are encrypted, and checked for changes each time they are opened.</li><li>Each entry in the activity history is linked to the one before, so a later edit shows up.</li><li>An outside auditor can check a file’s custody record without our software.</li><li>Each client gets a <a href="#security">separate installation and database</a>.</li></ul>
+  <ul><li>A test can pass only when the file’s record count matches the source.</li><li>The person who runs a test can’t approve it.</li><li>Evidence files are encrypted, and checked for changes each time they are opened.</li><li>Each entry in the activity history is linked to the one before, so a later edit shows up.</li><li>An outside auditor can check a file’s custody record without our software. It shows the file has not changed. Accepting it stays their decision.</li><li>Each client gets a <a href="#security">separate installation and database</a>.</li></ul>
 </div></section>
 </div>
 <div class="tab-panel" id="security" data-tab-title="Security">
