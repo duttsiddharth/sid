@@ -23,579 +23,212 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <style>
 @font-face{font-family:'Manrope';src:url('fonts/manrope-latin.woff2') format('woff2');font-weight:200 800;font-display:swap}
-.nav-brand{text-decoration:none;color:inherit}.nav-brand img{display:block}.sim-note a{color:#2348E8;font-weight:650;white-space:nowrap}
-:root {
-  --bg: #F5F8FF;
-  --bg2: #FFFFFF;
-  --bg3: #F5F8FF;
-  --bg4: #E6EFFF;
-  --border: rgba(15,31,71,0.12);
-  --border2: rgba(15,31,71,0.22);
-  --text: #0F1F47;
-  --text2: #4A587E;
-  --text3: #5F6D90;
-  --accent: #2348E8;
-  --accent2: #5B3FE0;
-  --green: #0A6E6B;
-  --green-bg: rgba(56,199,147,0.18);
-  --amber: #9A5200;
-  --amber-bg: rgba(255,190,80,0.28);
-  --red: #C42847;
-  --red-bg: rgba(242,80,110,0.13);
-  --blue-bg: rgba(35,72,232,0.09);
-  --radius: 12px;
-  --radius-sm: 8px;
-  --mono: ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace;
-  --sans: 'Manrope', sans-serif;
+:root{
+  --navy:#0F1F47;--bg:#F3F5FB;--bg2:#FFFFFF;--bg3:#F6F8FD;--bg4:#E6EFFF;
+  --border:#DEE4F0;--border2:#C3CCDF;
+  --text:#0F1F47;--text2:#44527A;--text3:#5A678A;
+  --accent:#2348E8;--accent2:#5B3FE0;--accent-dark:#1B3BC4;
+  --green:#0A6E6B;--green-bg:#E0F4EF;--amber:#8A4A00;--amber-bg:#FFF1D9;--red:#B3203E;--red-bg:#FDE7EB;--blue-bg:#E9EEFF;--violet-bg:#EFEBFF;
+  --radius:12px;--radius-sm:8px;
+  --mono:ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace;--sans:'Manrope',sans-serif;
 }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);font-size:14px;line-height:1.5;background:var(--bg);color:var(--text);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* Shell: a slim side menu leaves the width for the ticket and its result */
+.app{display:grid;grid-template-columns:96px minmax(0,1fr)}
+.rail{position:sticky;top:0;align-self:start;height:100vh;display:flex;flex-direction:column;gap:18px;padding:14px 8px;background:var(--navy);z-index:20}
+.rail :focus-visible{outline-color:#fff;outline-offset:-3px}
+.nav-brand{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 14px;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;font-weight:700;text-decoration:none}
+.nav-brand span{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#fff}
+.nav-brand img{display:block}
+.nav-tabs{display:flex;flex-direction:column;gap:6px}
+.nav-tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;padding:10px 2px;border:0;border-radius:10px;background:none;color:#C6D1EE;font-weight:600;line-height:1.2;text-align:center;cursor:pointer;transition:background-color .15s,color .15s}
+.nav-tab:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-tab.active{background:rgba(255,255,255,.16);color:#fff}
+.nav-badge{position:absolute;top:4px;right:16px;min-width:20px;padding:0 5px;border-radius:99px;background:#fff;color:var(--navy);font-weight:700;line-height:20px}
+.nav-badge.is-zero{display:none}
+.sim-note{display:flex;gap:10px;align-items:center;padding:8px 24px;background:#fff;border-bottom:1px solid var(--border);color:var(--text2)}
+.sim-note b,.sim-chip{flex:none;padding:2px 9px;border-radius:6px;background:var(--amber-bg);color:var(--amber);font-weight:700}
+.sim-note a{font-weight:650}
 
-body {
-  font-family: var(--sans);
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  overflow-x: hidden;
+/* Views */
+.page{display:none;max-width:1240px;margin:0 auto;padding:14px 24px 28px}
+.page.active{display:block}
+.page-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-bottom:12px}
+.page-header :is(h1,h2){font-size:20px;font-weight:700;letter-spacing:-.2px;line-height:1.3}
+.page-header p{color:var(--text2)}
+.card,.ai-panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 1px 2px rgba(15,31,71,.05)}
+.card{padding:18px 20px;margin-bottom:16px}
+.card-title{margin-bottom:12px;color:var(--text);font-size:15px;font-weight:700}
+.card-note{margin:-6px 0 10px;color:var(--text2)}
+.two-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+.work .card{padding:14px 18px 16px;margin:0}
+
+/* Ticket form */
+.samples{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.samples>span{color:var(--text2);font-weight:600}
+.sample{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid var(--border2);border-radius:99px;background:#fff;font-weight:600;cursor:pointer}
+.sample:hover{border-color:var(--accent);background:var(--blue-bg)}
+.sample[aria-pressed=true]{border-color:var(--accent);background:var(--blue-bg);color:var(--accent-dark)}
+.sample::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c)}
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 12px}
+.form-group{display:flex;flex-direction:column;gap:3px;min-width:0}
+.form-group.full{grid-column:1/-1}
+label{color:var(--text2);font-weight:600}
+input:not([type=range]),select,textarea{width:100%;padding:7px 10px;border:1px solid #8793B0;border-radius:var(--radius-sm);background:#fff}
+textarea{min-height:112px;line-height:1.45;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(35,72,232,.22);outline-offset:0;border-color:var(--accent)}
+.form-actions{display:flex;gap:10px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;border:1px solid transparent;border-radius:var(--radius-sm);font-weight:700;text-decoration:none;cursor:pointer;transition:background-color .15s}
+.btn-primary{flex:1;background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-primary:disabled{background:#5F6D90;cursor:progress}
+.btn-ghost{background:#fff;border-color:var(--border2);color:var(--text)}
+.btn-ghost:hover{background:var(--bg3)}
+
+/* Result */
+.ai-panel{overflow:hidden;scroll-margin-top:12px}
+.ai-panel-header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:11px 18px;border-bottom:1px solid var(--border)}
+.ai-panel-header h2{font-size:15px;font-weight:700}
+#aiStatus{margin-left:auto;color:var(--text2)}
+.ai-panel-body{padding:14px 18px 16px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden}
+.facts>div{padding:9px 12px;border-left:1px solid var(--border)}
+.facts>div:first-child{border-left:0}
+.facts dt,.sub{color:var(--text3);font-weight:600}
+.facts dd{display:flex;align-items:center;gap:7px;margin-top:2px;font-size:16px;font-weight:700}
+.facts .ic{width:18px;height:18px;color:var(--accent)}
+.dot{width:9px;height:9px;flex:none;border-radius:50%;background:currentColor}
+.t-critical,.t-escalate{color:var(--red)}.t-high,.t-l2{color:var(--amber)}.t-medium,.t-l1{color:var(--accent)}.t-low{color:var(--green)}.t-auto-resolve{color:var(--accent2)}
+.next-step{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:600}
+.next-step .ic{color:var(--green)}
+.sub{margin:12px 0 5px;font-size:14px}
+.reason-list{list-style:none;color:var(--text2);overflow-wrap:anywhere}
+.reason-list li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:4px 0;border-top:1px solid var(--border)}
+.reason-list li:first-child{border-top:0}
+.reason-list strong{color:var(--text)}
+.ai-response-box{max-height:168px;overflow:auto;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg3);color:var(--text2);line-height:1.5}
+.sd-next{display:flex;align-items:center;gap:16px;margin-top:12px;padding:10px 14px;border-radius:var(--radius-sm);background:var(--blue-bg)}
+.sd-next p{flex:1;color:var(--text2)}
+.sd-next strong{color:var(--text)}
+.sd-next .btn{flex:none}
+.empty-state{padding:44px 20px;text-align:center;color:var(--text2)}
+.empty-state .ic{box-sizing:content-box;width:24px;height:24px;margin-bottom:10px;padding:12px;border-radius:50%;background:var(--blue-bg);color:var(--accent)}
+.empty-state strong{display:block;color:var(--text);font-size:16px}
+.empty-state .btn{margin-top:14px}
+.promises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--border)}
+.promises div{padding:14px 16px;border-left:1px solid var(--border);color:var(--text2)}
+.promises div:first-child{border-left:0}
+.promises strong{display:block;color:var(--text)}
+.working{display:flex;align-items:center;gap:10px;font-weight:600}
+.working-steps{margin:10px 0 0 28px;color:var(--text2);line-height:1.8}
+.spinner{width:18px;height:18px;flex:none;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Labels and tables */
+.badge{display:inline-flex;align-items:center;padding:1px 9px;border-radius:6px;font-weight:700;white-space:nowrap}
+.badge-critical,.badge-escalated{background:var(--red-bg);color:var(--red)}
+.badge-high,.badge-l2{background:var(--amber-bg);color:var(--amber)}
+.badge-medium,.badge-l1{background:var(--blue-bg);color:var(--accent-dark)}
+.badge-low{background:var(--green-bg);color:var(--green)}
+.badge-auto{background:var(--violet-bg);color:var(--accent2)}
+.table-card{padding:0;overflow:hidden}
+.table-card>.card-title{padding:16px 20px 0}
+.table{width:100%;border-collapse:collapse}
+.table th{padding:10px 12px;border-bottom:1px solid var(--border);background:var(--bg3);color:var(--text2);font-weight:700;text-align:left;white-space:nowrap}
+.table td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle}
+.table :is(th,td):first-child{padding-left:20px}
+.table tr:last-child td{border-bottom:0}
+.tickets tbody tr{cursor:pointer}
+.tickets tbody tr:hover td{background:var(--bg3)}
+.ticket-link{display:block;width:100%;border:0;background:none;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.ticket-link b{display:block;color:var(--text);font-weight:700}
+.ticket-link:hover b{color:var(--accent);text-decoration:underline}
+.nowrap{white-space:nowrap}
+
+/* Dashboard */
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.stat-card{padding:14px 18px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:0 1px 2px rgba(15,31,71,.05)}
+.stat-label{color:var(--text2);font-weight:600}
+.stat-value{font-size:28px;font-weight:700;letter-spacing:-.5px;line-height:1.35}
+.stat-trend{color:var(--text3)}
+.chart-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.chart-bar-label{width:76px;flex:none;color:var(--text2);font-weight:600}
+.chart-bar-track{flex:1;height:10px;border-radius:5px;background:var(--bg4);overflow:hidden}
+.chart-bar-fill{height:100%;border-radius:5px}
+.chart-bar-val{width:28px;text-align:right;font-weight:700}
+.quiet{padding:18px 0;color:var(--text2);text-align:center}
+
+/* How it works */
+.steps{list-style:none}
+.steps li{position:relative;display:flex;gap:14px;padding-bottom:16px}
+.steps li:last-child{padding-bottom:0}
+.steps li:not(:last-child)::before{content:'';position:absolute;left:18px;top:40px;bottom:2px;width:1px;background:var(--border2)}
+.tile{display:grid;place-items:center;width:37px;height:37px;flex:none;border-radius:10px;background:var(--blue-bg);color:var(--accent)}
+.steps strong,.tools strong{display:block}
+.steps p,.tools p{color:var(--text2)}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.tools>div{display:flex;gap:12px}
+.code{padding:14px;border-radius:var(--radius-sm);background:var(--navy);color:#DCE5FF;font:14px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Ticket details */
+.modal-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,31,71,.55);opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}
+.modal-overlay.open{opacity:1;visibility:visible;transition:opacity .15s}
+.modal{width:100%;max-width:680px;max-height:calc(100vh - 40px);overflow:auto;padding:20px 24px 24px;border-radius:var(--radius);background:#fff}
+.modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
+.modal-header h2{font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.modal-close{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid var(--border2);border-radius:var(--radius-sm);background:#fff;cursor:pointer}
+.modal-close:hover{background:var(--bg3)}
+.modal-text{color:var(--text2);overflow-wrap:anywhere}
+.modal .ai-response-box{max-height:none}
+
+.toast-container{position:fixed;top:60px;right:24px;z-index:10001;display:flex;flex-direction:column;gap:10px}
+.toast{display:flex;gap:10px;max-width:320px;padding:12px 16px;border:1px solid var(--border2);border-left:4px solid var(--amber);border-radius:var(--radius-sm);background:#fff;box-shadow:0 8px 28px rgba(15,31,71,.2)}
+.toast .ic{color:var(--amber)}
+.toast strong{display:block}
+.toast span{color:var(--text2)}
+
+@media (min-width:1500px){.work{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+@media (max-width:1000px){.work,.two-cols{grid-template-columns:minmax(0,1fr)}.stats-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  .app{display:block}
+  .rail{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;gap:4px;padding:6px 8px}
+  .nav-brand{padding:0 4px 0 0;border:0}.nav-brand span{width:38px;height:38px}.nav-brand em{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .nav-tabs{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+  .nav-tab{padding:6px 0;gap:3px;font-size:13px}
+  .nav-badge{top:1px;right:12px}
+  .sim-note{align-items:flex-start;padding:8px 14px}
+  .page{padding:14px 14px 28px}
+  .card{padding:16px}
+  .btn,.sample{min-height:44px}
+  .sample{padding:4px 13px}
+  input:not([type=range]),select,textarea{min-height:44px;font-size:16px}
+  textarea{min-height:132px}
+  .ai-panel{scroll-margin-top:72px}
+  .table-card{padding:0}
+  .two-cols{gap:0}
+  .facts{grid-template-columns:1fr 1fr}.facts>div:nth-child(3){border-left:0}.facts>div:nth-child(n+3){border-top:1px solid var(--border)}
+  .reason-list li{grid-template-columns:minmax(0,1fr);gap:0}
+  .ai-response-box{max-height:none}
+  .sd-next{flex-direction:column;align-items:stretch}
+  .promises,.tools{grid-template-columns:minmax(0,1fr)}.promises div{border-left:0;border-top:1px solid var(--border)}.promises div:first-child{border-top:0}
+  .modal-close{width:44px;height:44px}
+  /* Tables become cards, so nothing scrolls sideways */
+  .table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .table,.table tbody,.table tr,.table td{display:block}
+  .table tr{padding:12px 16px;border-bottom:1px solid var(--border)}.table tr:last-child{border-bottom:0}
+  .table td,.table td:first-child{display:flex;justify-content:space-between;gap:16px;padding:3px 0;border:0;text-align:right}
+  .table td::before{content:attr(data-l);flex:none;color:var(--text3);font-weight:600}
+  .table td.lead{display:block;padding-bottom:6px;text-align:left}.table td.lead::before{content:none}
 }
-
-/* Grid background */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(79,138,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(79,138,255,0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* NAV */
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(255,255,255,0.94);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
-  padding: 0 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 60px;
-}
-
-.nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  font-size: 17px;
-  letter-spacing: -0.3px;
-}
-
-
-.nav-tabs {
-  display: flex;
-  gap: 4px;
-}
-
-.nav-tab {
-  padding: 7px 16px;
-  border-radius: var(--radius-sm);
-  border: none;
-  background: transparent;
-  color: var(--text2);
-  font-family: var(--sans);
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.nav-tab:hover { color: var(--text); background: var(--bg3); }
-.nav-tab.active { color: var(--accent); background: var(--blue-bg); }
-
-.nav-badge {
-  background: var(--red);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-  padding: 2px 6px;
-  border-radius: 20px;
-  margin-left: 6px;
-}
-
-/* PAGES */
-.page { display: none; padding: 32px; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
-.page.active { display: block; }
-
-/* PAGE HEADER */
-.page-header { margin-bottom: 32px; }
-.page-header :is(h1,h2) { font-size: 26px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 6px; }
-.page-header p { color: var(--text2); font-size: 15px; }
-
-/* CARDS */
-.card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  margin-bottom: 20px;
-}
-
-.card-title {
-  font-size: 14px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: var(--text3);
-  margin-bottom: 16px;
-}
-
-/* FORM */
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.form-group { display: flex; flex-direction: column; gap: 7px; }
-.form-group.full { grid-column: 1 / -1; }
-
-label {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text2);
-}
-
-input, select, textarea {
-  background: var(--bg3);
-  border: 1px solid var(--border2);
-  border-radius: var(--radius-sm);
-  color: var(--text);
-  font-family: var(--sans);
-  font-size: 14px;
-  padding: 10px 14px;
-  transition: border-color 0.2s;
-  outline: none;
-  width: 100%;
-}
-
-input:focus, select:focus, textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(79,138,255,0.12);
-}
-
-select option { background: var(--bg3); }
-textarea { resize: vertical; min-height: 120px; }
-
-/* BUTTONS */
-.btn {
-  padding: 11px 24px;
-  border-radius: var(--radius-sm);
-  border: none;
-  font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: #fff;
-}
-
-.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(79,138,255,0.3); }
-.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
-
-.btn-ghost {
-  background: var(--bg3);
-  color: var(--text2);
-  border: 1px solid var(--border2);
-}
-.btn-ghost:hover { background: var(--bg4); color: var(--text); }
-
-/* BADGES */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.badge-critical { background: var(--red-bg); color: var(--red); border: 1px solid rgba(255,82,82,0.2); }
-.badge-high { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,166,35,0.2); }
-.badge-medium { background: var(--blue-bg); color: var(--accent); border: 1px solid rgba(79,138,255,0.2); }
-.badge-low { background: var(--green-bg); color: var(--green); border: 1px solid rgba(34,208,122,0.2); }
-.badge-auto { background: rgba(124,92,252,0.1); color: var(--accent2); border: 1px solid rgba(124,92,252,0.2); }
-.badge-l1 { background: var(--blue-bg); color: var(--accent); border: 1px solid rgba(79,138,255,0.2); }
-.badge-l2 { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,166,35,0.2); }
-.badge-escalated { background: var(--red-bg); color: var(--red); border: 1px solid rgba(255,82,82,0.2); }
-
-/* TICKET LIST */
-.ticket-list { display: flex; flex-direction: column; gap: 12px; }
-
-.ticket-item {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px 20px;
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  transition: border-color 0.2s, transform 0.2s;
-  cursor: pointer;
-}
-
-.ticket-item:hover { border-color: var(--border2); transform: translateX(3px); }
-.ticket-item.new-ticket { border-color: var(--accent); animation: slideIn 0.4s ease; }
-
-@keyframes slideIn {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.ticket-icon {
-  width: 40px; height: 40px;
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px;
-  flex-shrink: 0;
-}
-
-.ticket-icon.network { background: rgba(79,138,255,0.15); }
-.ticket-icon.access { background: rgba(245,166,35,0.15); }
-.ticket-icon.hardware { background: rgba(255,82,82,0.15); }
-.ticket-icon.software { background: rgba(34,208,122,0.15); }
-.ticket-icon.email { background: rgba(124,92,252,0.15); }
-.ticket-icon.other { background: rgba(139,144,168,0.15); }
-
-.ticket-info { flex: 1; min-width: 0; }
-.ticket-id { font-family: var(--mono); font-size: 14px; color: var(--text3); margin-bottom: 3px; }
-.ticket-title { font-size: 14px; font-weight: 500; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ticket-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.ticket-time { font-size: 14px; color: var(--text3); }
-.ticket-user { font-size: 14px; color: var(--text2); }
-
-.ticket-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-
-/* AI PROCESSING */
-.ai-panel {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.ai-panel-header {
-  background: linear-gradient(135deg, rgba(79,138,255,0.08), rgba(124,92,252,0.08));
-  border-bottom: 1px solid var(--border);
-  padding: 16px 20px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.ai-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--green);
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
-
-.ai-panel-body { padding: 20px; }
-
-.ai-result-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.ai-result-item {
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
-}
-
-.ai-result-label { font-size: 14px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
-.ai-result-value { font-size: 14px; font-weight: 500; }
-.ai-result-wide { grid-column: 1 / -1; }
-.reason-list { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--text2); overflow-wrap: anywhere; }
-
-.ai-response-box {
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius-sm);
-  padding: 14px;
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--text2);
-  font-family: var(--sans);
-}
-
-.ai-thinking {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 20px;
-  color: var(--text2);
-  font-size: 14px;
-}
-
-.spinner {
-  width: 18px; height: 18px;
-  border: 2px solid var(--border2);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* DASHBOARD */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.stat-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-}
-
-.stat-value {
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -1px;
-  margin-bottom: 4px;
-}
-
-.stat-label { font-size: 14px; color: var(--text2); margin-bottom: 8px; }
-.stat-trend { font-size: 14px; color: var(--green); }
-.stat-trend.down { color: var(--red); }
-
-.chart-bar-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
-  font-size: 14px;
-}
-
-.chart-bar-label { width: 90px; color: var(--text2); flex-shrink: 0; font-size: 14px; }
-
-.chart-bar-track {
-  flex: 1;
-  height: 8px;
-  background: var(--bg3);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.chart-bar-fill {
-  height: 100%;
-  border-radius: 4px;
-  transition: width 1s ease;
-}
-
-.chart-bar-val { width: 36px; text-align: right; color: var(--text2); font-size: 14px; }
-
-/* MODAL */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(15,31,71,0.45);
-  backdrop-filter: blur(4px);
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s;
-}
-
-.modal-overlay.open { opacity: 1; pointer-events: all; }
-
-.modal {
-  background: var(--bg2);
-  border: 1px solid var(--border2);
-  border-radius: 16px;
-  padding: 28px;
-  max-width: 620px;
-  width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
-  transform: translateY(20px);
-  transition: transform 0.2s;
-}
-
-.modal-overlay.open .modal { transform: translateY(0); }
-
-.modal-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.modal-close {
-  background: var(--bg3);
-  border: 1px solid var(--border2);
-  color: var(--text2);
-  width: 30px; height: 30px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 16px;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-}
-
-.modal-section { margin-bottom: 16px; }
-.modal-section-label { font-size: 14px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
-.modal-section-value { font-size: 14px; line-height: 1.6; color: var(--text); }
-
-/* WORKFLOW STEPS */
-.workflow-steps {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  position: relative;
-}
-
-.workflow-step {
-  display: flex;
-  gap: 16px;
-  padding-bottom: 20px;
-  position: relative;
-}
-
-.workflow-step:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  left: 19px;
-  top: 40px;
-  bottom: 0;
-  width: 1px;
-  background: var(--border2);
-}
-
-.step-circle {
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 16px;
-  flex-shrink: 0;
-  position: relative;
-  z-index: 1;
-}
-
-.step-circle.done { background: var(--green-bg); border: 1px solid rgba(34,208,122,0.3); }
-.step-circle.active { background: var(--blue-bg); border: 1px solid rgba(79,138,255,0.3); animation: pulse 2s infinite; }
-.step-circle.pending { background: var(--bg3); border: 1px solid var(--border2); }
-
-.step-content { flex: 1; padding-top: 8px; }
-.step-title { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
-.step-desc { font-size: 14px; color: var(--text2); }
-
-/* TABLE */
-.table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.table th { text-align: left; padding: 10px 12px; color: var(--text3); font-weight: 500; font-size: 14px; text-transform: uppercase; letter-spacing: 0.6px; border-bottom: 1px solid var(--border); }
-.table td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-.table tr:last-child td { border-bottom: none; }
-.table tr:hover td { background: rgba(35,72,232,0.04); }
-
-/* NOTIFICATION TOAST */
-.toast-container { position: fixed; top: 80px; right: 24px; z-index: 300; display: flex; flex-direction: column; gap: 10px; }
-
-.toast {
-  background: var(--bg2);
-  border: 1px solid var(--border2);
-  border-radius: var(--radius);
-  padding: 14px 18px;
-  font-size: 14px;
-  max-width: 320px;
-  box-shadow: 0 8px 32px rgba(15,31,71,0.22);
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  animation: toastIn 0.3s ease;
-}
-
-@keyframes toastIn { from { opacity:0; transform: translateX(20px); } to { opacity:1; transform: translateX(0); } }
-@keyframes toastOut { to { opacity:0; transform: translateX(20px); } }
-
-.toast.out { animation: toastOut 0.3s ease forwards; }
-.toast-icon { font-size: 16px; flex-shrink: 0; }
-.toast-text strong { display: block; font-weight: 500; margin-bottom: 2px; }
-.toast-text span { color: var(--text2); }
-
-/* EMPTY STATE */
-.empty-state {
-  text-align: center;
-  padding: 60px 20px;
-  color: var(--text3);
-}
-.empty-icon { font-size: 40px; margin-bottom: 12px; }
-.empty-state p { font-size: 14px; }
-
-/* DIVIDER */
-.divider { height: 1px; background: var(--border); margin: 20px 0; }
-
-/* TWO COLS */
-.two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-
-/* Scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
-
-/* TYPING ANIMATION */
-.typing::after {
-  content: '|';
-  animation: blink 0.7s infinite;
-}
-@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-
-/* Prompt chip */
-.prompt-chip {
-  display: inline-block;
-  background: var(--bg3);
-  border: 1px solid var(--border2);
-  border-radius: 6px;
-  padding: 4px 10px;
-  font-family: var(--mono);
-  font-size: 14px;
-  color: var(--accent);
-  margin: 2px;
-}
-
-/* Category colors */
-.cat-network { color: var(--accent); }
-.cat-access { color: var(--amber); }
-.cat-hardware { color: var(--red); }
-.cat-software { color: var(--green); }
-.cat-email { color: var(--accent2); }
-
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.spinner{animation-duration:3s}}
 /* ── EXPLAINER VIDEO ── */
 .video-card {
   background: var(--bg2);
@@ -739,23 +372,6 @@ textarea { resize: vertical; min-height: 120px; }
 .chapter-item:hover { background: var(--bg3); color: var(--text2); }
 .chapter-item.active { background: var(--blue-bg); color: var(--accent); }
 .chapter-num { font-weight:600; display:block; margin-bottom:2px; }
-
-
-@media (max-width:760px){
-  nav{padding:0 14px!important;gap:10px}
-  .nav-tabs{overflow-x:auto;scrollbar-width:none;min-width:0}
-  .nav-tab{white-space:nowrap;flex:none}
-  .page{padding:22px 16px!important}
-  .two-cols,.page [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
-  .stats-grid{grid-template-columns:1fr 1fr!important}
-  .page pre,.page table{max-width:100%;overflow-x:auto}
-}
-.sim-note{position:relative;z-index:2;display:flex;gap:12px;align-items:center;max-width:1036px;margin:20px auto 0;padding:12px 18px;border-radius:12px;background:#FFF0E6;color:#16244A;font-size:14px;line-height:1.5}
-.sim-note b{flex:none;padding:3px 11px;border-radius:99px;background:#0F1F47;color:#fff;font-size:14px}
-.sim-chip{margin-left:8px;padding:2px 9px;border-radius:99px;background:#FFF0E6;color:#8A3A0C;font-size:14px;font-weight:600}
-@media (max-width:900px){.two-cols{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:1100px){.sim-note{margin:16px 16px 0}}
-@media (max-width:760px){.sim-note{align-items:flex-start;flex-direction:column;gap:7px}}
 /* Explainer: scene and presenter sit side by side, so he never covers the picture */
 .video-stage{display:grid;grid-template-columns:minmax(0,1fr) 248px;height:460px;background:#F5F8FF;cursor:default}
 .video-stage canvas{position:static;inset:auto;display:block}
@@ -791,247 +407,225 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
   .bubble-name{font-size:14px;margin-bottom:3px;white-space:nowrap}
   .video-controls{gap:10px;padding:14px 12px 12px}
 }
-@media (max-width:380px){.page table{display:block;overflow-x:auto}}
 #vcMusic{display:grid;place-items:center;color:var(--accent)}#vcMusic svg{width:20px;height:20px;fill:currentColor}#vcMusic.is-off{color:var(--text2)}#vcMusic:not(.is-off) .i-slash{display:none}
 @media (max-width:480px){#vcVolume{display:none}}
-:root{--radius:22px;--radius-sm:14px;--border:rgba(15,31,71,.08)}
-.card,.stat-card{border-color:rgba(15,31,71,.045);box-shadow:0 1px 2px rgba(15,31,71,.035),0 18px 44px -26px rgba(15,31,71,.2)}
-body{background-image:none}
-.nav-tab{border-radius:999px}.btn{border-radius:999px}.sim-note{border-radius:20px}
-.nav-tab{transition:color .25s ease-out,background-color .25s ease-out}
-.page.active{animation:pageIn .4s cubic-bezier(.22,1,.36,1)}
-@keyframes pageIn{from{opacity:0;transform:translateY(10px)}}
-@media (prefers-reduced-motion:reduce){.page.active{animation:none}.nav-tab{transition:none}}
-.sd-next{margin-top:18px;padding:18px 20px;border-radius:18px;background:#E8F0FF}.sd-next strong{font-size:16px}.sd-next p{margin:6px 0 14px;font-size:15px;line-height:1.55;color:var(--text2)}.sd-next a{display:inline-block;padding:11px 20px;border-radius:999px;background:#2348E8;color:#fff;font-weight:600;font-size:15px;text-decoration:none}.sd-next a:hover{background:#1B3BC4}.sd-next a:focus-visible{outline:3px solid #0F1F47;outline-offset:2px}
+.video-card{border-radius:var(--radius);margin-bottom:16px}
+.video-chrome{background:#fff;padding:12px 18px}
+.chrome-title{margin:0;color:var(--text);font:700 15px var(--sans)}
+.vc-btn{display:grid;place-items:center;min-width:32px;height:32px;padding:0}
+.vc-btn .ic{fill:currentColor;stroke:none}.vc-btn .line{fill:none;stroke:currentColor}
+.chapter-num{display:grid;place-items:center;margin-bottom:3px}
 </style>
 <meta property="og:image" content="https://www.sdadvisory.in/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://www.sdadvisory.in/og-image.jpg">
-<style>@media (max-width:760px){.page table{display:block;overflow-x:auto;max-width:100%}.page [style*="--mono"] span{overflow-wrap:anywhere}.page table *{overflow-wrap:normal!important}.page table td{min-width:8.5rem}.page table td:first-child,.page table td:last-child,.page table td:first-child *,.page table td:last-child *{white-space:nowrap;min-width:0}}</style></head>
+</head>
 <body>
 
-<div class="toast-container" id="toastContainer"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="8" y="2.5" width="8" height="4" rx="1"/><path d="M8 12h8M8 16h5"/></symbol>
+<symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 13h4l2 3h4l2-3h4M4 13l3-8h10l3 8v6H4z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4M12.5 16V8M17 16v-6"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="9" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 12h3M15 6h-1.5A1.5 1.5 0 0 0 12 7.5v9a1.5 1.5 0 0 0 1.5 1.5H15"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M9 12h6M12 9v6"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19zM12 10v4.5M12 17.2v.1"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-access" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></symbol>
+<symbol id="i-hardware" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+<symbol id="i-software" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5v.1"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5v14L9 12zM5 5h2.5v14H5z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5v14l10-7zM16.5 5H19v14h-2.5z"/></symbol>
+<symbol id="i-replay" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.3-5.200M5 4v4h4"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+</defs></svg>
 
-<!-- MODAL -->
+<div class="toast-container" id="toastContainer" role="status"></div>
+
+<!-- TICKET DETAILS -->
 <div class="modal-overlay" id="modalOverlay">
-  <div class="modal" id="modalContent"></div>
+  <div class="modal" id="modalContent" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
 </div>
 
-<!-- NAV -->
-<nav aria-label="SmartDesk">
-  <a class="nav-brand" href="index.html" aria-label="SmartDesk, back to SD Advisory"><img src="logo-mark.svg?v=2" width="32" height="32" alt="">SmartDesk</a>
+<div class="app">
+<!-- MENU -->
+<nav class="rail" aria-label="SmartDesk">
+  <a class="nav-brand" href="index.html" aria-label="SmartDesk, back to SD Advisory"><span><img src="logo-mark.svg?v=2" width="30" height="30" alt=""></span><em style="font-style:normal">SmartDesk</em></a>
   <div class="nav-tabs">
-    <button class="nav-tab active" onclick="showPage('submit')">Submit Ticket</button>
-    <button class="nav-tab" onclick="showPage('queue')">
-      Ticket Queue <span class="nav-badge" id="queueCount">0</span>
-    </button>
-    <button class="nav-tab" onclick="showPage('dashboard')">Dashboard</button>
-    <button class="nav-tab" onclick="showPage('workflow')">How It Works</button>
+    <button class="nav-tab active" data-page="submit" aria-current="page" onclick="showPage('submit')"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>Submit</button>
+    <button class="nav-tab" data-page="queue" onclick="showPage('queue')"><svg class="ic" aria-hidden="true"><use href="#i-queue"/></svg>Queue<span class="nav-badge is-zero" id="queueCount">0</span></button>
+    <button class="nav-tab" data-page="dashboard" onclick="showPage('dashboard')"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Dashboard</button>
+    <button class="nav-tab" data-page="workflow" onclick="showPage('workflow')"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg>How it works</button>
   </div>
 </nav>
-<div class="sim-note" role="note"><b>Simulation</b><span>This demo runs on preset rules in your browser to show the SmartDesk workflow. It does not call a live AI model, and it sends no emails or alerts. <a href="case-study-smartdesk.html">Read the case study</a></span></div>
+
 <main>
+<div class="sim-note" role="note"><b>Simulation</b><span>Runs on preset rules in your browser. It does not call a live AI model, and it sends no emails or alerts. <a href="case-study-smartdesk.html">Read the case study</a></span></div>
 
 <!-- PAGE: SUBMIT TICKET -->
 <div class="page active" id="page-submit">
   <div class="page-header">
-    <h1>Submit Support Ticket</h1>
-    <p>Describe an issue to see a simulation of how SmartDesk triages, prioritises and routes it.</p>
+    <h1>Submit a support ticket</h1>
+    <p>See how SmartDesk sorts it, how urgent it is and who should take it.</p>
   </div>
 
-  <div class="two-cols">
-    <div>
-      <div class="card">
-        <div class="card-title">Ticket Details</div>
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="userName">Your Name</label>
-            <input type="text" id="userName" placeholder="e.g. Rahul Mehta" value="Rahul Mehta">
-          </div>
-          <div class="form-group">
-            <label for="userDept">Department</label>
-            <select id="userDept">
-              <option>Engineering</option>
-              <option>Sales</option>
-              <option>Finance</option>
-              <option>HR</option>
-              <option>Operations</option>
-              <option>Marketing</option>
-            </select>
-          </div>
-          <div class="form-group full">
-            <label for="ticketTitle">Issue Title</label>
-            <input type="text" id="ticketTitle" placeholder="Brief description of the problem">
-          </div>
-          <div class="form-group full">
-            <label for="ticketBody">Describe the problem in detail</label>
-            <textarea id="ticketBody" placeholder="What happened? When did it start? What were you doing? Any error messages?"></textarea>
-          </div>
-          <div class="form-group">
-            <label for="ticketCategory">Category (optional)</label>
-            <select id="ticketCategory">
-              <option value="">Detect automatically</option>
-              <option>Network / Connectivity</option>
-              <option>Hardware</option>
-              <option>Software / App</option>
-              <option>Access / Permissions</option>
-              <option>Email / Communication</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="ticketUrgency">Urgency (your perception)</label>
-            <select id="ticketUrgency">
-              <option>Low — whenever possible</option>
-              <option>Medium — today if possible</option>
-              <option selected>High — blocking my work</option>
-              <option>Critical — system down</option>
-            </select>
-          </div>
+  <div class="work">
+    <section class="card" aria-label="Ticket details">
+      <div class="samples" role="group" aria-label="Sample tickets">
+        <span>Try a sample:</span>
+        <button class="sample" style="--c:#C42847" onclick="loadScenario(0)">Server down</button>
+        <button class="sample" style="--c:#E08A1E" onclick="loadScenario(1)">VPN fault</button>
+        <button class="sample" style="--c:#2348E8" onclick="loadScenario(2)">Slow laptop</button>
+        <button class="sample" style="--c:#10A9A4" onclick="loadScenario(3)">Password reset</button>
+        <button class="sample" style="--c:#5B3FE0" onclick="loadScenario(4)">Excel file</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="userName">Your name</label>
+          <input type="text" id="userName" placeholder="e.g. Rahul Mehta" value="Rahul Mehta">
         </div>
-        <div style="margin-top:20px; display:flex; gap:10px;">
-          <button class="btn btn-primary" id="submitBtn" onclick="submitTicket()">
-            <span>⚡</span> Run simulated triage
-          </button>
-          <button class="btn btn-ghost" onclick="loadSample()">Load Sample</button>
+        <div class="form-group">
+          <label for="userDept">Department</label>
+          <select id="userDept">
+            <option>Engineering</option>
+            <option>Sales</option>
+            <option>Finance</option>
+            <option>HR</option>
+            <option>Operations</option>
+            <option>Marketing</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="ticketTitle">Issue title</label>
+          <input type="text" id="ticketTitle" placeholder="Brief description of the problem">
+        </div>
+        <div class="form-group full">
+          <label for="ticketBody">Describe the problem</label>
+          <textarea id="ticketBody" placeholder="What happened? When did it start? What were you doing? Any error messages?"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="ticketCategory">Category (optional)</label>
+          <select id="ticketCategory">
+            <option value="">Detect automatically</option>
+            <option>Network / Connectivity</option>
+            <option>Hardware</option>
+            <option>Software / App</option>
+            <option>Access / Permissions</option>
+            <option>Email / Communication</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ticketUrgency">Urgency, in your view</label>
+          <select id="ticketUrgency">
+            <option>Low — whenever possible</option>
+            <option>Medium — today if possible</option>
+            <option selected>High — blocking my work</option>
+            <option>Critical — system down</option>
+          </select>
         </div>
       </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="submitBtn" onclick="submitTicket()">Run simulated triage</button>
+        <button class="btn btn-ghost" onclick="loadSample()">Load sample</button>
+      </div>
+    </section>
 
-      <!-- Quick samples -->
-      <div class="card">
-        <div class="card-title">Quick Test Scenarios</div>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <button class="btn btn-ghost" style="justify-content:flex-start; text-align:left;" onclick="loadScenario(0)">🔴 Critical — Server down, 50 users affected</button>
-          <button class="btn btn-ghost" style="justify-content:flex-start; text-align:left;" onclick="loadScenario(1)">🟠 High — VPN not connecting, client demo soon</button>
-          <button class="btn btn-ghost" style="justify-content:flex-start; text-align:left;" onclick="loadScenario(2)">🟡 Medium — Laptop running very slow</button>
-          <button class="btn btn-ghost" style="justify-content:flex-start; text-align:left;" onclick="loadScenario(3)">🟢 Low — Password reset needed</button>
-          <button class="btn btn-ghost" style="justify-content:flex-start; text-align:left;" onclick="loadScenario(4)">🟣 Auto — Can't open Excel file</button>
+    <section class="ai-panel" id="aiPanel" aria-labelledby="resultTitle">
+      <div class="ai-panel-header">
+        <h2 id="resultTitle">Triage result</h2><span class="sim-chip">Simulated</span>
+        <span id="aiStatus" role="status">Waiting for ticket</span>
+      </div>
+      <div class="ai-panel-body" id="aiPanelBody" style="padding:0">
+        <div class="empty-state">
+          <svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>
+          <strong>No ticket sorted yet</strong>
+          Pick a sample or type your own, then run the triage.
+        </div>
+        <div class="promises">
+          <div><strong>Category and priority</strong>What the ticket is about, and how urgent it is.</div>
+          <div><strong>Reasons you can check</strong>Each result shows the ticket wording behind it.</div>
+          <div><strong>Route and reply</strong>Who should take it, with a reply drafted.</div>
         </div>
       </div>
-    </div>
-
-    <!-- AI Processing Panel -->
-    <div>
-      <div class="ai-panel" id="aiPanel">
-        <div class="ai-panel-header">
-          <div class="ai-dot"></div>
-          <span style="font-size:14px; font-weight:500;">SmartDesk AI Engine</span><span class="sim-chip">Simulated</span>
-          <span style="margin-left:auto; font-size:14px; color:var(--text3);" id="aiStatus">Waiting for ticket...</span>
-        </div>
-        <div class="ai-panel-body" id="aiPanelBody">
-          <div style="text-align:center; padding:40px 20px; color:var(--text3);">
-            <div style="font-size:36px; margin-bottom:12px;">🤖</div>
-            <p style="font-size:14px;">Submit a ticket to see a simulated AI triage</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Prompt preview -->
-      <div class="card" style="margin-top:16px;">
-        <div class="card-title">AI Prompt Template (n8n node)</div>
-        <div style="background:var(--bg3); border-radius:var(--radius-sm); padding:14px; font-family:var(--mono); font-size:14px; color:var(--text2); line-height:1.8;">
-          <span style="color:var(--text3)">// System Prompt sent to Claude API</span><br>
-          You are an IT support triage agent. Analyze the ticket and respond ONLY in this exact JSON:<br><br>
-          <span style="color:var(--accent)">{</span><br>
-          &nbsp;&nbsp;<span style="color:var(--green)">"category"</span>: <span style="color:var(--amber)">"Network|Hardware|Software|Access|Email|Other"</span>,<br>
-          &nbsp;&nbsp;<span style="color:var(--green)">"priority"</span>: <span style="color:var(--amber)">"Critical|High|Medium|Low"</span>,<br>
-          &nbsp;&nbsp;<span style="color:var(--green)">"route"</span>: <span style="color:var(--amber)">"Auto-Resolve|L1|L2|Escalate"</span>,<br>
-          &nbsp;&nbsp;<span style="color:var(--green)">"evidence"</span>: <span style="color:var(--amber)">"words copied from the ticket"</span>,<br>
-          &nbsp;&nbsp;<span style="color:var(--green)">"reasoning"</span>: <span style="color:var(--amber)">"one sentence"</span>,<br>
-          &nbsp;&nbsp;<span style="color:var(--green)">"auto_response"</span>: <span style="color:var(--amber)">"user-facing reply"</span>,<br>
-          &nbsp;&nbsp;<span style="color:var(--green)">"sla_hours"</span>: <span style="color:var(--amber)">number</span><br>
-          <span style="color:var(--accent)">}</span>
-        </div>
-      </div>
-    </div>
+    </section>
   </div>
 </div>
 
 <!-- PAGE: TICKET QUEUE -->
 <div class="page" id="page-queue">
   <div class="page-header">
-    <h2>Ticket Queue</h2>
-    <p>Tickets you submit here are triaged by the simulation. Click any ticket to view full details.</p>
+    <h2>Ticket queue</h2>
+    <p>Tickets sorted by the simulation. Choose one to see its details.</p>
   </div>
-  <div id="ticketList">
-    <div class="empty-state">
-      <div class="empty-icon">📭</div>
-      <p>No tickets yet. Submit one from the Submit Ticket tab.</p>
-    </div>
-  </div>
+  <div class="card table-card" id="ticketList"></div>
 </div>
 
 <!-- PAGE: DASHBOARD -->
 <div class="page" id="page-dashboard">
   <div class="page-header">
-    <h2>Analytics Dashboard</h2>
+    <h2>Dashboard</h2>
     <p>Counts only the simulated tickets you submit in this browser session.</p>
   </div>
 
   <div class="stats-grid">
     <div class="stat-card">
+      <div class="stat-label">Total tickets</div>
       <div class="stat-value" id="stat-total">0</div>
-      <div class="stat-label">Total Tickets</div>
       <div class="stat-trend">From this simulation</div>
     </div>
     <div class="stat-card">
-      <div class="stat-value" style="color:var(--green)" id="stat-auto">0</div>
-      <div class="stat-label">Auto-Resolved</div>
+      <div class="stat-label">Auto-resolved</div>
+      <div class="stat-value" id="stat-auto">0</div>
       <div class="stat-trend" id="stat-auto-pct">0% of total</div>
     </div>
     <div class="stat-card">
-      <div class="stat-value" style="color:var(--amber)" id="stat-avg-time">—</div>
-      <div class="stat-label">Avg Triage Time</div>
-      <div class="stat-trend">Measured in a pilot</div>
+      <div class="stat-label">Critical or escalated</div>
+      <div class="stat-value" id="stat-critical">0</div>
+      <div class="stat-trend" id="stat-critical-label">Need immediate action</div>
     </div>
     <div class="stat-card">
-      <div class="stat-value" style="color:var(--red)" id="stat-critical">0</div>
-      <div class="stat-label">Critical / Escalated</div>
-      <div class="stat-trend down" id="stat-critical-label">Require immediate action</div>
+      <div class="stat-label">Average triage time</div>
+      <div class="stat-value" id="stat-avg-time">n/a</div>
+      <div class="stat-trend">Measured in a pilot</div>
     </div>
   </div>
 
   <div class="two-cols">
     <div class="card">
-      <div class="card-title">Tickets by Category</div>
-      <div id="categoryChart">
-        <div style="color:var(--text3); font-size:14px; padding:20px 0; text-align:center;">Submit tickets to see data</div>
-      </div>
+      <div class="card-title">Tickets by category</div>
+      <div id="categoryChart"></div>
     </div>
     <div class="card">
-      <div class="card-title">Tickets by Priority</div>
-      <div id="priorityChart">
-        <div style="color:var(--text3); font-size:14px; padding:20px 0; text-align:center;">Submit tickets to see data</div>
-      </div>
+      <div class="card-title">Tickets by priority</div>
+      <div id="priorityChart"></div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="card-title">Recent Ticket Log</div>
-    <div id="ticketLog">
-      <div style="color:var(--text3); font-size:14px; text-align:center; padding:20px;">No tickets logged yet.</div>
-    </div>
+  <div class="card table-card">
+    <div class="card-title" style="padding-bottom:2px">Recent tickets</div>
+    <div id="ticketLog"></div>
   </div>
 </div>
 
 <!-- PAGE: WORKFLOW -->
 <div class="page" id="page-workflow">
   <div class="page-header">
-    <h2>How SmartDesk Works</h2>
-    <p>The SmartDesk prototype pipeline, built on n8n + Claude API. This page simulates its steps.</p>
+    <h2>How SmartDesk works</h2>
+    <p>The SmartDesk prototype pipeline, built on n8n and the Claude API. This page simulates its steps.</p>
   </div>
 
-  <!-- ══ ANIMATED EXPLAINER VIDEO ══ -->
   <div class="video-card">
     <div class="video-chrome">
-      <div class="chrome-dots">
-        <div class="chrome-dot" style="background:#ff5f57"></div>
-        <div class="chrome-dot" style="background:#febc2e"></div>
-        <div class="chrome-dot" style="background:#28c840"></div>
-      </div>
-      <span class="chrome-title">smartdesk_explainer.mp4 — How It Works</span>
-      <span style="margin-left:auto;font-size:14px;color:var(--text3);">5 chapters · 1:30 runtime</span>
+      <span class="chrome-title">Watch the 90-second explainer</span>
+      <span style="margin-left:auto;font-size:14px;color:var(--text3);">5 chapters</span>
     </div>
     <div class="video-stage" id="videoStage">
       <div class="vs-scene"><canvas id="explainerCanvas" role="img" aria-label="Animated explainer of the SmartDesk triage pipeline"></canvas></div>
@@ -1049,15 +643,15 @@ body{background-image:none}
     </div>
     <div class="chapter-strip" id="chapterStrip"></div>
     <div class="video-controls">
-      <button class="vc-btn" aria-label="Play" id="vcPlay" onclick="videoToggle()">▶</button>
-      <button class="vc-btn" aria-label="Previous chapter" onclick="videoPrev()">⏮</button>
-      <button class="vc-btn" aria-label="Next chapter" onclick="videoNext()">⏭</button>
+      <button class="vc-btn" aria-label="Play" id="vcPlay" onclick="videoToggle()"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <button class="vc-btn" aria-label="Previous chapter" onclick="videoPrev()"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button class="vc-btn" aria-label="Next chapter" onclick="videoNext()"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
       <div class="vc-progress-track" id="vcTrack" onclick="videoScrub(event)">
         <div class="vc-progress-fill" id="vcFill" style="width:0%"></div>
       </div>
       <span class="vc-time" id="vcTime">0:00 / 1:30</span>
       <button class="vc-btn" type="button" id="vcMusic" onclick="videoMusicToggle()"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.2 14.7V4.6l9-1.9v10.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="4.9" cy="14.9" rx="2.6" ry="2.1"/><ellipse cx="13.9" cy="13" rx="2.6" ry="2.1"/><path class="i-slash" d="M2.5 2.5l15 15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
-      <button class="vc-btn" aria-label="Turn narration off" id="vcMute" onclick="videoMuteToggle()" title="Toggle narration">🔊</button>
+      <button class="vc-btn" aria-label="Turn narration off" id="vcMute" onclick="videoMuteToggle()" title="Toggle narration"><svg class="ic line" aria-hidden="true"><use href="#i-sound"/></svg></button>
       <input type="range" aria-label="Volume" id="vcVolume" min="0" max="100" value="85" style="width:70px;accent-color:var(--accent);cursor:pointer;" oninput="videoSetVolume(this.value)" title="Volume">
     </div>
   </div>
@@ -1065,152 +659,73 @@ body{background-image:none}
   <div class="two-cols">
     <div>
       <div class="card">
-        <div class="card-title">System Architecture</div>
-        <div class="workflow-steps">
-          <div class="workflow-step">
-            <div class="step-circle done">📧</div>
-            <div class="step-content">
-              <div class="step-title">Step 1 — Ticket Intake</div>
-              <div class="step-desc">Employee submits via Google Form or email. n8n webhook captures it instantly and parses the fields.</div>
-            </div>
-          </div>
-          <div class="workflow-step">
-            <div class="step-circle done">🤖</div>
-            <div class="step-content">
-              <div class="step-title">Step 2 — AI Analysis (Claude API)</div>
-              <div class="step-desc">n8n sends ticket body to Claude with a strict JSON prompt. AI returns category, priority, route, the ticket wording it relied on and a draft response.</div>
-            </div>
-          </div>
-          <div class="workflow-step">
-            <div class="step-circle done">🔀</div>
-            <div class="step-content">
-              <div class="step-title">Step 3 — Smart Routing (n8n IF nodes)</div>
-              <div class="step-desc">Based on AI output: Auto-Resolve → email user + close. L1 → assign to agent with summary. L2 → assign senior + briefing. Escalate → Slack alert to manager.</div>
-            </div>
-          </div>
-          <div class="workflow-step">
-            <div class="step-circle done">📬</div>
-            <div class="step-content">
-              <div class="step-title">Step 4 — Auto Notification</div>
-              <div class="step-desc">User receives an instant AI-drafted email with either a fix or an ETA. Agent receives a pre-filled summary. Manager receives critical alerts via Slack.</div>
-            </div>
-          </div>
-          <div class="workflow-step">
-            <div class="step-circle done">📊</div>
-            <div class="step-content">
-              <div class="step-title">Step 5 — Logging & Dashboard</div>
-              <div class="step-desc">Every ticket is appended to Google Sheets with AI metadata. Dashboard updates live with category, priority, and resolution stats.</div>
-            </div>
-          </div>
+        <div class="card-title">System architecture</div>
+        <ol class="steps">
+          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><div><strong>1. Ticket intake</strong><p>Employee submits via Google Form or email. An n8n webhook captures it and parses the fields.</p></div></li>
+          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></span><div><strong>2. AI analysis (Claude API)</strong><p>n8n sends the ticket to Claude with a strict JSON prompt. AI returns category, priority, route, the ticket wording it relied on and a draft response.</p></div></li>
+          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg></span><div><strong>3. Smart routing (n8n IF nodes)</strong><p>Auto-Resolve emails the user and closes the ticket. L1 goes to an agent with a summary. L2 goes to a senior engineer with a briefing. Escalate alerts the manager on Slack.</p></div></li>
+          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><strong>4. Auto notification</strong><p>The user receives an AI-drafted email with a fix or an ETA. The agent receives a pre-filled summary. The manager receives critical alerts on Slack.</p></div></li>
+          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><div><strong>5. Logging and dashboard</strong><p>Every ticket is added to Google Sheets with its AI details. The dashboard updates with category, priority and resolution stats.</p></div></li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="card-title">Tools used</div>
+        <div class="tools">
+          <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg></span><div><strong>n8n</strong><p>Workflow automation, free and self-hostable</p></div></div>
+          <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></span><div><strong>Claude API (Anthropic)</strong><p>AI triage, classification and response drafting</p></div></div>
+          <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><div><strong>Google Sheets</strong><p>Live ticket log and analytics dashboard</p></div></div>
+          <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><strong>Slack and Gmail</strong><p>Escalation alerts and auto-reply delivery</p></div></div>
         </div>
+      </div>
+      <div class="card">
+        <div class="card-title">AI prompt template (n8n node)</div>
+        <pre class="code">// System prompt sent to Claude API
+You are an IT support triage agent. Analyze the ticket and respond ONLY in this exact JSON:
+{
+  "category": "Network|Hardware|Software|Access|Email|Other",
+  "priority": "Critical|High|Medium|Low",
+  "route": "Auto-Resolve|L1|L2|Escalate",
+  "evidence": "words copied from the ticket",
+  "reasoning": "one sentence",
+  "auto_response": "user-facing reply",
+  "sla_hours": number
+}</pre>
       </div>
     </div>
 
     <div>
-      <div class="card">
-        <div class="card-title">Routing Logic</div>
+      <div class="card table-card">
+        <div class="card-title" style="padding-bottom:12px;margin:0">Routing logic</div>
         <table class="table">
-          <thead>
-            <tr>
-              <th>Route</th>
-              <th>Criteria</th>
-              <th>Action</th>
-              <th>SLA</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Route</th><th>Criteria</th><th>Action</th><th>SLA</th></tr></thead>
           <tbody>
-            <tr>
-              <td><span class="badge badge-auto">Auto-Resolve</span></td>
-              <td style="color:var(--text2); font-size:14px;">Low priority, known fix (password, VPN basic, printer)</td>
-              <td style="color:var(--text2); font-size:14px;">AI sends fix email, ticket closed</td>
-              <td style="color:var(--green); font-size:14px;">Instant</td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-l1">L1 Support</span></td>
-              <td style="color:var(--text2); font-size:14px;">Medium priority, common issues needing human touch</td>
-              <td style="color:var(--text2); font-size:14px;">Assigned to agent with AI summary</td>
-              <td style="color:var(--accent); font-size:14px;">4 hours</td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-l2">L2 Support</span></td>
-              <td style="color:var(--text2); font-size:14px;">High priority, complex or recurring issues</td>
-              <td style="color:var(--text2); font-size:14px;">Senior engineer + detailed briefing</td>
-              <td style="color:var(--amber); font-size:14px;">2 hours</td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-escalated">Escalate</span></td>
-              <td style="color:var(--text2); font-size:14px;">Critical — system down, data loss, many users affected</td>
-              <td style="color:var(--text2); font-size:14px;">Manager Slack alert + war room</td>
-              <td style="color:var(--red); font-size:14px;">30 min</td>
-            </tr>
+            <tr><td data-l="Route"><span class="badge badge-auto">Auto-Resolve</span></td><td data-l="Criteria">Low priority, known fix (password, VPN basic, printer)</td><td data-l="Action">AI sends fix email, ticket closed</td><td data-l="SLA" class="nowrap">Instant</td></tr>
+            <tr><td data-l="Route"><span class="badge badge-l1">L1 Support</span></td><td data-l="Criteria">Medium priority, common issues needing human touch</td><td data-l="Action">Assigned to agent with AI summary</td><td data-l="SLA" class="nowrap">4 hours</td></tr>
+            <tr><td data-l="Route"><span class="badge badge-l2">L2 Support</span></td><td data-l="Criteria">High priority, complex or recurring issues</td><td data-l="Action">Senior engineer and detailed briefing</td><td data-l="SLA" class="nowrap">2 hours</td></tr>
+            <tr><td data-l="Route"><span class="badge badge-escalated">Escalate</span></td><td data-l="Criteria">Critical: system down, data loss, many users affected</td><td data-l="Action">Manager Slack alert and war room</td><td data-l="SLA" class="nowrap">30 min</td></tr>
           </tbody>
         </table>
       </div>
-
-      <div class="card">
-        <div class="card-title">Tools Used</div>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <div style="display:flex; align-items:center; gap:12px;">
-            <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,82,82,0.1);display:flex;align-items:center;justify-content:center;font-size:18px;">🔀</div>
-            <div>
-              <div style="font-size:14px;font-weight:500;">n8n</div>
-              <div style="font-size:14px;color:var(--text2);">Workflow automation — free & self-hostable</div>
-            </div>
-          </div>
-          <div style="display:flex; align-items:center; gap:12px;">
-            <div style="width:36px;height:36px;border-radius:8px;background:rgba(79,138,255,0.1);display:flex;align-items:center;justify-content:center;font-size:18px;">🤖</div>
-            <div>
-              <div style="font-size:14px;font-weight:500;">Claude API (Anthropic)</div>
-              <div style="font-size:14px;color:var(--text2);">AI triage, classification & response drafting</div>
-            </div>
-          </div>
-          <div style="display:flex; align-items:center; gap:12px;">
-            <div style="width:36px;height:36px;border-radius:8px;background:rgba(34,208,122,0.1);display:flex;align-items:center;justify-content:center;font-size:18px;">📊</div>
-            <div>
-              <div style="font-size:14px;font-weight:500;">Google Sheets</div>
-              <div style="font-size:14px;color:var(--text2);">Live ticket log and analytics dashboard</div>
-            </div>
-          </div>
-          <div style="display:flex; align-items:center; gap:12px;">
-            <div style="width:36px;height:36px;border-radius:8px;background:rgba(124,92,252,0.1);display:flex;align-items:center;justify-content:center;font-size:18px;">💬</div>
-            <div>
-              <div style="font-size:14px;font-weight:500;">Slack + Gmail</div>
-              <div style="font-size:14px;color:var(--text2);">Escalation alerts and auto-reply delivery</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Business Impact</div><p style="font-size:14px;color:var(--text2);margin:-6px 0 10px;">What we measure before and after a pilot. Each target is agreed with you.</p>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <div style="display:flex; justify-content:space-between; font-size:14px; padding:8px 0; border-bottom:1px solid var(--border);">
-            <span style="color:var(--text2);">Engineer hours on triage</span>
-            <span style="color:var(--green); font-weight:500;">To be agreed</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:14px; padding:8px 0; border-bottom:1px solid var(--border);">
-            <span style="color:var(--text2);">Auto-resolution rate</span>
-            <span style="color:var(--green); font-weight:500;">To be agreed</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:14px; padding:8px 0; border-bottom:1px solid var(--border);">
-            <span style="color:var(--text2);">Triage time per ticket</span>
-            <span style="color:var(--green); font-weight:500;">To be agreed</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:14px; padding:8px 0; border-bottom:1px solid var(--border);">
-            <span style="color:var(--text2);">Misrouted tickets</span>
-            <span style="color:var(--green); font-weight:500;">To be agreed</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:14px; padding:8px 0;">
-            <span style="color:var(--text2);">Cost per ticket (AI API)</span>
-            <span style="color:var(--green); font-weight:500;">To be agreed</span>
-          </div>
-        </div>
+      <div class="card table-card">
+        <div class="card-title">Business impact</div>
+        <p class="card-note" style="padding:0 20px">What we measure before and after a pilot. Each target is agreed with you.</p>
+        <table class="table">
+          <thead><tr><th>Measure</th><th>Target</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Measure">Engineer hours on triage</td><td data-l="Target">To be agreed</td></tr>
+            <tr><td data-l="Measure">Auto-resolution rate</td><td data-l="Target">To be agreed</td></tr>
+            <tr><td data-l="Measure">Triage time per ticket</td><td data-l="Target">To be agreed</td></tr>
+            <tr><td data-l="Measure">Misrouted tickets</td><td data-l="Target">To be agreed</td></tr>
+            <tr><td data-l="Measure">Cost per ticket (AI API)</td><td data-l="Target">To be agreed</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
 </div>
 
 </main>
+</div>
 <script>
 // ═══════════════════════════════════════════════
 // DATA & STATE
@@ -1349,28 +864,20 @@ async function submitTicket() {
   const dept = document.getElementById('userDept').value;
 
   if (!title || !body) {
-    showToast('⚠️', 'Missing fields', 'Please fill in the title and description.');
+    showToast('alert', 'Missing fields', 'Please fill in the title and description.');
     return;
   }
 
   const btn = document.getElementById('submitBtn');
   btn.disabled = true;
-  btn.innerHTML = '<div class="spinner"></div> Simulating triage...';
+  btn.textContent = 'Simulating triage…';
 
   // Show thinking state
-  document.getElementById('aiStatus').textContent = 'Processing...';
-  document.getElementById('aiPanelBody').innerHTML = `
-    <div class="ai-thinking">
-      <div class="spinner"></div>
-      <span class="typing">Simulating AI triage</span>
-    </div>
-    <div style="padding:0 20px 20px; color:var(--text3); font-size:14px; line-height:1.8;">
-      → Parsing ticket body...<br>
-      → Detecting category keywords...<br>
-      → Scoring urgency signals...<br>
-      → Determining routing path...<br>
-      → Drafting auto-response...
-    </div>`;
+  document.getElementById('aiStatus').textContent = 'Processing';
+  const panel = document.getElementById('aiPanelBody');
+  panel.style.padding = '';
+  panel.innerHTML = `<p class="working"><span class="spinner"></span>Simulating AI triage</p>
+    <p class="working-steps">Reading the ticket<br>Finding category words<br>Scoring urgency<br>Choosing a route<br>Drafting a reply</p>`;
 
   // Simulate API delay
   await sleep(2200);
@@ -1379,161 +886,126 @@ async function submitTicket() {
   const ticketId = `TKT-${++ticketCounter}`;
   const now = new Date();
 
-  const ticket = { id: ticketId, title, body, urgency, user, dept, ...result, time: now, isNew: true };
+  const ticket = { id: ticketId, title, body, urgency, user, dept, ...result, time: now };
   tickets.unshift(ticket);
 
   // Update badge
-  document.getElementById('queueCount').textContent = tickets.length;
+  const count = document.getElementById('queueCount');
+  count.textContent = tickets.length;
+  count.classList.remove('is-zero');
 
   // Show result
   renderAIResult(result, ticketId);
 
-  // Show toast based on route
-  const toastMap = {
-    'Auto-Resolve': ['✅', 'Auto-Resolved!', 'Simulated: the fix would be emailed and the ticket closed.'],
-    'L1': ['📋', 'Assigned to L1', `Simulated: ${ticketId} would go to L1 support.`],
-    'L2': ['⚡', 'Escalated to L2', `Simulated: ${ticketId} would go to a senior engineer.`],
-    'Escalate': ['🚨', 'CRITICAL — Escalated!', 'Simulated: the manager would be alerted on Slack.']
-  };
-  const [icon, head, sub] = toastMap[result.route];
-  showToast(icon, head, sub);
-
   btn.disabled = false;
-  btn.innerHTML = '<span>⚡</span> Run simulated triage';
+  btn.textContent = 'Run simulated triage';
 
   updateDashboard();
 }
 
+const icon = name => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const catIcon = c => icon({ Network: 'network', Access: 'access', Hardware: 'hardware', Software: 'software', Email: 'mail' }[c] || 'ticket');
+const routeBadge = r => `<span class="badge ${{ 'Auto-Resolve': 'badge-auto', L1: 'badge-l1', L2: 'badge-l2' }[r] || 'badge-escalated'}">${r}</span>`;
+const priorityBadge = p => `<span class="badge badge-${p.toLowerCase()}">${p}</span>`;
+const slaText = h => h < 1 ? h * 60 + ' min' : h + ' hours';
+
 function reasonsHtml(reasons) {
-  return `<ul class="reason-list">${reasons.map(([k, v]) => `<li><strong>${k}:</strong> ${esc(v)}</li>`).join('')}</ul>`;
+  return `<ul class="reason-list">${reasons.map(([k, v]) => `<li><strong>${k}</strong><span>${esc(v)}</span></li>`).join('')}</ul>`;
+}
+
+function factsHtml(r) {
+  return `<dl class="facts">
+    <div><dt>Category</dt><dd>${catIcon(r.category)}${r.category}</dd></div>
+    <div><dt>Priority</dt><dd class="t-${r.priority.toLowerCase()}"><span class="dot"></span>${r.priority}</dd></div>
+    <div><dt>Route</dt><dd class="t-${r.route.toLowerCase()}">${r.route}</dd></div>
+    <div><dt>SLA target</dt><dd>${slaText(r.sla)}</dd></div>
+  </dl>`;
 }
 
 function renderAIResult(r, ticketId) {
-  const priorityColors = { Critical: 'var(--red)', High: 'var(--amber)', Medium: 'var(--accent)', Low: 'var(--green)' };
-  const routeColors = { 'Auto-Resolve': 'var(--accent2)', 'L1': 'var(--accent)', 'L2': 'var(--amber)', 'Escalate': 'var(--red)' };
-  const catIcons = { Network: '🌐', Access: '🔑', Hardware: '💻', Software: '⚙️', Email: '📧', Other: '🎫' };
-
-  document.getElementById('aiStatus').textContent = 'Triage complete ✓';
-  document.getElementById('aiPanelBody').innerHTML = `
-    <div style="margin-bottom:16px;">
-      <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
-        <span style="font-family:var(--mono);font-size:14px;color:var(--text3);">${ticketId}</span>
-        <span style="color:var(--green);font-size:14px;">✓ Simulated triage complete</span>
-      </div>
-      <div class="ai-result-grid">
-        <div class="ai-result-item">
-          <div class="ai-result-label">Category</div>
-          <div class="ai-result-value">${catIcons[r.category] || '🎫'} ${r.category}</div>
-        </div>
-        <div class="ai-result-item">
-          <div class="ai-result-label">Priority</div>
-          <div class="ai-result-value" style="color:${priorityColors[r.priority]}">● ${r.priority}</div>
-        </div>
-        <div class="ai-result-item">
-          <div class="ai-result-label">Route</div>
-          <div class="ai-result-value" style="color:${routeColors[r.route]}">${r.route}</div>
-        </div>
-        <div class="ai-result-item">
-          <div class="ai-result-label">SLA Target</div>
-          <div class="ai-result-value">${r.sla < 1 ? r.sla * 60 + ' min' : r.sla + ' hours'}</div>
-        </div>
-        <div class="ai-result-item ai-result-wide">
-          <div class="ai-result-label">Why this result</div>
-          ${reasonsHtml(r.reasons)}
-        </div>
-      </div>
-    </div>
-    <div class="card-title">Auto-Response Drafted for User</div>
-    <div class="ai-response-box">${esc(r.autoResponse).replace(/\n/g, '<br>')}</div>
-    <div class="sd-next"><strong>Want this on your own tickets?</strong><p>Tell us which ticket tool you use and what slows your team down. Please don’t send real ticket data.</p><a href="contact.html?topic=pilot">Ask About a Pilot</a></div>
+  const nextStep = {
+    'Auto-Resolve': 'the fix would be emailed and the ticket closed.',
+    'L1': 'this would go to L1 support.',
+    'L2': 'this would go to a senior engineer.',
+    'Escalate': 'the manager would be alerted on Slack.'
+  }[r.route];
+  document.getElementById('aiStatus').textContent = 'Triage complete';
+  const body = document.getElementById('aiPanelBody');
+  body.style.padding = '';
+  body.innerHTML = `
+    <p class="next-step">${icon('check')}<span>${ticketId}. Simulated: ${nextStep}</span></p>
+    ${factsHtml(r)}
+    <h3 class="sub">Why this result</h3>
+    ${reasonsHtml(r.reasons)}
+    <h3 class="sub">Reply drafted for the user</h3>
+    <div class="ai-response-box" tabindex="0" role="region" aria-label="Drafted reply">${esc(r.autoResponse).replace(/\n/g, '<br>')}</div>
+    <div class="sd-next"><p><strong>Want this on your own tickets?</strong> Tell us which ticket tool you use and what slows your team down. Please don’t send real ticket data.</p><a class="btn btn-primary" href="contact.html?topic=pilot">Ask About a Pilot</a></div>
   `;
+  // On a phone the result sits below the form, so bring it into view
+  if (matchMedia('(max-width:1000px)').matches) document.getElementById('aiPanel').scrollIntoView({ block: 'start' });
 }
 
 // ═══════════════════════════════════════════════
 // TICKET QUEUE RENDERING
 // ═══════════════════════════════════════════════
-function renderQueue() {
-  if (tickets.length === 0) {
-    document.getElementById('ticketList').innerHTML = `<div class="empty-state"><div class="empty-icon">📭</div><p>No tickets yet. Submit one from the Submit Ticket tab.</p></div>`;
-    return;
-  }
-  const catIcons = { Network: '🌐', Access: '🔑', Hardware: '💻', Software: '⚙️', Email: '📧', Other: '🎫' };
-  const catClass = { Network: 'network', Access: 'access', Hardware: 'hardware', Software: 'software', Email: 'email', Other: 'other' };
-
-  document.getElementById('ticketList').innerHTML = `
-    <div class="ticket-list">
-      ${tickets.map(t => `
-        <div class="ticket-item ${t.isNew ? 'new-ticket' : ''}" onclick="showTicketModal('${t.id}')">
-          <div class="ticket-icon ${catClass[t.category]}">${catIcons[t.category] || '🎫'}</div>
-          <div class="ticket-info">
-            <div class="ticket-id">${t.id} · ${esc(t.dept)}</div>
-            <div class="ticket-title">${esc(t.title)}</div>
-            <div class="ticket-meta">
-              <span class="badge badge-${t.priority.toLowerCase()}">${t.priority}</span>
-              <span class="badge ${t.route === 'Auto-Resolve' ? 'badge-auto' : t.route === 'L1' ? 'badge-l1' : t.route === 'L2' ? 'badge-l2' : 'badge-escalated'}">${t.route}</span>
-              <span class="ticket-user">👤 ${esc(t.user)}</span>
-              <span class="ticket-time">${timeAgo(t.time)}</span>
-            </div>
-          </div>
-        </div>
-      `).join('')}
-    </div>`;
+function ticketTable(list) {
+  return `<table class="table tickets">
+    <thead><tr><th>Ticket</th><th>Category</th><th>Priority</th><th>Route</th><th>SLA</th><th>Raised by</th><th>Time</th></tr></thead>
+    <tbody>${list.map(t => `
+      <tr onclick="showTicketModal('${t.id}')">
+        <td class="lead"><button class="ticket-link" aria-haspopup="dialog"><b>${esc(t.title)}</b>${t.id}</button></td>
+        <td data-l="Category">${t.category}</td>
+        <td data-l="Priority">${priorityBadge(t.priority)}</td>
+        <td data-l="Route">${routeBadge(t.route)}</td>
+        <td data-l="SLA" class="nowrap">${slaText(t.sla)}</td>
+        <td data-l="Raised by">${esc(t.user)}, ${esc(t.dept)}</td>
+        <td data-l="Time" class="nowrap">${timeAgo(t.time)}</td>
+      </tr>`).join('')}
+    </tbody></table>`;
 }
 
+function renderQueue() {
+  document.getElementById('ticketList').innerHTML = tickets.length ? ticketTable(tickets)
+    : `<div class="empty-state">${icon('queue')}<strong>No tickets yet</strong>Submit a ticket and it will appear here.<br><button class="btn btn-ghost" onclick="showPage('submit')">Submit a ticket</button></div>`;
+}
+
+let modalOpener = null;
 function showTicketModal(id) {
   const t = tickets.find(x => x.id === id);
   if (!t) return;
-  const priorityColors = { Critical: 'var(--red)', High: 'var(--amber)', Medium: 'var(--accent)', Low: 'var(--green)' };
-
+  modalOpener = document.activeElement;
   document.getElementById('modalContent').innerHTML = `
     <div class="modal-header">
       <div>
-        <div style="font-family:var(--mono);font-size:14px;color:var(--text3);margin-bottom:4px;">${t.id}</div>
-        <div style="font-size:18px;font-weight:600;">${esc(t.title)}</div>
+        <div class="modal-text">${t.id} · ${esc(t.user)}, ${esc(t.dept)} · ${t.time.toLocaleString()}</div>
+        <h2 id="modalTitle">${esc(t.title)}</h2>
       </div>
-      <button class="modal-close" onclick="closeModal()">✕</button>
+      <button class="modal-close" aria-label="Close ticket details" onclick="closeModal()">${icon('close')}</button>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
-      <span class="badge badge-${t.priority.toLowerCase()}">${t.priority}</span>
-      <span class="badge ${t.route === 'Auto-Resolve' ? 'badge-auto' : t.route === 'L1' ? 'badge-l1' : t.route === 'L2' ? 'badge-l2' : 'badge-escalated'}">${t.route}</span>
-      <span class="badge badge-medium">${t.category}</span>
-    </div>
-    <div class="modal-section">
-      <div class="modal-section-label">Submitted By</div>
-      <div class="modal-section-value">${esc(t.user)} · ${esc(t.dept)} · ${t.time.toLocaleString()}</div>
-    </div>
-    <div class="modal-section">
-      <div class="modal-section-label">Ticket Description</div>
-      <div class="modal-section-value" style="color:var(--text2);">${esc(t.body)}</div>
-    </div>
-    <div class="divider"></div>
-    <div class="modal-section">
-      <div class="modal-section-label">Simulated Triage Results</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
-        <div class="ai-result-item ai-result-wide">
-          <div class="ai-result-label">SLA</div>
-          <div class="ai-result-value">${t.sla < 1 ? t.sla * 60 + ' min' : t.sla + ' hrs'}</div>
-        </div>
-      </div>
-    </div>
-    <div class="modal-section">
-      <div class="modal-section-label">Why this result</div>
-      ${reasonsHtml(t.reasons)}
-    </div>
-    <div class="modal-section">
-      <div class="modal-section-label">Auto-Response Sent to User</div>
-      <div class="ai-response-box" style="margin-top:8px;">${t.autoResponse.replace(/\n/g, '<br>')}</div>
-    </div>
+    ${factsHtml(t)}
+    <h3 class="sub">Ticket description</h3>
+    <p class="modal-text">${esc(t.body)}</p>
+    <h3 class="sub">Why this result</h3>
+    ${reasonsHtml(t.reasons)}
+    <h3 class="sub">Reply drafted for the user, not sent</h3>
+    <div class="ai-response-box">${esc(t.autoResponse).replace(/\n/g, '<br>')}</div>
   `;
   document.getElementById('modalOverlay').classList.add('open');
+  document.querySelector('.modal-close').focus();
 }
 
 function closeModal() {
   document.getElementById('modalOverlay').classList.remove('open');
+  if (modalOpener) modalOpener.focus();
 }
 
 document.getElementById('modalOverlay').addEventListener('click', e => {
   if (e.target === document.getElementById('modalOverlay')) closeModal();
+});
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('modalOverlay').classList.contains('open')) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Tab') { e.preventDefault(); document.querySelector('.modal-close').focus(); } // the only control in the window
 });
 
 // ═══════════════════════════════════════════════
@@ -1553,14 +1025,13 @@ function updateDashboard() {
   // Category chart
   const cats = {};
   tickets.forEach(t => cats[t.category] = (cats[t.category] || 0) + 1);
-  const catColors = { Network: '#2348E8', Access: '#FF9A5C', Hardware: '#E0405F', Software: '#10A9A4', Email: '#7A8FF7', Other: '#8FA4CE' };
-  const maxCat = Math.max(...Object.values(cats), 1);
+    const maxCat = Math.max(...Object.values(cats), 1);
   document.getElementById('categoryChart').innerHTML = Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v]) => `
     <div class="chart-bar-row">
       <div class="chart-bar-label">${k}</div>
-      <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${v/maxCat*100}%;background:${catColors[k]||'#2348E8'}"></div></div>
+      <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${v/maxCat*100}%;background:var(--accent)"></div></div>
       <div class="chart-bar-val">${v}</div>
-    </div>`).join('') || '<div style="color:var(--text3);font-size:14px;text-align:center;padding:20px 0;">No data yet</div>';
+    </div>`).join('') || '<p class="quiet">Submit tickets to see data</p>';
 
   // Priority chart
   const pris = { Critical: 0, High: 0, Medium: 0, Low: 0 };
@@ -1574,28 +1045,8 @@ function updateDashboard() {
       <div class="chart-bar-val">${v}</div>
     </div>`).join('');
 
-  // Log table
-  if (tickets.length === 0) {
-    document.getElementById('ticketLog').innerHTML = '<div style="color:var(--text3);font-size:14px;text-align:center;padding:20px;">No tickets logged yet.</div>';
-    return;
-  }
-  document.getElementById('ticketLog').innerHTML = `
-    <table class="table">
-      <thead><tr><th>ID</th><th>Title</th><th>User</th><th>Category</th><th>Priority</th><th>Route</th><th>SLA</th><th>Time</th></tr></thead>
-      <tbody>
-        ${tickets.slice(0, 20).map(t => `
-          <tr>
-            <td style="font-family:var(--mono);font-size:14px;color:var(--text3);">${t.id}</td>
-            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t.title)}</td>
-            <td style="color:var(--text2);">${esc(t.user)}</td>
-            <td style="color:var(--text2);">${t.category}</td>
-            <td><span class="badge badge-${t.priority.toLowerCase()}">${t.priority}</span></td>
-            <td><span class="badge ${t.route==='Auto-Resolve'?'badge-auto':t.route==='L1'?'badge-l1':t.route==='L2'?'badge-l2':'badge-escalated'}">${t.route}</span></td>
-            <td style="color:var(--text2);">${t.sla < 1 ? t.sla*60+'m' : t.sla+'h'}</td>
-            <td style="color:var(--text3);font-size:14px;">${timeAgo(t.time)}</td>
-          </tr>`).join('')}
-      </tbody>
-    </table>`;
+  // Recent tickets
+  document.getElementById('ticketLog').innerHTML = total ? ticketTable(tickets.slice(0, 20)) : '<p class="quiet">No tickets logged yet.</p>';
 }
 
 // ═══════════════════════════════════════════════
@@ -1603,9 +1054,14 @@ function updateDashboard() {
 // ═══════════════════════════════════════════════
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
-  event.target.classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    const on = t.dataset.page === name;
+    t.classList.toggle('active', on);
+    if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+  });
+  document.getElementById('toastContainer').replaceChildren();
+  window.scrollTo(0, 0);
   if (name === 'queue') renderQueue();
   if (name === 'dashboard') updateDashboard();
 }
@@ -1620,6 +1076,7 @@ function loadScenario(i) {
   document.getElementById('ticketBody').value = s.body;
   document.getElementById('ticketUrgency').value = s.urgency;
   document.getElementById('userDept').value = s.dept;
+  document.querySelectorAll('.sample').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
 }
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
@@ -1635,12 +1092,12 @@ function esc(v) {
   return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function showToast(icon, title, subtitle) {
+function showToast(name, title, subtitle) {
   const t = document.createElement('div');
   t.className = 'toast';
-  t.innerHTML = `<div class="toast-icon">${icon}</div><div class="toast-text"><strong>${esc(title)}</strong><span>${esc(subtitle)}</span></div>`;
+  t.innerHTML = `${icon(name)}<div><strong>${esc(title)}</strong><span>${esc(subtitle)}</span></div>`;
   document.getElementById('toastContainer').appendChild(t);
-  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, 4000);
+  setTimeout(() => t.remove(), 5000);
 }
 
 // Init
@@ -1651,11 +1108,11 @@ loadScenario(1);
 // ═══════════════════════════════════════════════
 (function(){
   const CHAPTERS = [
-    { title: 'The Problem',    emoji: '😩', duration: 18 },
-    { title: 'Ticket Intake',  emoji: '📧', duration: 18 },
-    { title: 'AI Triage',      emoji: '🤖', duration: 20 },
-    { title: 'Smart Routing',  emoji: '🔀', duration: 18 },
-    { title: 'Impact',         emoji: '📈', duration: 16 }
+    { title: 'The Problem',    icon: 'alert', duration: 18 },
+    { title: 'Ticket Intake',  icon: 'mail', duration: 18 },
+    { title: 'AI Triage',      icon: 'brain', duration: 20 },
+    { title: 'Smart Routing',  icon: 'flow', duration: 18 },
+    { title: 'Impact',         icon: 'chart', duration: 16 }
   ];
   const TOTAL = CHAPTERS.reduce((s,c)=>s+c.duration,0); // 90s
 
@@ -1687,7 +1144,7 @@ loadScenario(1);
     const el = document.createElement('button'); el.type = 'button';
     el.className = 'chapter-item';
     el.id = 'ch'+i;
-    el.innerHTML = `<span class="chapter-num">${c.emoji}</span>${c.title}`;
+    el.innerHTML = `<span class="chapter-num"><svg class="ic" aria-hidden="true"><use href="#i-${c.icon}"/></svg></span>${c.title}`;
     el.onclick = ()=> jump(chapterStart(i));
     strip.appendChild(el);
   });
@@ -1943,17 +1400,17 @@ loadScenario(1);
     if(!playing) return;
     if(lastTs!==null) elapsed=Math.min(elapsed+(ts-lastTs)/1000,TOTAL);
     lastTs=ts;
-    if(elapsed>=TOTAL){ playing=false; setPlay('↺','Replay'); bedSync(); }
+    if(elapsed>=TOTAL){ playing=false; setPlay('replay','Replay'); bedSync(); }
     drawFrame();
     if(playing) rafId=requestAnimationFrame(loop);
   }
-  function setPlay(s,l){ const b=document.getElementById('vcPlay'); b.textContent=s; b.setAttribute('aria-label',l); }
+  function setPlay(s,l){ const b=document.getElementById('vcPlay'); b.innerHTML=`<svg class="ic${s==='replay'?' line':''}" aria-hidden="true"><use href="#i-${s}"/></svg>`; b.setAttribute('aria-label',l); }
 
   // ── CONTROLS ──
   window.videoToggle=function(){
     if(elapsed>=TOTAL) elapsed=0;
     playing=!playing; still=false;
-    setPlay(playing?'⏸':'▶',playing?'Pause':'Play');
+    setPlay(playing?'pause':'play',playing?'Pause':'Play');
     cancelAnimationFrame(rafId);
     if(playing){ lastTs=null; drawFrame(true); rafId=requestAnimationFrame(loop); }
     else window.dispatchEvent(new CustomEvent('sd-cue',{detail:{cue,playing,jumped:true}}));
@@ -2664,7 +2121,7 @@ loadScenario(1);
     synth.speak(utt);   // queues behind the previous line if that is still being read
   }
   function hush(){ if(synth) synth.cancel(); speaking = false; }
-  function icon(){ const b = document.getElementById('vcMute'); if(b){ b.textContent = muted ? '🔇' : '🔊'; b.setAttribute('aria-label', muted ? 'Turn narration on' : 'Turn narration off'); } }
+  function icon(){ const b = document.getElementById('vcMute'); if(b){ b.innerHTML = `<svg class="ic line" aria-hidden="true"><use href="#i-${muted ? 'mute' : 'sound'}"/></svg>`; b.setAttribute('aria-label', muted ? 'Turn narration on' : 'Turn narration off'); } }
 
   window.addEventListener('sd-cue', e => {
     const d = e.detail; current = d.cue; playingNow = d.playing;
