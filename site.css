@@ -1329,3 +1329,28 @@ nav .nav-links .nav-top:focus-visible,nav .nav-links .nav-drop a:focus-visible,.
   .nd-fam{color:var(--tone,#56648A)}
   .nd-feat .nd-go{margin-top:.5rem}
 }
+/* menu type scale: labels 15-16px, headings 14-15px, descriptions 13px */
+body nav .nav-links .nav-top,body nav .nav-links .nav-cta{font-size:.9375rem!important;font-weight:600}
+nav .nav-links .nav-drop .nd-group>p,.wide .nd-group>p{font-size:.9375rem;font-weight:600;letter-spacing:-.005em}
+.wide .nd-group>p small,nav .nav-links .nav-drop li a>span,.nd-feat .nd-ft>span,.nav-drop .nd-lead,.nd-help p{font-size:.8125rem;font-weight:400;line-height:1.4;letter-spacing:0}
+nav .nav-links .nav-drop li a>b,nav .nav-links .nav-drop.wide .nd-group>ul>li:first-child>a>b{font-size:.875rem;font-weight:600;letter-spacing:-.005em}
+.nd-fam{font-size:.8125rem;font-weight:600}
+.nav-drop li em{font-size:.75rem;font-weight:600}
+.nd-feat small,.nd-lead b,.nd-go{font-size:.75rem!important;font-weight:600}
+nav .nav-links .nav-drop .nd-feat b{font-size:.9375rem;font-weight:600;letter-spacing:-.005em}
+nav .nav-links .nav-drop .nd-foot>a:not(.nd-feat){font-size:.875rem;font-weight:600}
+@media (min-width:1081px){
+  nav .nav-links{gap:26px}
+  nav .nav-links a.nav-cta{padding:.72rem 1.2rem}
+  nav .nav-links .nav-drop li a,nav .nav-links .nav-drop.wide li a{grid-template-columns:36px minmax(0,1fr);column-gap:12px;min-height:54px;padding-block:8px}
+  .nav-drop .nd-ico{width:36px;height:36px;border-radius:12px}
+  .nav-drop:not(.wide){width:300px}
+}
+@media (min-width:1081px) and (max-width:1199px){nav .nav-links{gap:24px}nav[aria-label="Primary"]{column-gap:12px}nav .nav-links a.nav-cta{padding-inline:.95rem}nav .nav-brand-name{font-size:1.2rem}}
+@media (min-width:1360px) and (max-width:1439px){nav .nav-links{gap:24px}nav .nav-links .nav-top,nav .nav-links .nav-top[href$="case-studies.html"]{max-width:none;white-space:nowrap}}
+/* wide screens: the button lines up with the page edge, tagline included */
+@media (min-width:1501px){nav .nav-links{gap:24px}nav .nav-brand-tag{letter-spacing:.02em}nav .nav-links a.nav-cta{padding-inline:1.05rem}}
+@media (max-width:1080px){
+  body nav .nav-links .nav-top{font-size:1rem!important}
+  nav .nav-links .nav-drop li a>b,nav .nav-links .nav-drop.wide .nd-group>ul>li:first-child>a>b{font-size:.9375rem}
+}
