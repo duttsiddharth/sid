@@ -332,6 +332,8 @@ textarea { resize: vertical; min-height: 120px; }
 
 .ai-result-label { font-size: 14px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
 .ai-result-value { font-size: 14px; font-weight: 500; }
+.ai-result-wide { grid-column: 1 / -1; }
+.reason-list { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--text2); overflow-wrap: anywhere; }
 
 .ai-response-box {
   background: var(--bg3);
@@ -935,7 +937,7 @@ body{background-image:none}
           &nbsp;&nbsp;<span style="color:var(--green)">"category"</span>: <span style="color:var(--amber)">"Network|Hardware|Software|Access|Email|Other"</span>,<br>
           &nbsp;&nbsp;<span style="color:var(--green)">"priority"</span>: <span style="color:var(--amber)">"Critical|High|Medium|Low"</span>,<br>
           &nbsp;&nbsp;<span style="color:var(--green)">"route"</span>: <span style="color:var(--amber)">"Auto-Resolve|L1|L2|Escalate"</span>,<br>
-          &nbsp;&nbsp;<span style="color:var(--green)">"confidence"</span>: <span style="color:var(--amber)">0-100</span>,<br>
+          &nbsp;&nbsp;<span style="color:var(--green)">"evidence"</span>: <span style="color:var(--amber)">"words copied from the ticket"</span>,<br>
           &nbsp;&nbsp;<span style="color:var(--green)">"reasoning"</span>: <span style="color:var(--amber)">"one sentence"</span>,<br>
           &nbsp;&nbsp;<span style="color:var(--green)">"auto_response"</span>: <span style="color:var(--amber)">"user-facing reply"</span>,<br>
           &nbsp;&nbsp;<span style="color:var(--green)">"sla_hours"</span>: <span style="color:var(--amber)">number</span><br>
@@ -1076,7 +1078,7 @@ body{background-image:none}
             <div class="step-circle done">🤖</div>
             <div class="step-content">
               <div class="step-title">Step 2 — AI Analysis (Claude API)</div>
-              <div class="step-desc">n8n sends ticket body to Claude with a strict JSON prompt. AI returns category, priority, route, confidence score and a draft response.</div>
+              <div class="step-desc">n8n sends ticket body to Claude with a strict JSON prompt. AI returns category, priority, route, the ticket wording it relied on and a draft response.</div>
             </div>
           </div>
           <div class="workflow-step">
@@ -1255,51 +1257,64 @@ const SCENARIOS = [
 function triageTicket(title, body, urgency) {
   const text = (title + ' ' + body).toLowerCase();
   
-  // Category detection
-  let category = 'Other';
-  if (/vpn|network|internet|wifi|wi-fi|connect|bandwidth|firewall|\bdns\b|\bip\b/.test(text)) category = 'Network';
-  else if (/kernel panic|server (is |has )?(down|crash)/.test(text)) category = 'Hardware';
-  else if (/password|login|access|permission|account|locked|auth|credential/.test(text)) category = 'Access';
-  else if (/laptop|computer|hardware|printer|monitor|keyboard|mouse|battery|screen|\bram\b|\bdisk\b|\bssd\b/.test(text)) category = 'Hardware';
-  else if (/excel|\bword\b|software|\bapp\b|application|install|crash|error|slow|program|teams|zoom|outlook/.test(text)) category = 'Software';
-  else if (/email|mail|outlook|inbox|smtp|calendar|meeting/.test(text)) category = 'Email';
+  // Each rule returns the words it matched, so the page can show the real reason for a result.
+  const found = re => [...new Set(text.match(new RegExp(`(?:${re.source})\\w*`, 'g')) || [])];
+  const quoted = words => words.slice(0, 3).map(w => `“${w}”`).join(', ');
 
-  // Priority scoring
-  let priorityScore = 0;
-  if (/critical|\bdown\b|outage|crash|production|all users|everyone|urgent|emergency|data loss/.test(text)) priorityScore += 3;
-  if (/demo|client|meeting|deadline|release|30 minutes|hour|today/.test(text)) priorityScore += 2;
-  if (/slow|freezing|intermittent|sometimes/.test(text)) priorityScore += 1;
-  if (/\b(50|100)\+? (users|people|staff)|all team|entire company/.test(text)) priorityScore += 2;
-  if (urgency.includes('Critical')) priorityScore += 3;
-  if (urgency.includes('High')) priorityScore += 2;
-  if (urgency.includes('Medium')) priorityScore += 1;
+  // Category detection: the first rule that matches wins
+  const categoryRules = [
+    ['Network', /vpn|network|internet|wifi|wi-fi|connect|bandwidth|firewall|\bdns\b|\bip\b/],
+    ['Hardware', /kernel panic|server (is |has )?(down|crash)/],
+    ['Access', /password|login|access|permission|account|locked|auth|credential/],
+    ['Hardware', /laptop|computer|hardware|printer|monitor|keyboard|mouse|battery|screen|\bram\b|\bdisk\b|\bssd\b/],
+    ['Software', /excel|\bword\b|software|\bapp\b|application|install|crash|error|slow|program|teams|zoom|outlook/],
+    ['Email', /email|mail|outlook|inbox|smtp|calendar|meeting/]
+  ];
+  const [category, categoryRule] = categoryRules.find(([, re]) => re.test(text)) || ['Other', null];
+
+  // Priority scoring: every rule that matches adds its points
+  const priorityRules = [
+    [3, 'urgent wording', /critical|\bdown\b|outage|crash|production|all users|everyone|urgent|emergency|data loss/],
+    [2, 'time pressure or client wording', /demo|client|meeting|deadline|release|30 minutes|hour|today/],
+    [1, 'slow or on-and-off fault', /slow|freezing|intermittent|sometimes/],
+    [2, 'many people affected', /\b(50|100)\+? (users|people|staff)|all team|entire company/]
+  ];
+  const urgencyPoints = urgency.includes('Critical') ? 3 : urgency.includes('High') ? 2 : urgency.includes('Medium') ? 1 : 0;
+  const signals = priorityRules.filter(([, , re]) => re.test(text));
+  const priorityScore = signals.reduce((sum, [points]) => sum + points, urgencyPoints);
 
   let priority = 'Low';
   const wide = /outage|production|all users|everyone|data loss|entire company|\b\d{2,}\+? (users|people|staff)/.test(text);
-  if (priorityScore >= 6 && (wide || urgency.includes('Critical'))) priority = 'Critical';
+  const criticalAllowed = wide || urgency.includes('Critical');
+  if (priorityScore >= 6 && criticalAllowed) priority = 'Critical';
   else if (priorityScore >= 4) priority = 'High';
   else if (priorityScore >= 2) priority = 'Medium';
 
   // Route determination
   let route = 'L1';
   const autoKeywords = /password reset|password expired|simple reset|excel file|file format/;
-  if (priority === 'Critical' || /outage|production down|all users/.test(text)) route = 'Escalate';
+  const outageWords = /outage|production down|all users/;
+  if (priority === 'Critical' || outageWords.test(text)) route = 'Escalate';
   else if (priority === 'High') route = 'L2';
   else if (priority === 'Low' || autoKeywords.test(text)) route = 'Auto-Resolve';
-
-  // Confidence
-  const confidence = Math.floor(Math.random() * 12) + 87;
 
   // SLA hours
   const sla = { 'Critical': 0.5, 'High': 2, 'Medium': 4, 'Low': 24 }[priority];
 
-  // Reasoning
-  const reasoningMap = {
-    'Critical': `Multiple indicators of business-critical impact detected: production system affected, large user count impacted, time-sensitive context present.`,
-    'High': `Time-sensitive context and business impact detected. Routing to L2 for expedited resolution within SLA.`,
-    'Medium': `Moderate impact on individual productivity. Standard L1 resolution path appropriate with normal SLA.`,
-    'Low': `Low impact, isolated issue with a known resolution path. Auto-resolve eligible.`
-  };
+  // Reasons: what the rules above actually matched
+  const priorityReasons = signals.map(([, label, re]) => `${label} (${quoted(found(re))})`);
+  if (urgencyPoints) priorityReasons.push(`urgency set to ${urgency.split(' ')[0]}`);
+  let priorityReason = priorityReasons.length ? priorityReasons.join('; ') : 'no urgent wording found';
+  if (priorityReasons.length && priority === 'Low') priorityReason += ', which is not enough to raise it';
+  if (priorityScore >= 6 && !criticalAllowed) priorityReason += '. Not Critical, because nothing shows a wide outage';
+  let routeReason = `${priority} priority goes to ${route}`;
+  if (route === 'Escalate' && priority !== 'Critical') routeReason = `outage wording (${quoted(found(outageWords))}) always escalates`;
+  if (route === 'Auto-Resolve' && priority !== 'Low') routeReason = `known simple fix (${quoted(found(autoKeywords))})`;
+  const reasons = [
+    ['Category', categoryRule ? `the ticket mentions ${quoted(found(categoryRule))}` : 'no category words found'],
+    ['Priority', priorityReason],
+    ['Route', routeReason]
+  ];
 
   // Auto response
   const responseMap = {
@@ -1320,7 +1335,7 @@ function triageTicket(title, body, urgency) {
     autoResponse = responseMap[route];
   }
 
-  return { category, priority, route, confidence, sla, reasoning: reasoningMap[priority], autoResponse };
+  return { category, priority, route, sla, reasons, autoResponse };
 }
 
 // ═══════════════════════════════════════════════
@@ -1389,6 +1404,10 @@ async function submitTicket() {
   updateDashboard();
 }
 
+function reasonsHtml(reasons) {
+  return `<ul class="reason-list">${reasons.map(([k, v]) => `<li><strong>${k}:</strong> ${esc(v)}</li>`).join('')}</ul>`;
+}
+
 function renderAIResult(r, ticketId) {
   const priorityColors = { Critical: 'var(--red)', High: 'var(--amber)', Medium: 'var(--accent)', Low: 'var(--green)' };
   const routeColors = { 'Auto-Resolve': 'var(--accent2)', 'L1': 'var(--accent)', 'L2': 'var(--amber)', 'Escalate': 'var(--red)' };
@@ -1415,16 +1434,12 @@ function renderAIResult(r, ticketId) {
           <div class="ai-result-value" style="color:${routeColors[r.route]}">${r.route}</div>
         </div>
         <div class="ai-result-item">
-          <div class="ai-result-label">Confidence (simulated)</div>
-          <div class="ai-result-value">${r.confidence}%</div>
-        </div>
-        <div class="ai-result-item">
           <div class="ai-result-label">SLA Target</div>
           <div class="ai-result-value">${r.sla < 1 ? r.sla * 60 + ' min' : r.sla + ' hours'}</div>
         </div>
-        <div class="ai-result-item">
-          <div class="ai-result-label">AI Reasoning</div>
-          <div class="ai-result-value" style="font-size:14px;color:var(--text2);">${esc(r.reasoning.substring(0, 60))}...</div>
+        <div class="ai-result-item ai-result-wide">
+          <div class="ai-result-label">Why this result</div>
+          ${reasonsHtml(r.reasons)}
         </div>
       </div>
     </div>
@@ -1459,9 +1474,6 @@ function renderQueue() {
               <span class="ticket-user">👤 ${esc(t.user)}</span>
               <span class="ticket-time">${timeAgo(t.time)}</span>
             </div>
-          </div>
-          <div class="ticket-actions">
-            <span style="font-size:14px;color:var(--text3);">${t.confidence}% conf. (simulated)</span>
           </div>
         </div>
       `).join('')}
@@ -1498,19 +1510,15 @@ function showTicketModal(id) {
     <div class="modal-section">
       <div class="modal-section-label">Simulated Triage Results</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
-        <div class="ai-result-item">
-          <div class="ai-result-label">Confidence (simulated)</div>
-          <div class="ai-result-value">${t.confidence}%</div>
-        </div>
-        <div class="ai-result-item">
+        <div class="ai-result-item ai-result-wide">
           <div class="ai-result-label">SLA</div>
           <div class="ai-result-value">${t.sla < 1 ? t.sla * 60 + ' min' : t.sla + ' hrs'}</div>
         </div>
       </div>
     </div>
     <div class="modal-section">
-      <div class="modal-section-label">AI Reasoning</div>
-      <div class="modal-section-value" style="color:var(--text2);">${esc(t.reasoning)}</div>
+      <div class="modal-section-label">Why this result</div>
+      ${reasonsHtml(t.reasons)}
     </div>
     <div class="modal-section">
       <div class="modal-section-label">Auto-Response Sent to User</div>
@@ -1839,7 +1847,7 @@ loadScenario(1);
       node(L.B,'Claude API',busy?'Analysing'+'.'.repeat(1+Math.floor(elapsed*2.5)%3):'Decision ready',()=>botFace(0,2,s?32:52,busy),busy?HOTT:TEALT);
     });
     flow(...L.j2,TEAL,reveal(t,0.62,0.1));
-    show(reveal(t,0.7,0.08),()=>sheet(...L.C,'Triage decision',TEALT,AQUA,[['category','Network'],['priority','High',HOTT],['route','L2',HOTT],['confidence','94%',TEALT],['sla_hours','2',BLUE],['reasoning','Time-critical']],true,0.72,t));
+    show(reveal(t,0.7,0.08),()=>sheet(...L.C,'Triage decision',TEALT,AQUA,[['category','Network'],['priority','High',HOTT],['route','L2',HOTT],['evidence','demo in 30 min',TEALT],['sla_hours','2',BLUE],['reasoning','Time-critical']],true,0.72,t));
   }
 
   // ── SCENE 3: ROUTING ──
