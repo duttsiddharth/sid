@@ -1320,7 +1320,7 @@ function triageTicket(title, body, urgency) {
   const responseMap = {
     'Auto-Resolve': {
       'Access': `Hi there! I've received your ticket. Here's how to reset your password:\n\n1. Go to: accounts.company.com/reset\n2. Enter your employee email\n3. Check your phone for the OTP\n4. Set your new password\n\nDone! Your account will unlock within 2 minutes. If you still face issues, reply to this email.`,
-      'Software': `Hi there! For the file format error in Excel:\n\n1. Right-click the file → Open With → Excel\n2. Or try: File > Open > Browse, and change file type to "All Files"\n3. If it's a .xlsx from an older system, save it as .xls first\n\nThis resolves 90% of such cases. If it persists, we'll escalate.`,
+      'Software': `Hi there! For the file format error in Excel:\n\n1. Right-click the file → Open With → Excel\n2. Or try: File > Open > Browse, and change file type to "All Files"\n3. If it's a .xlsx from an older system, save it as .xls first\n\nIf it persists, we'll escalate.`,
       'default': `Hi there! Thanks for reaching out. Our AI has reviewed your ticket and identified a known resolution. A step-by-step fix has been queued and will be emailed to you within 10 minutes. Ticket is auto-resolved pending your confirmation.`
     },
     'L1': `Hi there! Your ticket has been received and triaged. A support agent has been assigned and will contact you within 4 hours. Priority: ${priority}. We've shared a summary with the agent so you won't need to repeat yourself.`,
