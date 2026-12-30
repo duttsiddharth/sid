@@ -1237,3 +1237,6 @@ section.content .adm .adm-band{margin:16px 0 0;padding:14px 18px;border-radius:1
 .js body:not(:has(>.sdt--top))::before{content:"";display:block;height:36px}
 .js body:not(:has(>.sdt--top))>nav{top:36px}
 @media (max-width:600px){.js body:not(:has(>.sdt--top))::before{height:32px}.js body:not(:has(>.sdt--top))>nav{top:32px}}
+
+/* a measure shown by name, where there is no figure yet */
+.stat-pill .num.metric-word,.article-body .stat-box .num.metric-word,.metric-num.metric-word,.ev .metric-num.metric-word,.eng-metric b.metric-word,.home .engagement .eng-metric b.metric-word,.proof-card .metric.metric-word{font-size:clamp(1.3rem,2vw,1.6rem);letter-spacing:-.02em;line-height:1.2}
