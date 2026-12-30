@@ -1,3 +1,3 @@
-change_id,change_type,risk,status,board_decided_on,service_owner_agreed,clash_checked,implemented_on
-CHG67003,Normal,High,Implemented,2026-11-21,Yes,Yes,2026-11-28
-CHG67008,Normal,High,Implemented,2026-11-21,Yes,Yes,2026-11-24
+change_id,change_type,risk,status,decision,board_decided_on,service_owner_agreed,clash_checked,implemented_on
+CHG67003,Normal,High,Implemented,Approved,2026-11-21,Yes,Yes,2026-11-28
+CHG67006,Normal,High,Implemented,Approved,2026-10-29,Yes,Yes,2026-10-29
