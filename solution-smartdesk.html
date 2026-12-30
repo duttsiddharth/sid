@@ -76,6 +76,7 @@
 </script>
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=47">
+<link rel="stylesheet" href="product-status.css?v=1">
 </head>
 <body class="sd-page">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -107,7 +108,7 @@
   <p class="svc-q">Which team should handle this ticket, and how fast?</p>
   <p class="lede">SmartDesk reads each IT support ticket, suggests a category, priority and team, and drafts the reply. Your analysts spend less time sorting and more time fixing.</p>
   <div class="hero-cta"><a href="contact.html?topic=pilot&amp;product=smartdesk#send" class="btn btn-primary">Ask About a SmartDesk Pilot<span class="arr" aria-hidden="true">→</span></a><a href="smartdesk.html" class="btn btn-secondary">Try the Simulation</a></div>
-  <p class="fine sol-note">The simulation runs on preset rules in your browser. It doesn’t call an AI model, and it sends no emails or alerts.</p>
+  <p class="fine sol-note">The simulation runs on preset rules in your browser. It doesn’t call the Claude API or ServiceNow, and it sends no emails or alerts.</p>
 </section>
 
 <div class="sd-tabs" data-tabs data-label="SmartDesk sections">
@@ -125,9 +126,26 @@
     <p class="fine">Taken from the SmartDesk simulation on this site, which runs on preset rules.</p>
     <div class="sample-grid">
       <div class="sample-in"><h4>What goes in</h4><p>“VPN not connecting. I get ‘Authentication failed, server unreachable’ and I have a client demo in 30 minutes.”</p></div>
-      <div class="sample-out"><h4>What comes back</h4><dl><div><dt>Category</dt><dd>Network</dd></div><div><dt>Priority</dt><dd>High</dd></div><div><dt>Route</dt><dd>L2 support</dd></div><div><dt>Response target</dt><dd>2 hours</dd></div><div><dt>Reply drafted for the user</dt><dd>“Your ticket has been flagged as High priority and escalated to our L2 engineering team. A senior engineer has been briefed on your issue and will contact you shortly.”</dd></div></dl></div>
+      <div class="sample-out"><h4>What the preset rules return</h4><dl><div><dt>Category</dt><dd>Network</dd></div><div><dt>Priority</dt><dd>High</dd></div><div><dt>Route</dt><dd>L2 support</dd></div><div><dt>Response target</dt><dd>2 hours</dd></div><div><dt>Reply drafted for the user</dt><dd>“Your ticket has been flagged as High priority and escalated to our L2 engineering team. A senior engineer has been briefed on your issue and will contact you shortly.”</dd></div></dl></div>
     </div>
   </div>
+</section>
+</div>
+<div class="tab-panel" id="status" data-tab-title="What works today">
+<section class="content wide">
+  <div class="section-label">Where it stands</div>
+  <h2>What is real today, and what is not yet</h2>
+  <p class="muted">As of 30 December 2026.</p>
+  <div class="pst"><div class="is-stage"><h3>Current maturity</h3><ul><li><b>Prototype accelerator</b></li><li>Not in client use. No client result yet.</li></ul></div><div class="is-works"><h3>What works today</h3><ul><li>A public simulation you can try in your browser</li><li>It sorts a ticket, shows the wording behind each result and drafts a reply</li></ul></div><div class="is-sim"><h3>What is simulated</h3><ul><li>The triage itself. Preset rules decide, not an AI model</li><li>Sending. No reply, alert or ticket leaves the page</li></ul></div><div class="is-live"><h3>Integrations live now</h3><ul><li>None</li></ul></div><div class="is-plan"><h3>Integrations planned</h3><ul><li>ServiceNow, for the tickets</li><li>Claude API, for the triage</li><li>n8n, to run the workflow</li><li>Slack, for critical alerts</li></ul></div><div class="is-need"><h3>What a pilot needs</h3><ul><li>Past tickets with personal data removed</li><li>Your categories, priorities and assignment rules</li><li>A ServiceNow test instance</li><li>A service desk lead to judge the results</li></ul></div></div>
+</section>
+<section class="content wide">
+  <div class="section-label">Simulation or workflow</div>
+  <h2>The simulation is not the SmartDesk workflow</h2>
+  <p>The page you can try shows the steps. The intended workflow does the work, using the Claude API and ServiceNow.</p>
+  <table class="gn vs">
+    <thead><tr><th scope="col">Step</th><th scope="col">Simulation on this site</th><th scope="col">Intended workflow, in a pilot</th></tr></thead>
+    <tbody><tr><th scope="row">Where tickets come from</th><td data-label="Simulation on this site">You type one or pick a sample</td><td data-label="Intended workflow, in a pilot">New incidents in your ServiceNow</td></tr><tr><th scope="row">What reads the ticket</th><td data-label="Simulation on this site">Preset keyword rules in your browser</td><td data-label="Intended workflow, in a pilot">Claude, through its API</td></tr><tr><th scope="row">Where the result goes</th><td data-label="Simulation on this site">On your screen only</td><td data-label="Intended workflow, in a pilot">A note on the ServiceNow ticket, for an analyst to approve</td></tr><tr><th scope="row">Critical tickets</th><td data-label="Simulation on this site">Marked “Escalate” on screen</td><td data-label="Intended workflow, in a pilot">A Slack alert to the person on call</td></tr><tr><th scope="row">State today</th><td data-label="Simulation on this site">Public. Try it now</td><td data-label="Intended workflow, in a pilot">Built, and tested only with stand-ins for ServiceNow, Claude and Slack. Not live</td></tr></tbody>
+  </table>
 </section>
 </div>
 <div class="tab-panel" id="how-it-works" data-tab-title="How it works">
