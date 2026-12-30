@@ -1,0 +1,3 @@
+ticket_id,target_minutes,taken_minutes,reported_as,paused_minutes,pause_reason,missed_reason
+TKT30001,240,152,Met,0,,
+TKT30002,60,34,Met,0,,

@@ -1,0 +1,3 @@
+group_id,service,incidents,problem_ref,problem_status,workaround,shared_with_desk
+GRP101,Core banking,1,,,,No
+GRP102,Network management,1,,,,No
