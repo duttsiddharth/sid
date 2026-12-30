@@ -13,7 +13,7 @@
   var LEVEL = [
     [12, 'Low', 'A yearly self-assessment or basic internal review', 'At this level the guidelines ask you to check the system yourself each year. Governance and basic security still apply.'],
     [19, 'Moderate', 'An internal audit, plus an independent audit every year', 'At this level the guidelines ask for a documented internal audit, and an independent audit by a CERT-In empanelled organisation at least once a year.'],
-    [26, 'High', 'An independent audit every year, or every six months', 'At this level the guidelines ask for an independent audit by a CERT-In empanelled organisation at least once a year, and every six months where the risk or a big change calls for it. Small firms get no exemption.'],
+    [26, 'High', 'Regular independent audits, up to every six months', 'At this level the guidelines ask for regular independent audits by a CERT-In empanelled organisation, every six months where the risk or a big change calls for it. Small firms get no exemption.'],
     [32, 'Critical', 'Independent audits and continuous monitoring', 'At this level the guidelines ask for independent audits by a CERT-In empanelled organisation, continuous monitoring and yearly exercises in which a team attacks the system to find weaknesses.']
   ];
   var $ = function (id) { return document.getElementById(id); };
