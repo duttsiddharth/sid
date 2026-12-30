@@ -14,7 +14,7 @@
       "content_text": "Yes, in most cases. Which everyday AI uses count, where the Act stops, what your vendor doesn’t cover, and six things to do before 13 May 2027.",
       "date_published": "2026-12-26T09:00:00Z",
       "tags": [
-        "AI Resilience & Governance"
+        "AI Governance & Resilience"
       ],
       "authors": [
         {
@@ -30,7 +30,7 @@
       "content_text": "A number, a rank or a category points to machine learning. Text points to generative AI. Six common IT problems matched to the tool that fits.",
       "date_published": "2026-12-26T09:00:00Z",
       "tags": [
-        "Intelligent IT Operations"
+        "AIOps & Observability"
       ],
       "authors": [
         {
@@ -46,7 +46,7 @@
       "content_text": "The NOC stops being a place you watch and becomes a place you supervise. Autonomous agents handle the routine, digital twins rehearse the risky, and humans own the novel — here's how to design the operating model so it stays resilient.",
       "date_published": "2026-11-01T09:00:00Z",
       "tags": [
-        "Intelligent IT Operations"
+        "AIOps & Observability"
       ],
       "authors": [
         {
@@ -62,7 +62,7 @@
       "content_text": "GenAI moved from pilot to production in 2026, and the invoice came with it. Token and inference spend is now a governance problem — here's how I put cost ownership, visibility and controls in place before the bill starts writing the strategy.",
       "date_published": "2026-11-01T09:00:00Z",
       "tags": [
-        "AI Resilience & Governance"
+        "Enterprise AI Strategy"
       ],
       "authors": [
         {
@@ -78,7 +78,7 @@
       "content_text": "Running IT operations, I've watched trends come and go. AIOps is different. When implemented correctly — with real telemetry, real workflows, and real ITIL alignment — it doesn't just monitor your infrastructure. It anticipates failure, auto-routes incidents, and learns from every resolution.",
       "date_published": "2026-06-01T09:00:00Z",
       "tags": [
-        "Intelligent IT Operations"
+        "AIOps & Observability"
       ],
       "authors": [
         {
@@ -94,7 +94,7 @@
       "content_text": "2026 is the year AI stopped suggesting and started doing. Agentic AI systems now plan, execute, and verify multi-step IT operations tasks — but autonomy without guardrails is an outage waiting to happen. Here's where agents genuinely help, and where humans must stay in the loop.",
       "date_published": "2026-07-01T09:00:00Z",
       "tags": [
-        "Enterprise AI Architecture"
+        "Agentic AI"
       ],
       "authors": [
         {
@@ -110,7 +110,7 @@
       "content_text": "Digital twins have moved beyond manufacturing floors into the data centre and the NOC. Combined with spatial computing interfaces, they're changing how operations teams visualise infrastructure, rehearse changes, and predict failures before they happen.",
       "date_published": "2026-07-01T09:00:00Z",
       "tags": [
-        "Enterprise AI Architecture"
+        "Digital Twins"
       ],
       "authors": [
         {
@@ -126,7 +126,7 @@
       "content_text": "Attackers are harvesting your encrypted traffic today to decrypt it when quantum computers mature. With NIST's post-quantum standards finalised and regulatory deadlines approaching, PQC migration has become an IT delivery programme — not a research topic. Here's the practical roadmap.",
       "date_published": "2026-07-01T09:00:00Z",
       "tags": [
-        "AI Resilience & Governance"
+        "Quantum & Post-Quantum"
       ],
       "authors": [
         {
@@ -158,7 +158,7 @@
       "content_text": "How I built SmartDesk — an AI triage system that sorts, routes and answers IT tickets — using n8n workflows and Claude API. A complete walkthrough of the architecture, prompt design, and lessons learned.",
       "date_published": "2026-04-01T09:00:00Z",
       "tags": [
-        "AI + ITSM"
+        "Enterprise Automation"
       ],
       "authors": [
         {
@@ -174,7 +174,7 @@
       "content_text": "Not all organisations are ready for the same AI interventions. This maturity framework helps CIOs and service delivery leaders identify where they are — and what their next AI investment should be.",
       "date_published": "2026-03-01T09:00:00Z",
       "tags": [
-        "AI Transformation"
+        "Enterprise AI Strategy"
       ],
       "authors": [
         {
@@ -206,7 +206,7 @@
       "content_text": "Retrieval-Augmented Generation can turn your ServiceNow knowledge base into an intelligent self-service engine. Here's the architecture I recommend for enterprise ITSM knowledge automation.",
       "date_published": "2026-01-01T09:00:00Z",
       "tags": [
-        "Enterprise AI Architecture"
+        "AI Architecture & Engineering"
       ],
       "authors": [
         {
@@ -222,7 +222,7 @@
       "content_text": "Monitoring tells you when something you already anticipated breaks. Observability lets you ask questions you never thought to ask in advance. Most enterprise Splunk deployments are still doing the former.",
       "date_published": "2025-12-01T09:00:00Z",
       "tags": [
-        "Intelligent IT Operations"
+        "AIOps & Observability"
       ],
       "authors": [
         {
@@ -238,7 +238,7 @@
       "content_text": "Most organizations buy an AIOps platform before they know what maturity stage they're actually at. Here's the four-stage framework I use to diagnose where a team really stands before recommending anything.",
       "date_published": "2025-11-01T09:00:00Z",
       "tags": [
-        "Intelligent IT Operations"
+        "AIOps & Observability"
       ],
       "authors": [
         {
@@ -270,7 +270,7 @@
       "content_text": "A behind-the-scenes look at building SmartDesk — the architecture decisions, the failure modes I hit early, and why the boring parts of the build mattered more than the AI model choice.",
       "date_published": "2025-09-01T09:00:00Z",
       "tags": [
-        "AI + ITSM"
+        "AI Architecture & Engineering"
       ],
       "authors": [
         {
@@ -286,7 +286,7 @@
       "content_text": "Most ServiceNow instances accumulate governance debt the same way technical debt builds in codebases — quietly, through years of reasonable-seeming shortcuts, until an audit or an automation project hits the bill all at once.",
       "date_published": "2025-08-01T09:00:00Z",
       "tags": [
-        "AI Resilience & Governance"
+        "AI + ITSM"
       ],
       "authors": [
         {
@@ -302,7 +302,7 @@
       "content_text": "Every API integration you add to ServiceNow expands the platform's attack surface, whether or not anyone treats it that way. Here's the checklist I run before any integration goes live.",
       "date_published": "2025-07-01T09:00:00Z",
       "tags": [
-        "AI Resilience & Governance"
+        "Enterprise Automation"
       ],
       "authors": [
         {
@@ -318,7 +318,7 @@
       "content_text": "A governance framework that only works during business hours, with the process owner available to clarify edge cases, isn't a governance framework — it's a documentation exercise waiting for its first real incident.",
       "date_published": "2025-06-01T09:00:00Z",
       "tags": [
-        "AI Resilience & Governance"
+        "AI + ITSM"
       ],
       "authors": [
         {
@@ -350,7 +350,7 @@
       "content_text": "SLA governance at portfolio scale is a completely different discipline than SLA management for a single account. Here's what changes once you're responsible for fifteen accounts instead of one.",
       "date_published": "2025-04-01T09:00:00Z",
       "tags": [
-        "Intelligent IT Operations"
+        "AI + ITSM"
       ],
       "authors": [
         {
@@ -366,7 +366,7 @@
       "content_text": "Most service transition failures aren't caused by the cutover itself — they're caused by hypercare planning that was treated as an afterthought rather than a core deliverable.",
       "date_published": "2025-03-01T09:00:00Z",
       "tags": [
-        "Intelligent IT Operations"
+        "AI + ITSM"
       ],
       "authors": [
         {
