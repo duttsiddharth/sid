@@ -100,5 +100,5 @@ def apply(s, page, pre=''):
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(root)
     for p in sorted(glob.glob('*.html') + glob.glob('insights/*.html')):
-        s = open(p, encoding='utf-8').read(); n = apply(s, p[:-5], '../' if '/' in p else '')
+        s = open(p, encoding='utf-8').read(); n = apply(s, p[:-5], '../' if '/' in p else '/' if p == '404.html' else '')
         if n != s: open(p, 'w', encoding='utf-8').write(n); print('updated', p)
