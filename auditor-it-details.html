@@ -165,19 +165,15 @@
 <section class="content wide">
   <div class="section-label">Where it stands</div>
   <h2>What is real today, and what is not yet</h2>
-  <p class="muted">As of 30 December 2026.</p>
-  <div class="pst"><div class="is-stage"><h3>Current maturity</h3><ul><li><b>Prototype accelerator</b></li><li>Not in client use. No client result yet.</li></ul></div><div class="is-works"><h3>What works today</h3><ul><li>47 controls with automated tests: 19 for AI, 18 IT general and 10 service management</li><li>Your own headings and words, matched on screen</li><li>Every record checked, up to 200,000 in a file</li><li>Findings, owners, retests, and PDF and Excel workpapers</li><li>Repeat tests on a schedule, each time on a fresh export</li><li>Two-step sign-in, single sign-on and a custody record for each file</li></ul></div><div class="is-sim"><h3>What is simulated</h3><ul><li>The data. Every person, account and event in the demo is made up</li></ul></div><div class="is-live"><h3>Integrations live now</h3><ul><li>None. You upload an export from your own system</li></ul></div><div class="is-plan"><h3>Integrations planned</h3><ul><li>Microsoft Entra ID, for account lists</li><li>ServiceNow and Jira, for changes and findings</li><li>GitHub, for code changes</li></ul></div><div class="is-need"><h3>What a pilot needs</h3><ul><li>An audit you have already closed</li><li>Its export, with personal data removed</li><li>An auditor to judge the workpaper</li></ul></div></div>
+  <p class="muted">As of 31 December 2026.</p>
+  <div class="pst"><div class="is-stage"><h3>Current maturity</h3><ul><li><b>Prototype accelerator</b></li><li>Not in client use. No client result yet.</li></ul></div><div class="is-works"><h3>What works today</h3><ul><li>47 controls with automated tests: 19 for AI, 18 IT general and 10 service management</li><li>Your own headings and words, matched on screen</li><li>Every record checked, in files of up to 200,000 records</li><li>Findings, owners, retests, and PDF and Excel workpapers</li><li>Repeat tests on a schedule, each time on a fresh export</li><li>Two-step sign-in, single sign-on and a custody record for each file</li></ul></div><div class="is-sim"><h3>What is simulated</h3><ul><li>The data. Every person, account and event in the demo is made up</li></ul></div><div class="is-live"><h3>Integrations live now</h3><ul><li>None. You upload an export from your own system</li></ul></div><div class="is-plan"><h3>Integrations planned</h3><ul><li>Microsoft Entra ID, for account lists</li><li>ServiceNow and Jira, for changes and findings</li><li>GitHub, for code changes</li></ul></div><div class="is-need"><h3>What a pilot needs</h3><ul><li>An audit you have already closed</li><li>Its export, with personal data removed</li><li>An auditor to judge the workpaper</li></ul></div></div>
 </section>
 <section class="content wide">
   <div class="section-label">Our own check</div>
   <h2>We hid problems in the data. It found every one.</h2>
   <p>A separate script hid failing records in 47 made-up files, one for each test. <span class="nb">AUDITOR-IT</span> had to find those records and no others.</p>
-  <table class="gn chk">
-    <thead><tr><th scope="col">Area</th><th scope="col">Tests</th><th scope="col">Records tested</th><th scope="col">Failing records hidden</th><th scope="col">Found</th><th scope="col">False alarms</th></tr></thead>
-    <tbody><tr><th scope="row">AI</th><td data-label="Tests">19</td><td data-label="Records tested">9,770</td><td data-label="Failing records hidden">432</td><td data-label="Found"><b>432</b></td><td data-label="False alarms">0</td></tr><tr><th scope="row">IT</th><td data-label="Tests">18</td><td data-label="Records tested">5,107</td><td data-label="Failing records hidden">252</td><td data-label="Found"><b>252</b></td><td data-label="False alarms">0</td></tr><tr><th scope="row">Service management</th><td data-label="Tests">10</td><td data-label="Records tested">3,135</td><td data-label="Failing records hidden">195</td><td data-label="Found"><b>195</b></td><td data-label="False alarms">0</td></tr><tr><th scope="row">All controls</th><td data-label="Tests">47</td><td data-label="Records tested">18,012</td><td data-label="Failing records hidden">879</td><td data-label="Found"><b>879</b></td><td data-label="False alarms">0</td></tr></tbody>
-  </table>
-  <p>Real tools use their own words. One scanner writes 5 where another writes Critical. So we reworded 23 of the files and ran them again. Once an auditor had matched the words, all 23 gave the same answers. With the words left unmatched, none of them could pass.</p>
-  <p class="muted">Made-up files are cleaner than real ones, so this shows the rules work. It doesn’t show how <span class="nb">AUDITOR-IT</span> performs on your data. A pilot does.</p>
+  <p>It found all 879, with no false alarms. <a href="solution-auditor-it.html#proof">See the results by area, and how we tested</a>.</p>
+  <p class="muted">This is our own test on made-up data, not an independent certification.</p>
 </section>
 <section class="content"><div class="c-head">
   <div class="section-label">Before live client data</div>
@@ -214,12 +210,9 @@
 </section>
 <section class="content wide">
   <div class="section-label">Protection</div>
-  <h2>What protects your data, and how we checked it</h2>
-  <table class="gn">
-    <thead><tr><th scope="col">Protection</th><th scope="col">How it works</th><th scope="col">How we checked</th></tr></thead>
-    <tbody><tr><th scope="row">Isolation</th><td data-label="How it works">Separate database, network and keys for each client. The database itself also blocks access across clients.</td><td data-label="How we checked">We tried every address in the system from a second client. None answered.</td></tr><tr><th scope="row">Encryption</th><td data-label="How it works">AES-256 for every evidence file, with a key of its own. HTTPS in transit.</td><td data-label="How we checked">We changed one byte in a stored file. The test, the download and the report all refused or flagged it.</td></tr><tr><th scope="row">Access</th><td data-label="How it works">Single sign-on through OpenID Connect, or a password with a code from a phone.</td><td data-label="How we checked">We sent 21 false sign-in answers, six with forged signatures. All were refused.</td></tr><tr><th scope="row">Evidence integrity</th><td data-label="How it works">A SHA-256 fingerprint on arrival, checked again each time the file is opened.</td><td data-label="How we checked">We altered exported custody records in seven ways. The checking script caught each one.</td></tr><tr><th scope="row">History</th><td data-label="How it works">Every entry is linked to the one before it. Reports print the latest link, so you hold a copy.</td><td data-label="How we checked">We rebuilt the whole history with one line changed. The value on an earlier report gave it away.</td></tr><tr><th scope="row">Malware</th><td data-label="How it works">With a ClamAV scanner connected, a file that cannot be checked is not stored.</td><td data-label="How we checked">We uploaded the standard test file to a real scanner. It was refused.</td></tr></tbody>
-  </table>
-  <p class="muted">These are our own tests. No independent firm has tested <span class="nb">AUDITOR-IT</span> yet, so please don’t treat this as a security certificate.</p>
+  <h2>What protects your data</h2>
+  <p>Separate installations, AES-256 encryption, sign-in checks, file fingerprints and a linked history. We tested each one internally. No independent firm has tested or certified <span class="nb">AUDITOR-IT</span> yet.</p>
+  <p><a href="solution-auditor-it.html#protect">See each protection, and what we tested internally</a></p>
 </section>
 <section class="content"><div class="c-head">
   <div class="section-label">Deployment</div>

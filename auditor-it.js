@@ -72,6 +72,10 @@
     if (/^#t-[a-z]+-\d+$/.test(location.hash)) reveal(location.hash.slice(3));
   }
 
+  /* a link to a folded part opens it */
+  function unfold() { var d = /^#[a-z-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } }
+  window.addEventListener('hashchange', unfold); unfold();
+
   /* links that set something up before they jump */
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a,button'); if (!a) return;
