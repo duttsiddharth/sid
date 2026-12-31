@@ -1,15 +1,15 @@
 /* AUDITOR-IT supporting pages (try, details, guide): navy like the landing page, no green panels */
-:root{--mint:#EAF1FD;--butter:#EAF1FD}
-main .page-hero,main .cta-band{background:#101B32;color:#fff}
+:root{--mint:#EFF6FF;--butter:#EFF6FF}
+main .page-hero,main .cta-band{background:#101C35;color:#fff}
 main .page-hero h1,main .cta-band h2{color:#fff}
-main .page-hero .lede,main .page-hero p,main .cta-band p{color:#C9D5EA}
-main .page-hero .section-label,main .page-hero .svc-q,main .cta-band .section-label{color:#8FB3FF!important}
-main .page-hero .breadcrumb,main .page-hero .breadcrumb a,main .cta-band p a{color:#C9D5EA;border-color:#6E83A8}
+main .page-hero .lede,main .page-hero p,main .cta-band p{color:#CBD5E1}
+main .page-hero .section-label,main .page-hero .svc-q,main .cta-band .section-label{color:#93C5FD!important}
+main .page-hero .breadcrumb,main .page-hero .breadcrumb a,main .cta-band p a{color:#CBD5E1;border-color:#6E83A8}
 main .page-hero .breadcrumb a:hover,main .cta-band p a:hover{color:#fff}
-main .page-hero figure figcaption{color:var(--ink)}
-main .page-hero :focus-visible,main .cta-band :focus-visible{outline-color:#8FB3FF}
-.who.w-sys{background:#101B32;color:#fff}
-main .pst>.is-works{background:#E3ECFD}
-main .gn tbody td:last-child{background:#E3ECFD}
-main .adm-lane:nth-child(2){background:#EEF2F9}
-main .adm li em{background:#101B32;color:#fff}
+
+main .page-hero :focus-visible,main .cta-band :focus-visible{outline-color:#93C5FD}
+.who.w-sys{background:#101C35;color:#fff}
+main .pst>.is-works{background:#DBEAFE}
+main .gn tbody td:last-child{background:#DBEAFE}
+main .adm-lane:nth-child(2){background:#F1F5F9}
+main .adm li em{background:#101C35;color:#fff}

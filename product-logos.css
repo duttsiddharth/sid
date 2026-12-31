@@ -1,7 +1,0 @@
-/* Product wordmarks: the name is the logo, and the image carries it as alt text */
-.page-hero h1.p-logo{line-height:1;max-width:none}
-.p-logo img{display:block;width:auto;height:auto;max-width:100%;max-height:clamp(52px,5.2vw,74px)}
-.fc .p-ico{display:block;width:46px;height:46px}
-.fc.sol h4.fc-n img{display:block;height:30px;width:auto;max-width:100%;object-fit:contain;object-position:left}
-.accel-head h3 img{display:block;height:34px;width:auto;max-width:100%;object-fit:contain;object-position:left}
-.accel-head h3 span{display:block;margin-top:.15rem;font-size:1rem;font-weight:600;letter-spacing:0;color:var(--muted)}
