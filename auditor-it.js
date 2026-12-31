@@ -33,7 +33,7 @@
     zoom.addEventListener('close', function () { if (from) from.focus(); });
   }
 
-  /* tabs: the four screens at the top, and the three audits. CSS shows only the panel that is on */
+  /* tabs: the four screens at the top, the three audits, and what is new. CSS shows only the panel that is on */
   var openTab = {};
   document.querySelectorAll('.ax [role=tablist]').forEach(function (list) {
     var tabs = [].slice.call(list.querySelectorAll('[role=tab]'));
@@ -48,6 +48,7 @@
   /* a link to a folded part opens it */
   function unfold() {
     if (location.hash === '#ai' && openTab['case-agent']) openTab['case-agent']();
+    var n = location.hash.slice(1); if (/^next-[a-z]+$/.test(n) && openTab[n]) { openTab[n](); document.getElementById('next').scrollIntoView(); }
     var d = /^#[a-z-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); }
   }
   window.addEventListener('hashchange', unfold); unfold();

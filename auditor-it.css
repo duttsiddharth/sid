@@ -255,3 +255,6 @@ body:has(main.ax)>nav{top:0!important;background:#fff!important}
 .ax-reg tr{padding-top:.5rem}.ax .ax-who5 li{padding:1.2rem 1.1rem}.ax-who5 p{margin-top:.5rem}.ax-who5 .m{padding-top:.6rem}}
 @media (forced-colors:active){.dx-stack i,.dx-cols i,.dx-rep i,.dx-key i,.dx-ready i{forced-color-adjust:none}}
 @media (max-width:360px){.ax .ax-hero .ax-tabs button{font-size:.8125rem}.ax-ready a{padding-inline:.7rem}.ax-ready b{font-size:.9375rem}}
+
+.ax-st.is-sim{border-style:dashed;border-color:#1D4ED8;color:#1D4ED8!important;background:#fff}.ax .ax-lim{padding-top:1rem;border-top:1px solid var(--l);font-size:1rem!important}.ax #next .ax-case{align-items:start}.ax section#next{padding-top:.5rem;scroll-margin-top:135px}.ax #next .ax-case{scroll-margin-top:330px}.ax :is(#next-risk,#next-copilot,#next-connect) .ax-num b{color:#1D4ED8}
+@media (max-width:640px){.ax #axNext{display:grid;grid-template-columns:1fr 1fr;border-radius:18px}}
