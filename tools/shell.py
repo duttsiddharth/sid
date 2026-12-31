@@ -12,7 +12,9 @@ DEL = ['transformation-delivery', 'managed-services-transformation', 'gcc-setup-
 PRO = ['solution-smartdesk', 'solution-ai-incident-copilot', 'solution-enterprise-ai-assistant', 'solution-auditor-it', 'ai-resilience-by-design', 'ai-audit-register', 'auditor-it-controls', 'auditor-it-details', 'auditor-it-guide', 'accelerators']
 CSS_ = ['case-studies', 'case-study-smartdesk', 'case-study-ai-incident-copilot', 'case-study-sla-transformation']
 def l(ico, href, t, s): return (ico, href, t, s)
-def logo(n): return f'img/logos/{n}-icon.svg'
+def logo(n): return f'img/logos/{n}-on-light.svg'  # products show their wordmark in the menu, the name stays as alt text
+def ratio(p):
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); w, h = map(float, re.search(r'viewBox="[\d.]+ [\d.]+ ([\d.]+) ([\d.]+)"', open(f'{root}/{p}').read()).groups()); return w / h
 MENU = [
  ('Advise', 'advise', ADV, 'c2s', [
    ('Strategy', [l('compass', 'ai-transformation-advisory.html', 'AI Transformation Advisory', 'Where to use AI, and in what order'), l('scale', 'ai-governance.html', 'Enterprise AI Governance', 'Owners, rules and risk levels'), l('file-lock-2', 'dpdp-ai-compliance.html', 'DPDP Compliance Advisory', 'Personal data in your AI tools')]),
@@ -35,7 +37,7 @@ MENU = [
    ('Next step', [('accelerators.html', 'Compare products'), ('accelerators.html#labels', 'What the labels mean'), ('auditor-it-controls.html', 'AUDITOR-IT Control Library'), ('contact.html?topic=pilot', 'Request a demo')])),
  ('Case Studies', 'case-studies', CSS_, 'c1', [
    ('Client delivery', [l('trending-up', 'case-study-sla-transformation.html', 'SLA Transformation', '96% to 99.8% on an engagement')]),
-   ('Prototype accelerators', [l('ticket', 'case-study-smartdesk.html', 'SmartDesk', 'Ticket triage'), l('siren', 'case-study-ai-incident-copilot.html', 'AI Incident Co-Pilot', 'Incident response')])],
+   ('Prototype accelerators', [l(logo('smartdesk'), 'case-study-smartdesk.html', 'SmartDesk', 'Ticket triage'), l(logo('ai-incident-co-pilot'), 'case-study-ai-incident-copilot.html', 'AI Incident Co-Pilot', 'Incident response')])],
    ('', [('case-studies.html', 'See all case studies')])),
  ('Insights', 'insights', ['blog'], 'c3s', [
    ('AI and transformation', [l('compass', 'blog.html#enterprise-ai-strategy', 'Enterprise AI Strategy', 'Maturity, priorities and cost'), l('network', 'blog.html#ai-architecture-engineering', 'AI Architecture', 'How AI systems are built'), l('scale', 'blog.html#ai-governance-resilience', 'Governance &amp; Resilience', 'Rules, risk and security')]),
@@ -58,10 +60,13 @@ def nav(page, pre=''):
         cols = ''
         def grp(t, ls):
             h = f'<h2>{t}</h2>' if t else ''
-            return h + '<ul>' + ''.join(f'<li><a class="mm-l" href="{u(h2)}"{at(h2)}><i>{LIN if i == "LI" else f"<img src={chr(34)}{pre}{i}{chr(34)} width={chr(34)}26{chr(34)} height={chr(34)}26{chr(34)} alt={chr(34)}{chr(34)} loading={chr(34)}lazy{chr(34)}>" if i.endswith(".svg") else ic(i)}</i><b>{t2}</b><span>{s}</span></a></li>' for i, h2, t2, s in ls) + '</ul>'
+            def item(i, h2, t2, d):
+                if i.endswith('.svg'): return f'<li><a class="mm-l mm-p" href="{u(h2)}"{at(h2)}><b><img src="{pre}{i}" width="{round(20 * ratio(i))}" height="20" alt="{t2}" loading="lazy" decoding="async"></b><span>{d}</span></a></li>'
+                return f'<li><a class="mm-l" href="{u(h2)}"{at(h2)}><i>{LIN if i == "LI" else ic(i)}</i><b>{t2}</b><span>{d}</span></a></li>'
+            return h + '<ul>' + ''.join(item(*x) for x in ls) + '</ul>'
         if cls == 'c1': cols = '<div>' + ''.join(grp(*g) for g in groups) + '</div>'
         else: cols = ''.join('<div>' + grp(*g) + '</div>' for g in groups)
-        if side: cols += '<div class="mm-side">' + (f'<h2>{side[0]}</h2>' if side[0] else '') + ''.join(f'<a href="{u(h)}">{t}<span class="arr" aria-hidden="true">→</span></a>' for h, t in side[1]) + '</div>'
+        if side: cols += '<div class="mm-side">' + (f'<h2>{side[0]}</h2>' if side[0] else '') + ''.join(f'<a href="{u(h)}"><span class="mm-t">{t}</span><span class="arr" aria-hidden="true">→</span></a>' for h, t in side[1]) + '</div>'
         out.append(f'    <div class="nav-item{" is-current" if cur else ""}"><button class="nav-top" type="button" aria-expanded="false" aria-controls="menu-{id_}">{name}{ic("chevron-down", 15)}</button><div class="nav-drop" id="menu-{id_}"><div class="mm {cls}">{cols}</div></div></div>')
     cal = CAL.format(m='banner', c=camp)
     return f'''<div class="topbar" role="region" aria-label="Announcements"><div class="wrap"><p>Enterprise AI transformation for IT operations</p><ul><li><a href="{pre}dpdp-readiness-check.html">Take the free DPDP check</a></li><li><a href="{cal}" target="_blank" rel="noopener">Book a consultation</a></li></ul></div></div>

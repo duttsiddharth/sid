@@ -490,3 +490,22 @@ h2+.engagements{margin-top:clamp(1.5rem,2.4vw,2.1rem)}
   .viz.am-audit .s,.viz.am-audit .sd{font-size:13px}.viz.eco text.b+text.s{display:none}.clip.wide{padding-bottom:3.3rem}
   .viz.mv .st,.viz.mv .stg{font-size:12.4px!important}  .viz:is(.tight,.mv) text{font-size:14.4px}.viz:is(.tight,.mv) :is(.s,.sd,.sd2,.b2,.sr,.st){font-size:13px;letter-spacing:-.02em}
 }
+/* product names shown as logos: cap height matches the text around them */
+.mm-p{grid-template-columns:minmax(0,1fr);gap:.3rem;padding-block:.7rem}.mm-p b{display:flex;align-items:center;min-height:22px}.mm-p img{display:block;height:20px;width:auto;max-width:100%}
+img.pn{display:inline-block;width:auto;height:1.076em;max-width:100%;margin:0;vertical-align:-.276em;border:0;border-radius:0;box-shadow:none;object-fit:contain;aspect-ratio:auto}
+.pwall a{grid-template-columns:minmax(0,1fr)}.pwall img.pn{width:auto;height:1.25em}.sd-footer img.pn{opacity:.86}.sd-footer a:hover img.pn{opacity:1}
+.tab img.pn{max-width:none}
+
+/* Governed AI loop */
+.eco-clip{overflow:visible;border-radius:0;background:none}.am-eco .sg{fill:none;stroke:var(--white);stroke-width:4;stroke-linecap:round;stroke-dasharray:9 200;opacity:0}.am-eco .cg{fill:none;stroke:var(--cyan);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.eco-clip .clip-btn{right:0;bottom:0}
+@media screen{
+  .am-eco .fl.on{stroke-dasharray:7 6;animation:ecoFlow 1.5s linear infinite}@keyframes ecoFlow{to{stroke-dashoffset:-26}}
+  .am-eco .halo2{animation:ecoTurn 6s linear infinite}@keyframes ecoTurn{to{stroke-dashoffset:-90}}
+  .am-eco .sg{animation:ecoSig 6s linear infinite var(--d)}@keyframes ecoSig{0%{stroke-dashoffset:4;opacity:0}2%{opacity:1}20%{opacity:1}23%,100%{stroke-dashoffset:-96;opacity:0}}
+  .am-eco .nd{animation:ecoCard 6s ease-out infinite var(--d)}@keyframes ecoCard{0%,30%,100%{stroke:var(--line-dark)}5%,14%{stroke:var(--cyan)}}
+  .am-eco .cg{animation:ecoCore 6s ease-out infinite 1.9s}@keyframes ecoCore{0%{opacity:0;transform:scale(1)}4%{opacity:.9}26%,100%{opacity:0;transform:scale(1.36)}}
+  .am-eco .gd{animation:ecoGuard 6s ease-in-out infinite 1.9s}@keyframes ecoGuard{0%,30%,100%{stroke:color-mix(in srgb,var(--blue) 55%,var(--navy))}8%,18%{stroke:var(--cyan)}}
+}
+@media (max-width:760px){.eco-clip{margin-inline:-.6rem;padding-bottom:2.2rem}.am-eco text.b:has(+text.s){transform:translateY(8px)}}
+/* end governed */

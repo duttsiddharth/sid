@@ -189,6 +189,10 @@
      - Deep links (#panel-id or any id inside a panel) open the right tab.
      - Left/Right/Home/End move between tabs; the tab bar is sticky under the nav on long pages. */
   var tabGroups = [];
+  function tabName(p, other) {   // a product tab shows the product's logo, its name stays as the alt text
+    var t = p.getAttribute('data-tab-title') || other, src = p.getAttribute('data-tab-logo'); if (!src) return document.createTextNode(t);
+    var im = new Image(); im.className = 'pn'; im.alt = t; im.width = +p.getAttribute('data-tab-w'); im.height = 20; im.src = src; return im;
+  }
   document.querySelectorAll('[data-tabs]').forEach(function (root, gi) {
     var panels = Array.prototype.filter.call(root.children, function (el) { return el.classList.contains('tab-panel'); });
     if (panels.length < 2) return;
@@ -202,13 +206,13 @@
       if (!p.id) p.id = 'tabpanel-' + gi + '-' + i;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'tab'; b.id = 'tab-' + p.id; b.setAttribute('role', 'tab');
-      b.setAttribute('aria-controls', p.id); b.textContent = p.getAttribute('data-tab-title') || ('Section ' + (i + 1));
+      b.setAttribute('aria-controls', p.id); b.appendChild(tabName(p, 'Section ' + (i + 1)));
       list.appendChild(b);
       p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); p.setAttribute('tabindex', '0');
       if (!inline && i < panels.length - 1) {
         var nx = document.createElement('div'); nx.className = 'tab-next';
         var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'link-arrow';
-        nb.appendChild(document.createTextNode('Next: ' + (panels[i + 1].getAttribute('data-tab-title') || 'next section') + ' '));
+        nb.appendChild(document.createTextNode('Next: ')); nb.appendChild(tabName(panels[i + 1], 'next section')); nb.appendChild(document.createTextNode(' '));
         var ar = document.createElement('span'); ar.className = 'arr'; ar.setAttribute('aria-hidden', 'true'); ar.textContent = '\u2192'; nb.appendChild(ar);
         nb.addEventListener('click', function () { select(i + 1, true, true); });
         nx.appendChild(nb); p.appendChild(nx);
