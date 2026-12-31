@@ -141,6 +141,9 @@
     }
   }
 
+  /* ---------------- Sideways card rows on phones can be reached by keyboard ---------------- */
+  document.querySelectorAll('.home :is(.pillars,.engagements,.personas,.editorial)').forEach(function (r) { if (r.scrollWidth > r.clientWidth + 4 && !r.querySelector('a')) r.tabIndex = 0; });
+
   /* ---------------- Metric count-up (final values are already in the HTML; this only animates once, on view) ---------------- */
   var counters = document.querySelectorAll('[data-count]');
   if (counters.length && !reduce && 'IntersectionObserver' in window) {

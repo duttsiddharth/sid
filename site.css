@@ -481,3 +481,12 @@ section.content.ar p.ar-small,section.content.ar p.ar-hint{color:var(--text-2)!i
 h2+.engagements{margin-top:clamp(1.5rem,2.4vw,2.1rem)}
 @media (min-width:1025px){.stat-row:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}.c-body .stat-row:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
   .res-foot img{aspect-ratio:2/1;object-fit:cover;object-position:top;height:auto}}
+@media (max-width:640px){
+  .home :is(.pillars,.engagements,.personas,.editorial){display:flex;gap:.9rem;margin-inline:calc(var(--pad)*-1);padding:.2rem var(--pad) 1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);overscroll-behavior-x:contain}
+  .home :is(.pillars,.engagements,.personas,.editorial)>*{flex:0 0 86%;min-width:0;scroll-snap-align:start}.home .personas>*{flex-basis:68%}
+  .clip:is(.still,.drawn){padding:.5rem .3rem}.clip.drawn{padding-bottom:3.3rem}
+  .c-head .clip:is(.still,.drawn),.page-hero .clip.drawn,.ax-why .clip.drawn{width:auto;max-width:none;margin-inline:calc(var(--pad)*-.6)}
+  .viz text{font-size:15.6px;letter-spacing:-.012em}.viz :is(.s,.sd,.sd2,.b2,.sr,.st){font-size:14.2px}.viz .xs{font-size:13.5px}.viz .bd{font-size:16.5px}.viz .td{font-size:15.5px}.viz .stg{font-size:14px}
+  .viz.am-audit .s,.viz.am-audit .sd{font-size:13px}.viz.eco text.b+text.s{display:none}.clip.wide{padding-bottom:3.3rem}
+  .viz.mv .st,.viz.mv .stg{font-size:12.4px!important}  .viz:is(.tight,.mv) text{font-size:14.4px}.viz:is(.tight,.mv) :is(.s,.sd,.sd2,.b2,.sr,.st){font-size:13px;letter-spacing:-.02em}
+}
