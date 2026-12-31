@@ -437,3 +437,25 @@ section.content.ar p.ar-small,section.content.ar p.ar-hint{color:var(--text-2)!i
   .editorial .ed-sum{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
   .hero .ph-vis,.page-hero .ph-vis:has(>.viz){margin-inline:-.6rem}
 }
+
+/* ---------- customised animations: one per service and product, each with its own pause button ---------- */
+.clip{position:relative;overflow:hidden;border-radius:var(--r-l);background:var(--blue-tint)}.clip video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.page-hero .clip{border:1px solid color-mix(in srgb,var(--on-dark-2) 30%,transparent);box-shadow:var(--sh-3)}.page-hero .ph-vis:has(>.clip){max-width:600px;width:100%;justify-self:end}
+.c-head .clip{margin-top:1.8rem;max-width:480px;border:1px solid var(--line)}.clip.still,.clip.drawn{border-color:var(--line-dark);background:var(--g-hero);padding:1rem}.clip .viz{display:block;width:100%;height:auto}
+.pillar .clip{border-radius:0}.ax-why .clip{margin:2rem 0 1.6rem}.ax-why .clip .viz{max-width:760px;margin-inline:auto}
+.clip-btn{position:absolute;right:.6rem;bottom:.6rem;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line-dark);border-radius:var(--r-s);background:color-mix(in srgb,var(--navy) 88%,transparent);color:var(--white);cursor:pointer;opacity:.75;transition:opacity var(--t)}.clip-btn:hover,.clip-btn:focus-visible,.clip:hover .clip-btn{opacity:1}.clip-btn svg{width:18px;height:18px;fill:currentColor}
+.viz .orr{fill:var(--critical)}.viz .hit{fill:transparent}.viz .sl{fill:var(--cyan)}
+@media (prefers-reduced-motion:no-preference){
+  .is-still .am *{animation-play-state:paused!important}
+  .am-audit .scan{animation:amScan 9s linear infinite}@keyframes amScan{0%{transform:translateY(0);opacity:1}38%{transform:translateY(296px);opacity:1}42%,96%{transform:translateY(296px);opacity:0}100%{transform:translateY(0);opacity:0}}
+  .am-audit .res{animation:amRes 9s infinite;animation-delay:calc(var(--k)*.43s - .1s)}@keyframes amRes{0%,2%{opacity:0}6%,58%{opacity:1}62%,100%{opacity:0}}
+  .am-audit .h0{--k:0}.am-audit .h1{--k:1}.am-audit .h2{--k:2}.am-audit .h3{--k:3}.am-audit .h4{--k:4}.am-audit .h5{--k:5}.am-audit .h6{--k:6}.am-audit .h7{--k:7}
+  .am-audit .stp{animation:amStp 9s infinite}.am-audit .s1{animation-delay:1.6s}.am-audit .s2{animation-delay:3.4s}.am-audit .s3{animation-delay:5s}@keyframes amStp{0%,1%{opacity:.62}7%,45%{opacity:1}55%,100%{opacity:.62}}
+  .am-reg .rw{animation:amRow 8s infinite}.am-reg .bdg{animation:amBdg 8s infinite}.am-reg .r1{animation-delay:.7s}.am-reg .r2{animation-delay:1.4s}.am-reg .r3{animation-delay:2.1s}@keyframes amRow{0%{opacity:0;transform:translateY(12px)}7%,66%{opacity:1;transform:none}74%,100%{opacity:0;transform:none}}@keyframes amBdg{0%,12%{opacity:0}18%,100%{opacity:1}}
+  .am-reg .ftr{animation:amFtr 8s infinite}@keyframes amFtr{0%,42%{opacity:0}48%,82%{opacity:1}90%,100%{opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){.am .scan{display:none}}
+@media print{.clip{display:none!important}}
+@media (max-width:1024px){.page-hero .ph-vis:has(>.clip){justify-self:start}}
+.viz .ok{display:inline}.clip.wide video{aspect-ratio:3/1}.clip.wide{margin:2rem 0 2.4rem}.clip.drawn{padding-bottom:3.6rem}.md .clip{margin:1rem 0;border:1px solid var(--line-dark);border-radius:var(--r)}.nf .clip,.page-hero .clip{width:100%}
+.md .clip-btn{top:.6rem;bottom:auto}.clip.mid{max-width:640px;margin:1.8rem 0}

@@ -118,6 +118,31 @@
   /* ---------------- Motion preferences: stop the hero's travelling signal for reduced-motion users ---------------- */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------------- Customised animations: play in view only, with a pause button; still for reduced motion and data saver ---------------- */
+  var clips = Array.prototype.slice.call(document.querySelectorAll('.clip')).filter(function (c) { return c.querySelector('video,.am'); });
+  if (clips.length) {
+    var want = null; try { want = localStorage.getItem('sd-motion'); } catch (e) { /* storage blocked */ }
+    var moving = want ? want === 'on' : !(reduce || (navigator.connection && navigator.connection.saveData));
+    var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>', PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+    var apply = function (c) {
+      var v = c.querySelector('video'), go = moving && c._seen;
+      c.classList.toggle('is-still', !go);
+      if (v) { if (go) { var p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay refused: the still picture stays */ }); } else v.pause(); }
+      if (c._btn) { c._btn.innerHTML = moving ? PAUSE : PLAY; c._btn.setAttribute('aria-label', moving ? 'Pause animations' : 'Play animations'); }
+    };
+    clips.forEach(function (c) {
+      if (c.querySelector('video') || !reduce) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'clip-btn'; c.appendChild(b); c._btn = b;
+        b.addEventListener('click', function () { moving = !moving; try { localStorage.setItem('sd-motion', moving ? 'on' : 'off'); } catch (e) { /* storage blocked */ } clips.forEach(apply); });
+      }
+      c._seen = !('IntersectionObserver' in window); apply(c);
+    });
+    if ('IntersectionObserver' in window) {
+      var watch = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._seen = e.isIntersecting; apply(e.target); }); }, { threshold: .25 });
+      clips.forEach(function (c) { watch.observe(c); });
+    }
+  }
+
   /* ---------------- Metric count-up (final values are already in the HTML; this only animates once, on view) ---------------- */
   var counters = document.querySelectorAll('[data-count]');
   if (counters.length && !reduce && 'IntersectionObserver' in window) {
