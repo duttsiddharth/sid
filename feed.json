@@ -263,22 +263,6 @@
       ]
     },
     {
-      "id": "https://www.sdadvisory.in/insights/how-i-built-smart-desk-lessons-from-putting-claude-into-a-live.html",
-      "url": "https://www.sdadvisory.in/insights/how-i-built-smart-desk-lessons-from-putting-claude-into-a-live.html",
-      "title": "How I Built SmartDesk: Lessons From Putting Claude Into a ServiceNow Workflow",
-      "summary": "A behind-the-scenes look at building SmartDesk — the architecture decisions, the failure modes I hit early, and why the boring parts of the build mattered more than the AI model choice.",
-      "content_text": "A behind-the-scenes look at building SmartDesk — the architecture decisions, the failure modes I hit early, and why the boring parts of the build mattered more than the AI model choice.",
-      "date_published": "2025-09-01T09:00:00Z",
-      "tags": [
-        "AI Architecture & Engineering"
-      ],
-      "authors": [
-        {
-          "name": "Siddharth Dutt"
-        }
-      ]
-    },
-    {
       "id": "https://www.sdadvisory.in/insights/servicenow-governance-debt-the-hidden-cost-of-it-just-works.html",
       "url": "https://www.sdadvisory.in/insights/servicenow-governance-debt-the-hidden-cost-of-it-just-works.html",
       "title": "ServiceNow Governance Debt: The Hidden Cost of 'It Just Works'",

@@ -136,14 +136,6 @@
       <description>Most enterprise GenAI-for-ITSM initiatives stall at a chatbot demo. Production-grade implementations look almost nothing like that — and the difference comes down to four specific design decisions.</description>
     </item>
     <item>
-      <title>How I Built SmartDesk: Lessons From Putting Claude Into a ServiceNow Workflow</title>
-      <link>https://www.sdadvisory.in/insights/how-i-built-smart-desk-lessons-from-putting-claude-into-a-live.html</link>
-      <guid isPermaLink="true">https://www.sdadvisory.in/insights/how-i-built-smart-desk-lessons-from-putting-claude-into-a-live.html</guid>
-      <category>AI Architecture &amp; Engineering</category>
-      <pubDate>Mon, 01 Sep 2025 09:00:00 +0000</pubDate>
-      <description>A behind-the-scenes look at building SmartDesk — the architecture decisions, the failure modes I hit early, and why the boring parts of the build mattered more than the AI model choice.</description>
-    </item>
-    <item>
       <title>ServiceNow Governance Debt: The Hidden Cost of &#x27;It Just Works&#x27;</title>
       <link>https://www.sdadvisory.in/insights/servicenow-governance-debt-the-hidden-cost-of-it-just-works.html</link>
       <guid isPermaLink="true">https://www.sdadvisory.in/insights/servicenow-governance-debt-the-hidden-cost-of-it-just-works.html</guid>

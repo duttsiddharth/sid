@@ -12,14 +12,14 @@
 <script>document.documentElement.classList.add('js')</script>
 
 <title>SmartDesk Case Study: AI Ticket Triage | SD Advisory</title>
-<meta name="description" content="How the SmartDesk accelerator uses Claude API, n8n and ServiceNow to classify, route and auto-resolve IT tickets, and how a pilot would measure the result.">
+<meta name="description" content="How the SmartDesk accelerator is designed to use the Claude API and ServiceNow to classify IT tickets, suggest a route and draft replies, and how a pilot would measure the result.">
 <meta name="author" content="Siddharth Dutt">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.sdadvisory.in/case-study-smartdesk.html">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="SmartDesk: AI-Powered IT Support Triage (Prototype Case Study)">
-<meta property="og:description" content="How the SmartDesk accelerator uses Claude API, n8n and ServiceNow to classify, route and auto-resolve IT tickets, and how a pilot would measure the result.">
+<meta property="og:description" content="How the SmartDesk accelerator is designed to use the Claude API and ServiceNow to classify IT tickets, suggest a route and draft replies, and how a pilot would measure the result.">
 <meta property="og:url" content="https://www.sdadvisory.in/case-study-smartdesk.html">
 <meta property="og:site_name" content="SD Advisory">
 <meta property="og:image" content="https://www.sdadvisory.in/img/og/case-study-smartdesk.jpg">
@@ -29,7 +29,7 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SmartDesk: AI-Powered IT Support Triage (Prototype Case Study)">
-<meta name="twitter:description" content="How the SmartDesk accelerator uses Claude API, n8n and ServiceNow to classify, route and auto-resolve IT tickets, and how a pilot would measure the result.">
+<meta name="twitter:description" content="How the SmartDesk accelerator is designed to use the Claude API and ServiceNow to classify IT tickets, suggest a route and draft replies, and how a pilot would measure the result.">
 <meta name="twitter:image" content="https://www.sdadvisory.in/img/og/case-study-smartdesk.jpg">
 
 <script type="application/ld+json">
@@ -38,7 +38,7 @@
   "@type": "Article",
   "headline": "SmartDesk AI Ticket Triage Case Study",
   "image": "https://www.sdadvisory.in/img/og/case-study-smartdesk.jpg",
-  "description": "Prototype case study of SmartDesk, an AI triage accelerator for IT support tickets designed around Claude API, n8n and ServiceNow. It explains what a pilot would measure.",
+  "description": "Prototype case study of SmartDesk, an AI triage accelerator for IT support tickets designed around the Claude API and ServiceNow. It explains what a pilot would measure.",
   "author": {
     "@type": "Person",
     "name": "Siddharth Dutt",
@@ -107,7 +107,7 @@
   <p class="lede">Enterprise service desks need faster, more consistent ticket triage without adding headcount. SmartDesk is designed to automate classification, prioritisation and escalation routing, so analysts spend less time sorting tickets by hand.</p>
   <div class="case-meta">
     <div><strong>Type:</strong> Prototype accelerator</div>
-    <div><strong>Intended stack:</strong> Claude API, n8n, ServiceNow, Slack</div>
+    <div><strong>Intended stack:</strong> SmartDesk’s own service (in development), Claude API, ServiceNow, Slack</div>
     <div><strong>Status:</strong> Public simulation on preset rules · no client result yet</div>
   </div>
   <div class="hero-cta">
@@ -133,14 +133,14 @@
 <section class="content t1"><div class="c-head">
   <div class="section-label">Approach</div>
   <h2>The approach</h2></div><div class="c-body">
-  <p>SmartDesk is designed as an AI layer on top of the ticketing tool a team already uses, not a replacement for it. That can be any tool that can be integrated, such as ServiceNow. Using Claude API for natural-language ticket classification and n8n for workflow orchestration, incoming tickets are analysed, categorised and prioritised the moment they are created — then routed through the tool's existing assignment rules or, where confidence is high enough, resolved automatically with a documented resolution path.</p>
+  <p>SmartDesk is designed as an AI layer on top of the ticketing tool a team already uses, not a replacement for it. That can be any tool that can be integrated, such as ServiceNow. Using the Claude API for natural-language ticket classification and SmartDesk’s own service, now in development, to run the workflow, incoming tickets are analysed, categorised and prioritised the moment they are created — then routed through the tool's existing assignment rules or, where confidence is high enough, resolved automatically with a documented resolution path.</p>
   <p>P1/P0 tickets are flagged for immediate human escalation rather than auto-resolution, with Slack automation notifying the right stakeholders. Well-understood, lower-priority categories — password resets, access requests, common how-to queries — are the initial focus for auto-resolution because they carry the clearest classification patterns and the lowest risk if something needs correction.</p>
 </div></section>
 <section class="content">
   <div class="section-label">Architecture</div>
   <h2>The architecture</h2>
   <p>SmartDesk sits between ticket intake and the ticketing tool's own workflow engine, adding an AI classification and decision layer without replacing any of the platform's native governance. This is the intended workflow. The simulation on this site shows its steps with preset rules, and calls none of these services.</p>
-  <div class="arch-flow"><div class="arch-step">Ticket Intake (your ticketing tool)</div><div class="arch-arrow">→</div><div class="arch-step">n8n Workflow Trigger</div><div class="arch-arrow">→</div><div class="arch-step">Claude API Classification</div><div class="arch-arrow">→</div><div class="arch-step">Priority & Routing Decision</div><div class="arch-arrow">→</div><div class="arch-step">Auto-Resolution or Human Escalation</div><div class="arch-arrow">→</div><div class="arch-step">Slack Notification (P1/P0)</div></div>
+  <div class="arch-flow"><div class="arch-step">Ticket Intake (your ticketing tool)</div><div class="arch-arrow">→</div><div class="arch-step">SmartDesk Service (in development)</div><div class="arch-arrow">→</div><div class="arch-step">Claude API Classification</div><div class="arch-arrow">→</div><div class="arch-step">Priority & Routing Decision</div><div class="arch-arrow">→</div><div class="arch-step">Auto-Resolution or Human Escalation</div><div class="arch-arrow">→</div><div class="arch-step">Slack Notification (P1/P0)</div></div>
 </section>
 <section class="content wide t2">
   <div class="section-label">Simulation or workflow</div>
@@ -170,8 +170,8 @@
 <div class="svc-part" id="technology">
 <section class="content">
   <div class="section-label">Technology</div>
-  <h2>What it is built with</h2>
-  <div class="tool-tags"><span>Claude API</span><span>n8n</span><span>ServiceNow</span><span>Slack</span><span>Email automation</span><span>Prompt engineering</span></div>
+  <h2>What it is designed to use</h2>
+  <div class="tool-tags"><span>Claude API</span><span>ServiceNow</span><span>Slack</span><span>Email automation</span><span>Prompt engineering</span></div>
   <p class="muted">Technology is the means, not the point: the design principle is an AI layer over the existing ITSM workflow, not a replacement for it.</p>
   <div class="section-label">Lessons</div>
   <h2>What other enterprises can learn</h2>

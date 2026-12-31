@@ -692,7 +692,7 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
 <div class="page" id="page-workflow">
   <div class="page-header">
     <h2>How SmartDesk works</h2>
-    <p>These are the steps of the intended workflow, which uses n8n and the Claude API. This page only simulates them, with preset rules. <a href="solution-smartdesk.html#status">See the difference</a></p>
+    <p>These are the steps of the intended workflow. It will run in SmartDesk’s own service, which is in development, and use the Claude API. This page only simulates them, with preset rules. <a href="solution-smartdesk.html#status">See the difference</a></p>
   </div>
 
   <div class="video-card">
@@ -735,16 +735,16 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
         <div class="card-title">System architecture</div>
         <ol class="steps">
           <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><div><strong>1. Ticket intake</strong><p>Works with any ticketing tool that can be integrated, such as ServiceNow. Connected in a pilot.</p></div></li>
-          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></span><div><strong>2. AI analysis (Claude API)</strong><p>n8n hides common personal details, then sends the ticket to Claude. Claude returns a category, a priority, the ticket wording it relied on and a draft reply.</p></div></li>
-          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg></span><div><strong>3. Safety rules and routing (n8n)</strong><p>Fixed rules can raise the priority for signs of an outage, a security incident or data loss. They never lower it. The priority then sets the suggested route and target.</p></div></li>
+          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></span><div><strong>2. AI analysis (Claude API)</strong><p>SmartDesk hides common personal details, then sends the ticket to Claude. Claude returns a category, a priority, the ticket wording it relied on and a draft reply.</p></div></li>
+          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg></span><div><strong>3. Safety rules and routing</strong><p>Fixed rules can raise the priority for signs of an outage, a security incident or data loss. They never lower it. The priority then sets the suggested route and target.</p></div></li>
           <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><strong>4. Suggestion and alert</strong><p>The analyst sees the suggestion and draft reply as a work note on the ticket. High and Critical tickets also alert the on-call team on Slack.</p></div></li>
           <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><div><strong>5. A person decides</strong><p>The analyst accepts, changes or ignores the suggestion. SmartDesk does not assign, answer or close a ticket.</p></div></li>
         </ol>
       </div>
       <div class="card">
-        <div class="card-title">Tools used</div>
+        <div class="card-title">Planned tools</div>
         <div class="tools">
-          <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg></span><div><strong>n8n</strong><p>Workflow automation that can be self-hosted</p></div></div>
+          <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg></span><div><strong>SmartDesk service</strong><p>Runs the workflow. In development</p></div></div>
           <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></span><div><strong>Claude API (Anthropic)</strong><p>Suggests a category and priority, and drafts the reply</p></div></div>
           <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><div><strong>ServiceNow</strong><p>Where the ticket starts and the suggestion is added</p></div></div>
           <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><strong>Slack</strong><p>Alerts for High and Critical tickets</p></div></div>
@@ -1370,7 +1370,7 @@ loadScenario(1);
     const L=stages(0.35,0.18,0.35,small()?122:0,small()?48:0,small()?146:0), s=small();
     show(reveal(t,0.02,0.12),()=>sheet(...L.A,'Your ticketing tool',BLUE,ICE,[['Name','Rahul Mehta'],['Dept','Engineering'],['Title','VPN not working'],['Urgency','High',HOTT]],false,0.08,t));
     flow(...L.j1,BLUE,reveal(t,0.3,0.12));
-    show(reveal(t,0.4,0.12),()=>node(L.B,'n8n','Workflow engine',()=>icon('nodes',0,0,s?24:36,BLUE)));
+    show(reveal(t,0.4,0.12),()=>node(L.B,'SmartDesk','Own service',()=>icon('nodes',0,0,s?24:36,BLUE)));
     flow(...L.j2,TEAL,reveal(t,0.52,0.12));
     show(reveal(t,0.62,0.1),()=>sheet(...L.C,'Structured ticket',TEALT,AQUA,[['ticket_id','TKT-1001'],['user','Rahul Mehta'],['body','VPN not connecting'],['urgency','high',HOTT],['timestamp','2024-03-23']],true,0.66,t));
   }
@@ -1545,7 +1545,7 @@ loadScenario(1);
   const SCRIPTS = [
     "Hi! I am Alex, your SmartDesk guide. Let me show you how AI solves a real IT problem.",
     "The problem: IT teams spend time every day just sorting tickets. There had to be a smarter way.",
-    "Step one — Ticket Intake. A ticket starts in your ticketing tool. In a pilot, n8n picks it up.",
+    "Step one — Ticket Intake. A ticket starts in your ticketing tool. In a pilot, SmartDesk picks it up.",
     "Step two — AI Triage. Claude reads the ticket, detects urgency, classifies it, and returns a decision.",
     "Step three — Smart Routing. Each priority gets a suggested team and target. Critical issues alert the on-call team on Slack, and an analyst decides.",
     "The results: in a pilot, we measure triage time and first contact resolution before and after, against your target."
