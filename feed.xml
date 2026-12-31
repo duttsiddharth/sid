@@ -85,7 +85,7 @@
       <guid isPermaLink="true">https://www.sdadvisory.in/insights/n8n-claude-the-itsm-power-combo.html</guid>
       <category>Enterprise Automation</category>
       <pubDate>Wed, 01 Apr 2026 09:00:00 +0000</pubDate>
-      <description>How I built SmartDesk — an AI triage system that sorts, routes and answers IT tickets — using n8n workflows and Claude API. A complete walkthrough of the architecture, prompt design, and lessons learned.</description>
+      <description>A practical guide to designing IT ticket triage with n8n and the Claude API: what each one does, where people stay in charge, and what to measure.</description>
     </item>
     <item>
       <title>The AI Adoption Maturity Model for IT</title>
