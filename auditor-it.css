@@ -263,3 +263,8 @@ body:has(main.ax)>nav{top:0!important;background:#fff!important}
 .ax a.ax-btn,.ax button.ax-btn{min-height:46px;padding:.6rem 1.35rem;border-radius:8px;font-size:1rem;font-weight:600}
 .ax h2{font-weight:650;letter-spacing:-.024em}.ax h3{font-weight:600;letter-spacing:-.014em}
 .ax section{padding-block:clamp(3rem,4.4vw,4rem)}
+/* framework names */
+.ax-fw{margin-top:1.3rem}.ax .ax-fw p{margin:0;color:#CBD5E1;font-size:.9688rem}.ax .ax-fw ul{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 0;padding:0;list-style:none}.ax .ax-fw li{margin:0;padding:0}
+.ax-fw a{display:block;padding:.2rem .6rem;border:1px solid #3B5488;border-radius:6px;background:#16264A;color:#fff;font-size:.875rem;font-weight:600;line-height:1.5;text-decoration:none;white-space:nowrap}.ax-fw a:hover{border-color:#93C5FD;background:#1D3566}.ax-fw a b{margin-left:.25rem;color:#93C5FD}
+.ax section.ax-hero:not(.is-short){padding-top:clamp(1.8rem,3.4vw,3rem)}.ax-hero .ax-fw+.ax-cta{margin-top:1.4rem}
+.ax-s i{color:var(--m);font-style:normal;font-weight:500}.ax-t>summary small{display:block;margin-top:.15rem;color:#475569;font-size:.875rem;font-weight:600}

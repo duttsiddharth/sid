@@ -41,10 +41,11 @@
   find.addEventListener('reset', function () { setTimeout(change, 0); });
   find.addEventListener('focusin', function () { details().then(sift).catch(function () {}); }, { once: true });
 
-  /* links from other pages: ?q=words, ?area=access, ?group=it, ?tests=pam-01,jml-02, or #t-pam-01 */
+  /* links from other pages: ?q=words, ?area=access, ?framework=iso27001, ?group=it, ?tests=pam-01,jml-02, or #t-pam-01 */
   var ask = new URLSearchParams(location.search), area = document.getElementById('axArea');
   if (ask.get('q')) { document.getElementById('axQ').value = ask.get('q').slice(0, 80); details().then(sift).catch(function () {}); }
   if (ask.get('area') && [].some.call(area.options, function (o) { return o.value === ask.get('area'); })) area.value = ask.get('area');
+  if ([].some.call(document.getElementById('axFw').options, function (o) { return o.value === ask.get('framework'); })) document.getElementById('axFw').value = ask.get('framework');
   if (ask.get('group') === 'it') only = [].map.call(lib.querySelectorAll(':scope>details:not(#lib-ai-agents) .ax-t'), function (t) { return t.id.slice(2); });
   if (/^[a-z]+-\d+(,[a-z]+-\d+)*$/.test(ask.get('tests') || '')) only = ask.get('tests').split(',');
   sift();
