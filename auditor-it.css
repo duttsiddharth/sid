@@ -262,3 +262,4 @@ body:has(main.ax)>nav{top:0!important;background:#fff!important}
 /* the shared design system: same buttons, radii and heading weight as the rest of the site */
 .ax a.ax-btn,.ax button.ax-btn{min-height:46px;padding:.6rem 1.35rem;border-radius:8px;font-size:1rem;font-weight:600}
 .ax h2{font-weight:650;letter-spacing:-.024em}.ax h3{font-weight:600;letter-spacing:-.014em}
+.ax section{padding-block:clamp(3rem,4.4vw,4rem)}
