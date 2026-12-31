@@ -7,13 +7,19 @@
 
   /* mark the current section in the page menu */
   var nav = document.getElementById('axNav');
-  if (nav && 'IntersectionObserver' in window) {
-    var links = [].slice.call(nav.querySelectorAll('div div a[href^="#"]')), seen = {};
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
-      links.forEach(function (a) { if (seen[a.hash.slice(1)]) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-    }, { rootMargin: '-45% 0px -54% 0px' });
-    links.forEach(function (a) { var t = document.querySelector(a.hash); if (t) io.observe(t); });
+  if (nav) {
+    var row = nav.querySelector('[role=navigation]'), links = [].slice.call(row.querySelectorAll('a')), now = null, due = false;
+    var mark = function () {
+      due = false;
+      var here = null;
+      links.forEach(function (a) { var t = document.querySelector(a.hash); if (t && t.getBoundingClientRect().top <= innerHeight * 0.45) here = a; });
+      if (here === now) return;
+      if (now) now.removeAttribute('aria-current');
+      if (here) { here.setAttribute('aria-current', 'true'); row.scrollLeft = here.offsetLeft - row.offsetLeft - (row.clientWidth - here.offsetWidth) / 2; }
+      now = here;
+    };
+    addEventListener('scroll', function () { if (!due) { due = true; requestAnimationFrame(mark); } }, { passive: true });
+    mark();
   }
 
   var zoom = document.getElementById('axZoom');
