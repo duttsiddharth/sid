@@ -7,6 +7,38 @@
   "language": "en",
   "items": [
     {
+      "id": "https://www.sdadvisory.in/insights/ai-resilience-what-keeps-running-when-the-ai-fails.html",
+      "url": "https://www.sdadvisory.in/insights/ai-resilience-what-keeps-running-when-the-ai-fails.html",
+      "title": "What keeps running when the AI fails?",
+      "summary": "A backup model covers one kind of failure out of four. How to find the gap in your own services, and test it in a week.",
+      "content_text": "A backup model covers one kind of failure out of four. How to find the gap in your own services, and test it in a week.",
+      "date_published": "2026-12-31T09:00:00Z",
+      "tags": [
+        "AI Governance & Resilience"
+      ],
+      "authors": [
+        {
+          "name": "Siddharth Dutt"
+        }
+      ]
+    },
+    {
+      "id": "https://www.sdadvisory.in/insights/responsible-ai-in-it-operations.html",
+      "url": "https://www.sdadvisory.in/insights/responsible-ai-in-it-operations.html",
+      "title": "Responsible AI in IT operations: five controls that survive a night shift",
+      "summary": "Principles do not stop a bad change at 2am. Five controls that do, and the record each one leaves behind.",
+      "content_text": "Principles do not stop a bad change at 2am. Five controls that do, and the record each one leaves behind.",
+      "date_published": "2026-12-31T09:00:00Z",
+      "tags": [
+        "AI Governance & Resilience"
+      ],
+      "authors": [
+        {
+          "name": "Siddharth Dutt"
+        }
+      ]
+    },
+    {
       "id": "https://www.sdadvisory.in/insights/does-the-dpdp-act-apply-to-your-ai-tools.html",
       "url": "https://www.sdadvisory.in/insights/does-the-dpdp-act-apply-to-your-ai-tools.html",
       "title": "Does the DPDP Act Apply to Your AI Tools?",

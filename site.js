@@ -54,6 +54,12 @@
     wide.addEventListener('change', function () { drawer(false); items.forEach(shut); });
   })();
 
+  /* ---------------- AI Resilience by Design: choose AI on, degraded or off ---------------- */
+  arr(document.querySelectorAll('.fw')).forEach(function (f) {
+    var b = arr(f.querySelectorAll('button[data-set]'));
+    b.forEach(function (x) { x.addEventListener('click', function () { f.setAttribute('data-mode', x.getAttribute('data-set')); b.forEach(function (y) { y.setAttribute('aria-pressed', y === x ? 'true' : 'false'); }); }); });
+  });
+
   /* ---------------- Long text folds after its first paragraphs. Everything stays in the page. ---------------- */
   (function () {
     var phone = window.matchMedia('(max-width: 760px)').matches;
@@ -114,6 +120,58 @@
     var onScroll = function () { navEl.classList.toggle('is-scrolled', (window.pageYOffset || document.documentElement.scrollTop) > 12); };
     onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
   }
+
+  /* ---------------- Robot companion: turns 360 degrees beside the pointer, steps aside in menus and forms.
+     Mouse and trackpad only. Nothing downloads until the page has loaded and the mouse moves. ---------------- */
+  (function () {
+    var b = document.querySelector('.robot-btn'); if (!b || !window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var base = (document.querySelector('script[src*="site.js"]') || {}).src || location.href, saver = navigator.connection && navigator.connection.saveData;
+    var pref = null; try { pref = localStorage.getItem('sd-robot'); } catch (e) { /* storage blocked */ }
+    var off = pref ? pref === 'off' : !!(saver || window.matchMedia('(prefers-reduced-motion: reduce)').matches), made = false;
+    var root = document.documentElement, el = document.createElement('div'), ring = document.createElement('div'), ready = false; el.className = 'buddy'; ring.className = 'buddy-ring';
+    [el, ring].forEach(function (n) { n.setAttribute('aria-hidden', 'true'); });
+    function make() { if (made || off) return; made = true; var img = new Image(); img.onload = function () { ready = true; }; img.src = new URL('img/robot/companion.webp?v=3', base).href; document.body.appendChild(el); document.body.appendChild(ring); }
+    var kick = false, S = 76, x = 0, y = 0, vx = 0, vy = 0, mx = 0, my = 0, live = false, hide = false, happy = false, hop = 0, spin = 0, vs = 0, calm = 0, since = 0, dir = 1, rest = 0, last = 0, raf = 0, blink = 2, f = '', sc = 1;
+    function perch() { return { x: window.innerWidth - S - 22, y: window.innerHeight - S - 46 }; }
+    function tick(now) {
+      raf = 0; if (off) { el.classList.remove('is-on'); return; }
+      var dt = Math.max(0, Math.min(.04, (now - last) / 1000 || .016)); last = now; rest += dt; blink -= dt; if (blink < -.13) blink = 2 + Math.random() * 3; hop = Math.max(0, hop - dt * 2.4);
+      var home = rest > 1.3, p = home ? perch() : { x: mx + 26, y: my + 20 };
+      if (!home) { if (p.x + S > window.innerWidth - 4) p.x = mx - S - 22; if (p.y + S > window.innerHeight - 40) p.y = my - S - 14; }
+      var k = home ? 26 : 74, c = home ? 9.5 : 13; vx += ((p.x - x) * k - vx * c) * dt; vy += ((p.y - y) * k - vy * c) * dt; x += vx * dt; y += vy * dt;
+      var gx = (mx - (x + S / 2)) / 170, gy = (my - (y + S * .32)) / 170; if (!home) { gx += vx / 700; gy += vy / 900; }
+      var col = Math.round(Math.max(-1, Math.min(1, gx)) * 4) + 4, row = Math.round(Math.max(-1, Math.min(1, gy)) * 2) + 2;
+      if (happy) row = 5; else if (blink < 0) row = 6;
+      /* full 3D spin: speeds up with the pointer, always finishes facing forward */
+      var speed = Math.hypot(vx, vy); if (Math.abs(vx) > 60 && Math.abs(spin % 360) < 1) dir = vx < 0 ? -1 : 1;
+      if (speed > 330) { calm = 0; vs += (dir * Math.min(1100, 260 + speed * .8) - vs) * Math.min(1, dt * 6); }
+      else { calm += dt; since += dt; if (since > 5 && !happy && Math.abs(spin % 360) < 1) { since = 0; spin += dir * 2; } }
+      if (kick) { vs = dir * 1300; kick = false; since = 0; }
+      if (speed > 330 || Math.abs(vs) > 520) { if (speed <= 330) vs *= Math.exp(-dt * 2.2); spin += vs * dt; since = 0; }
+      else { var rem = ((spin % 360) + 360) % 360, left = dir > 0 ? (360 - rem) % 360 : -rem; if (Math.abs(left) > .5 && rem !== 0) { var sp = Math.max(240, Math.min(520, Math.abs(left) * 4)); var stp = sp * dt; spin = Math.abs(left) <= stp ? 0 : spin + (left > 0 ? stp : -stp); vs = dir * sp; } else { spin = 0; vs = 0; } }
+      var fr = Math.round((((spin % 360) + 360) % 360) / 10) % 36; if (fr) { row = 7 + Math.floor(fr / 9); col = fr % 9; }
+      var key = col + '/' + row; if (key !== f) { f = key; el.style.backgroundPosition = (col / 8 * 100) + '% ' + (row / 10 * 100) + '%'; }
+      var tilt = Math.max(-22, Math.min(22, vx * .028)), want = hide ? .2 : happy ? 1.14 : 1; sc += (want - sc) * Math.min(1, dt * 12);
+      var bob = Math.sin(now / 420) * 3 - Math.sin(Math.PI * hop) * 26;
+      el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (y + bob).toFixed(1) + 'px,0) rotate(' + tilt.toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+      el.classList.toggle('is-on', ready && live && !hide);
+      if (live && !document.hidden && !(rest > 12 && spin === 0)) raf = requestAnimationFrame(tick);
+    }
+    function wake() { if (document.readyState !== 'complete') return; make(); if (!raf && !off) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return; if (!live) { live = true; x = e.clientX + 40; y = e.clientY + 60; }
+      if (rest < 1.3 || Math.hypot(e.clientX - mx, e.clientY - my) > 2) rest = 0; mx = e.clientX; my = e.clientY;
+      var t = e.target && e.target.closest ? e.target : null;
+      hide = !!(t && t.closest('input,textarea,select,iframe,form,nav,.nav-shade,.page-nav,.tablist-wrap,.music-btn,.robot-btn')); happy = !!(t && !hide && t.closest('a,button,summary,[role=tab]'));
+      wake();
+    }, { passive: true });
+    window.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || off || hide || !made) return; hop = 1; kick = true; ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; ring.classList.remove('go'); void ring.offsetWidth; ring.classList.add('go'); }, { passive: true });
+    root.addEventListener('mouseleave', function () { live = false; el.classList.remove('is-on'); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && live) wake(); });
+    function face() { b.lastElementChild.textContent = off ? 'Show the robot' : 'Hide the robot'; }
+    b.hidden = false; face();
+    b.addEventListener('click', function () { off = !off; try { localStorage.setItem('sd-robot', off ? 'off' : 'on'); } catch (e) { /* storage blocked */ } face(); if (off) el.classList.remove('is-on'); else wake(); });
+  })();
 
   /* ---------------- Motion preferences: stop the hero's travelling signal for reduced-motion users ---------------- */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
