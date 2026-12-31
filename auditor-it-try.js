@@ -58,8 +58,9 @@
     if (c.op === 'not_blank') return !empty(a);
     if (c.op === 'is_yes') return a === true;
     if (c.op === 'is_no') return a === false;
-    if (empty(a)) return c.op === 'not_equals';
+    if (empty(a)) return c.op === 'not_equals' || c.op === 'not_in';
     b = c.parameter ? s.limits[c.parameter] : c.other_field ? r[c.other_field] : c.value;
+    if (c.op === 'in' || c.op === 'not_in') return (s.context[c.context].map(fold).indexOf(fold(a)) > -1) === (c.op === 'in');
     if (c.op === 'older_than_days') return s.asOf - a > b;
     if (empty(b)) return c.op === 'not_equals';
     if (c.op === 'equals') return fold(a) === fold(b);
@@ -75,7 +76,7 @@
     t.head.forEach(function (h, i) { by[norm(h)] = i; });
     spec.input.columns.forEach(function (c) { var i = s.columns && s.columns[c.name] ? t.head.indexOf(s.columns[c.name]) : by[c.name]; if (i === undefined || i < 0) missing.push(c); else at[c.name] = i; });
     if (missing.length) return { outcome: 'columns', missing: missing, head: t.head };
-    var opt = Object.assign({}, s, { asOf: dayOf(s.asOf, 'YYYY-MM-DD') }), key = spec.input.record_key, bad = [], nbad = 0, seen = new Set(), twice = 0, inScope = 0, fails = [], counts = {}, m = (spec.measures || []).map(function () { return [0, 0]; }), minor = {};
+    var opt = Object.assign({}, s, { context: spec.context, asOf: dayOf(s.asOf, 'YYYY-MM-DD') }), key = spec.input.record_key, bad = [], nbad = 0, seen = new Set(), twice = 0, inScope = 0, fails = [], counts = {}, m = (spec.measures || []).map(function () { return [0, 0]; }), minor = {};
     spec.rules.forEach(function (r) { counts[r.code] = 0; minor[r.code] = r.severity === 'Observation'; });
     t.rows.forEach(function (row) {
       var rec = {}, raw = {}, why = '';
@@ -84,6 +85,7 @@
         try { rec[c.name] = parse(v, c.type, s.format); if (v && c.values && c.values.map(fold).indexOf(fold(v)) < 0) throw 0; }
         catch (e) { why = why || 'Line ' + row.line + ': ' + t.head[at[c.name]] + ' is “' + v.slice(0, 40) + '”, which is ' + (c.values ? 'not one of: ' + c.values.join(', ') : 'not a valid ' + (c.type === 'yes_no' ? 'yes or no' : c.type)) + '.'; }
       });
+      Object.keys(spec.derive || {}).forEach(function (k) { rec[k] = raw[k] = spec.derive[k].map(function (f) { return raw[f]; }).join('.'); });
       if (!why && !raw[key]) why = 'Line ' + row.line + ': the ' + spec.input.record_label + ' has no reference.';
       if (why) { nbad++; if (bad.length < 5) bad.push(why); return; }
       if (seen.has(raw[key])) twice++; seen.add(raw[key]);
@@ -103,6 +105,7 @@
     return { outcome: o, reason: why, records: t.rows.length, population: inScope, exceptions: n, counts: counts, fails: fails, problems: bad, figures: m, head: t.head };
   }
   if (typeof module !== 'undefined') { module.exports = run; return; }
+  window.auditorItRun = run;
 
   /* ---- the page */
   var box = document.getElementById('try'); if (!box) return;
