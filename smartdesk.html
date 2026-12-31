@@ -655,7 +655,7 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
       <div class="stat-trend">From this simulation</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label tone-auto-resolve">Auto-resolved<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+      <div class="stat-label tone-auto-resolve">Simple requests<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
       <div class="stat-value" id="stat-auto">0</div>
       <div class="stat-trend" id="stat-auto-pct">0% of total</div>
     </div>
@@ -735,47 +735,45 @@ button.chapter-item.active{background:var(--blue-bg);font-weight:600}
         <div class="card-title">System architecture</div>
         <ol class="steps">
           <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><div><strong>1. Ticket intake</strong><p>Works with any ticketing tool that can be integrated, such as ServiceNow. Connected in a pilot.</p></div></li>
-          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></span><div><strong>2. AI analysis (Claude API)</strong><p>n8n sends the ticket to Claude with a strict JSON prompt. AI returns category, priority, route, the ticket wording it relied on and a draft response.</p></div></li>
-          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg></span><div><strong>3. Smart routing (n8n IF nodes)</strong><p>Auto-Resolve emails the user and closes the ticket. L1 goes to an agent with a summary. L2 goes to a senior engineer with a briefing. Escalate alerts the manager on Slack.</p></div></li>
-          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><strong>4. Auto notification</strong><p>The user receives an AI-drafted email with a fix or an ETA. The agent receives a pre-filled summary. The manager receives critical alerts on Slack.</p></div></li>
-          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><div><strong>5. Logging and dashboard</strong><p>Every ticket is added to Google Sheets with its AI details. The dashboard updates with category, priority and resolution stats.</p></div></li>
+          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></span><div><strong>2. AI analysis (Claude API)</strong><p>n8n hides common personal details, then sends the ticket to Claude. Claude returns a category, a priority, the ticket wording it relied on and a draft reply.</p></div></li>
+          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg></span><div><strong>3. Safety rules and routing (n8n)</strong><p>Fixed rules can raise the priority for signs of an outage, a security incident or data loss. They never lower it. The priority then sets the suggested route and target.</p></div></li>
+          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><strong>4. Suggestion and alert</strong><p>The analyst sees the suggestion and draft reply as a work note on the ticket. High and Critical tickets also alert the on-call team on Slack.</p></div></li>
+          <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><div><strong>5. A person decides</strong><p>The analyst accepts, changes or ignores the suggestion. SmartDesk does not assign, answer or close a ticket.</p></div></li>
         </ol>
       </div>
       <div class="card">
         <div class="card-title">Tools used</div>
         <div class="tools">
-          <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg></span><div><strong>n8n</strong><p>Workflow automation, free and self-hostable</p></div></div>
-          <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></span><div><strong>Claude API (Anthropic)</strong><p>AI triage, classification and response drafting</p></div></div>
-          <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><div><strong>Google Sheets</strong><p>Live ticket log and analytics dashboard</p></div></div>
-          <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><strong>Slack and Gmail</strong><p>Escalation alerts and auto-reply delivery</p></div></div>
+          <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg></span><div><strong>n8n</strong><p>Workflow automation that can be self-hosted</p></div></div>
+          <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></span><div><strong>Claude API (Anthropic)</strong><p>Suggests a category and priority, and drafts the reply</p></div></div>
+          <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><div><strong>ServiceNow</strong><p>Where the ticket starts and the suggestion is added</p></div></div>
+          <div><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><strong>Slack</strong><p>Alerts for High and Critical tickets</p></div></div>
         </div>
       </div>
       <div class="card">
-        <div class="card-title">AI prompt template (n8n node)</div>
-        <pre class="code">// System prompt sent to Claude API
-You are an IT support triage agent. Analyze the ticket and respond ONLY in this exact JSON:
-{
-  "category": "Network|Hardware|Software|Access|Email|Other",
-  "priority": "Critical|High|Medium|Low",
-  "route": "Auto-Resolve|L1|L2|Escalate",
-  "evidence": "words copied from the ticket",
-  "reasoning": "one sentence",
-  "auto_response": "user-facing reply",
-  "sla_hours": number
+        <div class="card-title">What Claude returns (example)</div>
+        <pre class="code">{
+  "category": "Network",
+  "priority": "High",
+  "certainty": "high",
+  "evidence": "client demo in 30 minutes",
+  "reasoning": "One person is blocked before a deadline.",
+  "draft_reply": "Thank you for reporting this..."
 }</pre>
       </div>
     </div>
 
     <div>
       <div class="card table-card">
-        <div class="card-title" style="padding-bottom:12px;margin:0">Routing logic</div>
+        <div class="card-title">Routing logic</div>
+        <p class="card-note" style="padding:0 20px">These are the starting values. Your categories, priorities, routes and targets are settings.</p>
         <table class="table">
-          <thead><tr><th>Route</th><th>Criteria</th><th>Action</th><th>SLA</th></tr></thead>
+          <thead><tr><th>Route</th><th>Criteria</th><th>What SmartDesk does</th><th>Target</th></tr></thead>
           <tbody>
-            <tr><td data-l="Route"><span class="badge badge-auto">Auto-Resolve</span></td><td data-l="Criteria">Low priority, known fix (password, VPN basic, printer)</td><td data-l="Action">AI sends fix email, ticket closed</td><td data-l="SLA" class="nowrap">Instant</td></tr>
-            <tr><td data-l="Route"><span class="badge badge-l1">L1 Support</span></td><td data-l="Criteria">Medium priority, common issues needing human touch</td><td data-l="Action">Assigned to agent with AI summary</td><td data-l="SLA" class="nowrap">4 hours</td></tr>
-            <tr><td data-l="Route"><span class="badge badge-l2">L2 Support</span></td><td data-l="Criteria">High priority, complex or recurring issues</td><td data-l="Action">Senior engineer and detailed briefing</td><td data-l="SLA" class="nowrap">2 hours</td></tr>
-            <tr><td data-l="Route"><span class="badge badge-escalated">Escalate</span></td><td data-l="Criteria">Critical: system down, data loss, many users affected</td><td data-l="Action">Manager Slack alert and war room</td><td data-l="SLA" class="nowrap">30 min</td></tr>
+            <tr><td data-l="Route"><span class="badge badge-l1">L1 Support</span></td><td data-l="Criteria">Low: a minor problem or routine request</td><td data-l="Action">Suggestion and draft reply for an analyst</td><td data-l="Target" class="nowrap">24 hours</td></tr>
+            <tr><td data-l="Route"><span class="badge badge-l1">L1 Support</span></td><td data-l="Criteria">Medium: work is slowed or partly blocked</td><td data-l="Action">Suggestion and draft reply for an analyst</td><td data-l="Target" class="nowrap">4 hours</td></tr>
+            <tr><td data-l="Route"><span class="badge badge-l2">L2 Support</span></td><td data-l="Criteria">High: a person or small group is blocked</td><td data-l="Action">Suggestion and a Slack alert</td><td data-l="Target" class="nowrap">2 hours</td></tr>
+            <tr><td data-l="Route"><span class="badge badge-escalated">Escalate</span></td><td data-l="Criteria">Critical: service down, security incident, data loss or many people affected</td><td data-l="Action">Suggestion and a Slack alert</td><td data-l="Target" class="nowrap">30 min</td></tr>
           </tbody>
         </table>
       </div>
@@ -786,7 +784,7 @@ You are an IT support triage agent. Analyze the ticket and respond ONLY in this 
           <thead><tr><th>Measure</th><th>Target</th></tr></thead>
           <tbody>
             <tr><td data-l="Measure">Engineer hours on triage</td><td data-l="Target">To be agreed</td></tr>
-            <tr><td data-l="Measure">Auto-resolution rate</td><td data-l="Target">To be agreed</td></tr>
+            <tr><td data-l="Measure">First contact resolution</td><td data-l="Target">To be agreed</td></tr>
             <tr><td data-l="Measure">Triage time per ticket</td><td data-l="Target">To be agreed</td></tr>
             <tr><td data-l="Measure">Misrouted tickets</td><td data-l="Target">To be agreed</td></tr>
             <tr><td data-l="Measure">Cost per ticket (AI API)</td><td data-l="Target">To be agreed</td></tr>
@@ -840,10 +838,14 @@ const SCENARIOS = [
 ];
 
 // ═══════════════════════════════════════════════
-// AI TRIAGE SIMULATION (mimics Claude API JSON output)
+// TRIAGE SIMULATION (preset rules, no AI)
 // ═══════════════════════════════════════════════
-function triageTicket(title, body, urgency) {
-  const text = (title + ' ' + body).toLowerCase();
+function triageTicket(title, body, urgency, chosenCategory = '') {
+  const fullText = (title + ' ' + body).toLowerCase().replace(/[‘’]/g, "'");
+  // “Not urgent” and “no deadline” must not count as urgent wording, so they are taken out first
+  const calmWords = /\b(?:not|isn't|nothing|no|without)(?: (?:at all|very|really|that|so|an?|any|is))* (?:urgent|urgency|critical|emergency|rush|hurry|deadline|outage|down)\b/g;
+  const calm = fullText.match(calmWords) || [];
+  const text = fullText.replace(calmWords, ' ');
   
   // Each rule returns the words it matched, so the page can show the real reason for a result.
   const found = re => [...new Set(text.match(new RegExp(`(?:${re.source})\\w*`, 'g')) || [])];
@@ -855,10 +857,12 @@ function triageTicket(title, body, urgency) {
     ['Hardware', /kernel panic|server (is |has )?(down|crash)/],
     ['Access', /password|login|access|permission|account|locked|auth|credential/],
     ['Hardware', /laptop|computer|hardware|printer|monitor|keyboard|mouse|battery|screen|\bram\b|\bdisk\b|\bssd\b/],
-    ['Software', /excel|\bword\b|software|\bapp\b|application|install|crash|error|slow|program|teams|zoom|outlook/],
+    ['Software', /excel|\bword\b|software|\bapp\b|application|install|crash|error|slow|program|teams|zoom|outlook|website|\bpage\b|payroll|system/],
     ['Email', /email|mail|outlook|inbox|smtp|calendar|meeting/]
   ];
-  const [category, categoryRule] = categoryRules.find(([, re]) => re.test(text)) || ['Other', null];
+  const [detected, categoryRule] = categoryRules.find(([, re]) => re.test(text)) || ['Other', null];
+  const chosen = ['Network', 'Hardware', 'Software', 'Access', 'Email', 'Other'].find(c => chosenCategory.startsWith(c));
+  const category = chosen || detected;
 
   // Priority scoring: every rule that matches adds its points
   const priorityRules = [
@@ -878,13 +882,25 @@ function triageTicket(title, body, urgency) {
   else if (priorityScore >= 4) priority = 'High';
   else if (priorityScore >= 2) priority = 'Medium';
 
+  // Safety rules: these can raise the priority, never lower it, whatever urgency was picked
+  const people = /\b\d{2,}\+? (?:\w+ )?(?:users|people|staff|employees|customers)|\beveryone|\beverybody|\bnobody|\bno one|\ball (?:\w+ )?(?:users|staff|customers|teams)|\b(?:whole|entire) (?:\w+ )?(?:company|office|team|department)|\bcustomers (?:get|are|can't|cannot)/;
+  const broken = /\bdown\b|outage|offline|unavailable|crashed|cannot|can't|can open|can work|timeout|timing out|not working/;
+  const safetyRules = [
+    ['Critical', 'files may be encrypted or disappearing', /ransomware|being encrypted|been encrypted|\.locked\b|(?:files|folders|data) .{0,50}(?:disappearing|vanishing|deleted|wiped)/],
+    ['High', 'possible security incident', /hacked|malware|phishing link|clicked a link|stolen|entered my password|typed my (?:\w+ )?password/]
+  ];
+  const levels = ['Critical', 'High', 'Medium', 'Low'];
+  const matched = safetyRules.filter(([, , re]) => re.test(text));
+  if (people.test(text) && broken.test(text)) matched.unshift(['Critical', 'many people cannot work', new RegExp(`${people.source}|${broken.source}`)]);
+  const raisedBy = matched.sort((a, b) => levels.indexOf(a[0]) - levels.indexOf(b[0]))[0];
+  const raised = raisedBy && levels.indexOf(raisedBy[0]) < levels.indexOf(priority);
+  if (raised) priority = raisedBy[0];
+
   // Route determination
-  let route = 'L1';
-  const autoKeywords = /password reset|password expired|simple reset|excel file|file format/;
-  const outageWords = /outage|production down|all users/;
-  if (priority === 'Critical' || outageWords.test(text)) route = 'Escalate';
-  else if (priority === 'High') route = 'L2';
-  else if (priority === 'Low' || autoKeywords.test(text)) route = 'Auto-Resolve';
+  const route = { Critical: 'Escalate', High: 'L2', Medium: 'L1', Low: 'L1' }[priority];
+  // A known simple fix still goes to an analyst, who can use the drafted reply
+  const simpleWords = /password reset|reset my password|password expired|password has expired|excel file|file format/;
+  const simple = ['Low', 'Medium'].includes(priority) && simpleWords.test(text);
 
   // SLA hours
   const sla = { 'Critical': 0.5, 'High': 2, 'Medium': 4, 'Low': 24 }[priority];
@@ -893,37 +909,32 @@ function triageTicket(title, body, urgency) {
   const priorityReasons = signals.map(([, label, re]) => `${label} (${quoted(found(re))})`);
   if (urgencyPoints) priorityReasons.push(`urgency set to ${urgency.split(' ')[0]}`);
   let priorityReason = priorityReasons.length ? priorityReasons.join('; ') : 'no urgent wording found';
+  if (calm.length) priorityReason += `. Wording such as ${quoted(calm)} does not count as urgent`;
   if (priorityReasons.length && priority === 'Low') priorityReason += ', which is not enough to raise it';
-  if (priorityScore >= 6 && !criticalAllowed) priorityReason += '. Not Critical, because nothing shows a wide outage';
+  if (raised) priorityReason = `raised by a safety rule: ${raisedBy[1]} (${quoted(found(raisedBy[2]))})`;
+  else if (priorityScore >= 6 && !criticalAllowed) priorityReason += '. Not Critical, because nothing shows a wide outage';
   let routeReason = `${priority} priority goes to ${route}`;
-  if (route === 'Escalate' && priority !== 'Critical') routeReason = `outage wording (${quoted(found(outageWords))}) always escalates`;
-  if (route === 'Auto-Resolve' && priority !== 'Low') routeReason = `known simple fix (${quoted(found(autoKeywords))})`;
+  if (simple) routeReason += `. Known simple fix (${quoted(found(simpleWords))}), so the drafted reply may be enough`;
   const reasons = [
-    ['Category', categoryRule ? `the ticket mentions ${quoted(found(categoryRule))}` : 'no category words found'],
+    ['Category', chosen ? 'you chose it in the form' : categoryRule ? `the ticket mentions ${quoted(found(categoryRule))}` : 'no category words found'],
     ['Priority', priorityReason],
     ['Route', routeReason]
   ];
 
-  // Auto response
-  const responseMap = {
-    'Auto-Resolve': {
-      'Access': `Hi there! I've received your ticket. Here's how to reset your password:\n\n1. Go to: accounts.company.com/reset\n2. Enter your employee email\n3. Check your phone for the OTP\n4. Set your new password\n\nDone! Your account will unlock within 2 minutes. If you still face issues, reply to this email.`,
-      'Software': `Hi there! For the file format error in Excel:\n\n1. Right-click the file → Open With → Excel\n2. Or try: File > Open > Browse, and change file type to "All Files"\n3. If it's a .xlsx from an older system, save it as .xls first\n\nIf it persists, we'll escalate.`,
-      'default': `Hi there! Thanks for reaching out. Our AI has reviewed your ticket and identified a known resolution. A step-by-step fix has been queued and will be emailed to you within 10 minutes. Ticket is auto-resolved pending your confirmation.`
-    },
-    'L1': `Hi there! Your ticket has been received and triaged. A support agent has been assigned and will contact you within 4 hours. Priority: ${priority}. We've shared a summary with the agent so you won't need to repeat yourself.`,
-    'L2': `Hi there! Your ticket has been flagged as ${priority} priority and escalated to our L2 engineering team. Expected response: within 2 hours. A senior engineer has been briefed on your issue and will contact you shortly.`,
-    'Escalate': `Hi there! Your ticket has been marked CRITICAL. The IT Manager and on-call engineer have been alerted via Slack. Response time: 30 minutes. A war room has been initiated. Please standby — you will be contacted immediately.`
+  // Draft reply: it never says that something was done and never promises a time
+  const thanks = `Hello,\n\nThank you for reporting this.`;
+  const drafts = {
+    Escalate: `${thanks} We understand that it is serious. An analyst will review your ticket first.\n\nIf you can, please tell us when it started and who else is affected.`,
+    L2: `${thanks} We understand that it is blocking your work. An analyst will review your ticket.\n\nPlease tell us about any error message you see and anything you have already tried.`,
+    L1: `${thanks} An analyst will review your ticket.\n\nPlease add any error message you see and when the problem started.`
   };
+  const security = matched.some(([, label]) => label !== 'many people cannot work');
+  let autoResponse = drafts[route];
+  if (security) autoResponse = `${thanks} It may be a security problem, so an analyst will review it first.\n\nPlease stop using the affected device or account for now, and do not delete anything. Never share your password with anyone, including us.`;
+  else if (simple && category === 'Access') autoResponse = `${thanks} You can reset your password from your company's usual password reset page.\n\nIf that does not work, reply to this message and an analyst will help you. Never share your password with anyone, including us.`;
+  else if (simple) autoResponse = `${thanks} Two things often help with a file format error:\n\n1. Ask your colleague to save the file again as .xlsx and resend it.\n2. In Excel, choose File, Open, Browse, then select the file and choose Open and Repair.\n\nIf neither works, reply to this message and an analyst will help you.`;
 
-  let autoResponse;
-  if (route === 'Auto-Resolve') {
-    autoResponse = responseMap['Auto-Resolve'][category] || responseMap['Auto-Resolve']['default'];
-  } else {
-    autoResponse = responseMap[route];
-  }
-
-  return { category, priority, route, sla, reasons, autoResponse };
+  return { category, priority, route, sla, simple, reasons, autoResponse };
 }
 
 // ═══════════════════════════════════════════════
@@ -956,7 +967,7 @@ async function submitTicket() {
   // Simulate API delay
   await sleep(2200);
 
-  const result = triageTicket(title, body, urgency);
+  const result = triageTicket(title, body, urgency, document.getElementById('ticketCategory').value);
   const ticketId = `TKT-${++ticketCounter}`;
   const now = new Date();
 
@@ -979,7 +990,7 @@ async function submitTicket() {
 
 const icon = name => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const catIcon = c => icon({ Network: 'network', Access: 'access', Hardware: 'hardware', Software: 'software', Email: 'mail' }[c] || 'ticket');
-const routeBadge = r => `<span class="badge ${{ 'Auto-Resolve': 'badge-auto', L1: 'badge-l1', L2: 'badge-l2' }[r] || 'badge-escalated'}">${r}</span>`;
+const routeBadge = r => `<span class="badge ${{ L1: 'badge-l1', L2: 'badge-l2' }[r] || 'badge-escalated'}">${r}</span>`;
 const priorityBadge = p => `<span class="badge badge-${p.toLowerCase()}">${p}</span>`;
 const slaText = h => h < 1 ? h * 60 + ' min' : h + ' hours';
 
@@ -999,10 +1010,9 @@ function factsHtml(r) {
 
 function renderAIResult(r, ticketId) {
   const nextStep = {
-    'Auto-Resolve': 'the fix would be emailed and the ticket closed.',
-    'L1': 'this would go to L1 support.',
-    'L2': 'this would go to a senior engineer.',
-    'Escalate': 'the manager would be alerted on Slack.'
+    'L1': 'this would be suggested for L1 support.',
+    'L2': 'this would be suggested for L2 support, with a Slack alert.',
+    'Escalate': 'the on-call team would be alerted on Slack.'
   }[r.route];
   const status = document.getElementById('aiStatus');
   status.textContent = 'Triage complete';
@@ -1014,7 +1024,7 @@ function renderAIResult(r, ticketId) {
     ${factsHtml(r)}
     <h3 class="sub">${icon('check')}Why this result</h3>
     ${reasonsHtml(r.reasons)}
-    <h3 class="sub reply">${icon('chat')}Reply drafted for the user</h3>
+    <h3 class="sub reply">${icon('chat')}Reply drafted for the user, not sent</h3>
     <div class="ai-response-box" tabindex="0" role="region" aria-label="Drafted reply">${esc(r.autoResponse).replace(/\n/g, '<br>')}</div>
     <div class="sd-next"><p><strong>Want this on your own tickets?</strong> Please send no real ticket data.</p><a class="btn btn-primary" href="contact.html?topic=pilot">Ask About a Pilot</a></div>
   `;
@@ -1090,12 +1100,12 @@ document.addEventListener('keydown', e => {
 // ═══════════════════════════════════════════════
 function updateDashboard() {
   const total = tickets.length;
-  const autoResolved = tickets.filter(t => t.route === 'Auto-Resolve').length;
+  const simpleRequests = tickets.filter(t => t.simple).length;
   const critical = tickets.filter(t => t.priority === 'Critical' || t.route === 'Escalate').length;
 
   document.getElementById('stat-total').textContent = total;
-  document.getElementById('stat-auto').textContent = autoResolved;
-  document.getElementById('stat-auto-pct').textContent = total ? Math.round(autoResolved / total * 100) + '% of total' : '0% of total';
+  document.getElementById('stat-auto').textContent = simpleRequests;
+  document.getElementById('stat-auto-pct').textContent = total ? Math.round(simpleRequests / total * 100) + '% of total' : '0% of total';
   document.getElementById('stat-avg-time').textContent = 'n/a';
   document.getElementById('stat-critical').textContent = critical;
 
@@ -1153,6 +1163,7 @@ function loadScenario(i) {
   document.getElementById('ticketBody').value = s.body;
   document.getElementById('ticketUrgency').value = s.urgency;
   document.getElementById('userDept').value = s.dept;
+  document.getElementById('ticketCategory').value = '';
   document.querySelectorAll('.sample').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
 }
 
@@ -1331,7 +1342,7 @@ loadScenario(1);
       box(x,y+7,4,ch-14,2,PILE[i][1]); icon('mail',x+24,y+ch/2,s?13:16,PILE[i][1]);
       txt(PILE[i][0],x+42,y+ch/2+1,s?13:14,INK,'left',500,cw-120); txt('Unsorted',x+cw-26,y+ch/2+1,12,DIM,'right'); ctx.restore();
     }
-    const st=[['50+','tickets a day',BLUE,ICE],['By hand','each ticket is sorted',HOTT,PEACH],['SLA breach','when a ticket is misrouted',REDT,ROSE],['Lost time','for engineers, every day',HOTT,PEACH]];
+    const st=[['Every ticket','needs reading first',BLUE,ICE],['By hand','each ticket is sorted',HOTT,PEACH],['SLA breach','when a ticket is misrouted',REDT,ROSE],['Lost time','for engineers, every day',HOTT,PEACH]];
     const sx=s?p:p+cw+28, sw=s?(W-p*2-10)/2:W-p-sx, sh=s?76:66, sy=s?top+n*(ch+gap)+14:116;
     st.forEach((m,i)=>show(reveal(t,0.3+i*0.12,0.12),()=>{
       const x=s?sx+(i%2)*(sw+10):sx, y=s?sy+(i>>1)*(sh+10):sy+i*(sh+10);
@@ -1386,9 +1397,9 @@ loadScenario(1);
 
   // ── SCENE 3: ROUTING ──
   function scene3(t){
-    clr(); title('Step 3: Smart routing','n8n sends each priority to the right place.');
+    clr(); title('Step 3: Smart routing','Each priority gets a suggested team and target.');
     const s=small(), p=pad();
-    const R=[['Low','Auto-resolve','Instant',TEALT,AQUA,'check',TEAL],['Medium','L1 support','4 hrs',BLUE,ICE,'person',BLUE],['High','L2 support','2 hrs',HOTT,PEACH,'people',HOT],['Critical','Escalate','30 min',REDT,ROSE,'alert',RED]];
+    const R=[['Low','L1 support','24 hrs',TEALT,AQUA,'person',TEAL],['Medium','L1 support','4 hrs',BLUE,ICE,'person',BLUE],['High','L2 support','2 hrs',HOTT,PEACH,'people',HOT],['Critical','Escalate','30 min',REDT,ROSE,'alert',RED]];
     const top=s?150:108, rh=s?56:60, g=s?10:12, rx=s?p+30:p+(W-p*2)*0.38, rw=W-p-rx, end=top+R.length*(rh+g)-g;
     const nx=s?p:p, nw=s?W-p*2:(W-p*2)*0.23, ny=s?78:(top+end)/2-60, nh=s?52:120, a0=reveal(t,0.02,0.12);
     [0,1,3,2].forEach(i=>{ const r=R[i];
@@ -1412,14 +1423,14 @@ loadScenario(1);
       if(s){ icon('nodes',nx+28,ny+nh/2,24,'#38BDF8'); txt('Which priority?',nx+54,ny+nh/2-9,15,'#fff','left',600); txt('TKT-1001 is High',nx+54,ny+nh/2+11,13,'#CBD5E1','left',400,nw-70); }
       else { icon('nodes',nx+nw/2,ny+34,32,'#38BDF8'); txt('Which priority?',nx+nw/2,ny+70,15.5,'#fff','center',600,nw-16); txt('TKT-1001 is High',nx+nw/2,ny+94,13,'#CBD5E1','center',400,nw-14); }
     });
-    show(reveal(t,0.72,0.12),()=>{ const y=s?end+22:end+27; icon('check',p+10,y,17,TEALT); txt('User notified and ticket logged to Google Sheets',p+28,y+1,14,TEALT,'left',500,W-p*2-30); });
+    show(reveal(t,0.72,0.12),()=>{ const y=s?end+22:end+27; icon('check',p+10,y,17,TEALT); txt('Added to the ticket as a suggestion. An analyst decides.',p+28,y+1,14,TEALT,'left',500,W-p*2-30); });
   }
 
   // ── SCENE 4: IMPACT ──
   function scene4(t){
     clr(); title('What we measure','Your figures before and after a pilot.');
     const s=small(), p=pad(), w=W-p*2;
-    const M=[['Triage time','Recorded','Compared'],['Auto-resolution rate','Recorded','Compared'],['Misrouted tickets','Recorded','Compared'],['Engineer hours on triage','Recorded','Compared']];
+    const M=[['Triage time','Recorded','Compared'],['First contact resolution','Recorded','Compared'],['Misrouted tickets','Recorded','Compared'],['Engineer hours on triage','Recorded','Compared']];
     const top=s?76:132, rh=s?72:54, g=s?8:9, bw=s?(w-24-26)/2:w*0.24, ax=s?p+w-12-bw:p+w-14-bw, bx=s?p+12:ax-bw-44;
     if(!s){ txt('Before',bx+bw/2,116,13.5,DIM,'center',500); txt('After',ax+bw/2,116,13.5,TEALT,'center',600); }
     M.forEach((m,i)=>show(reveal(t,0.04+i*0.13,0.12),()=>{
@@ -1536,8 +1547,8 @@ loadScenario(1);
     "The problem: IT teams spend time every day just sorting tickets. There had to be a smarter way.",
     "Step one — Ticket Intake. A ticket starts in your ticketing tool. In a pilot, n8n picks it up.",
     "Step two — AI Triage. Claude reads the ticket, detects urgency, classifies it, and returns a decision.",
-    "Step three — Smart Routing. n8n routes automatically. Low priority gets auto-resolved. Critical issues alert the manager on Slack.",
-    "The results: in a pilot, we measure triage time and auto-resolution before and after, against your target."
+    "Step three — Smart Routing. Each priority gets a suggested team and target. Critical issues alert the on-call team on Slack, and an analyst decides.",
+    "The results: in a pilot, we measure triage time and first contact resolution before and after, against your target."
   ];
 
   const SUBTITLES = ["Introduction","The Problem","Ticket Intake","AI Triage","Smart Routing","The Impact"];
