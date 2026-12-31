@@ -6,23 +6,7 @@
     <atom:link href="https://www.sdadvisory.in/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical insights on AI transformation, intelligent IT operations, AI + ITSM, AI resilience and enterprise AI architecture — from someone who has run enterprise IT service delivery.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0000</lastBuildDate>
-    <item>
-      <title>What keeps running when the AI fails?</title>
-      <link>https://www.sdadvisory.in/insights/ai-resilience-what-keeps-running-when-the-ai-fails.html</link>
-      <guid isPermaLink="true">https://www.sdadvisory.in/insights/ai-resilience-what-keeps-running-when-the-ai-fails.html</guid>
-      <category>AI Governance &amp; Resilience</category>
-      <pubDate>Thu, 31 Dec 2026 09:00:00 +0000</pubDate>
-      <description>A backup model covers one kind of failure out of four. How to find the gap in your own services, and test it in a week.</description>
-    </item>
-    <item>
-      <title>Responsible AI in IT operations: five controls that survive a night shift</title>
-      <link>https://www.sdadvisory.in/insights/responsible-ai-in-it-operations.html</link>
-      <guid isPermaLink="true">https://www.sdadvisory.in/insights/responsible-ai-in-it-operations.html</guid>
-      <category>AI Governance &amp; Resilience</category>
-      <pubDate>Thu, 31 Dec 2026 09:00:00 +0000</pubDate>
-      <description>Principles do not stop a bad change at 2am. Five controls that do, and the record each one leaves behind.</description>
-    </item>
+    <lastBuildDate>Sat, 26 Dec 2026 09:00:00 +0000</lastBuildDate>
     <item>
       <title>Does the DPDP Act Apply to Your AI Tools?</title>
       <link>https://www.sdadvisory.in/insights/does-the-dpdp-act-apply-to-your-ai-tools.html</link>
