@@ -134,7 +134,7 @@
         load(x.file).then(function (text) { var r = test(text, x.asOf, x.count); r.text = text; st.runs.push(r); st.round++; go(8); }).catch(function () { self.disabled = false; say.textContent = 'The file did not load. Please try again.'; });
       }));
       else {
-        var links = el('div', null, 'lab-two'), w = el('a', 'Request a Live Walkthrough', 'ax-btn'); w.href = '#demo'; w.setAttribute('data-cta', 'lab-walkthrough'); w.setAttribute('data-want', 'Live walkthrough');
+        var links = el('div', null, 'lab-two'), w = el('a', 'Request a Product Walkthrough', 'ax-btn'); w.href = '#demo'; w.setAttribute('data-cta', 'lab-walkthrough'); w.setAttribute('data-want', 'Product walkthrough');
         if (st.how.report) { var p = el('a', 'Open the workpaper', 'ax-btn is-line'); p.href = 'downloads/auditor-it-sample-' + st.how.report + '-workpaper.pdf'; p.setAttribute('data-cta', 'lab-workpaper'); add(links, w, p); } else add(links, w);
         add(body, add(el('p', null, 'lab-end'), el('b', st.how.end + ' '), document.createTextNode('The finding can now close, once a second person approves the retest.')), st.how.fresh ? el('p', 'In the sample workpaper this finding is still open, because no retest had been made when it was written.', 'lab-small') : null, links);
       }
