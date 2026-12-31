@@ -580,3 +580,17 @@ img.pn{display:inline-block;width:auto;height:1.076em;max-width:100%;margin:0;ve
 @media print{.buddy,.buddy-ring{display:none}}
 [hidden]:is(.music-btn,.robot-btn){display:none}
 /* end robot */
+
+/* Governed AI loop */
+.eco-clip{overflow:visible;border-radius:0;background:none}.am-eco .sg{fill:none;stroke:var(--white);stroke-width:4;stroke-linecap:round;stroke-dasharray:9 200;opacity:0}.am-eco .cg{fill:none;stroke:var(--cyan);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.eco-clip .clip-btn{right:0;bottom:0}
+@media screen{
+  .am-eco .fl.on{stroke-dasharray:7 6;animation:ecoFlow 1.5s linear infinite}@keyframes ecoFlow{to{stroke-dashoffset:-26}}
+  .am-eco .halo2{animation:ecoTurn 6s linear infinite}@keyframes ecoTurn{to{stroke-dashoffset:-90}}
+  .am-eco .sg{animation:ecoSig 6s linear infinite var(--d)}@keyframes ecoSig{0%{stroke-dashoffset:4;opacity:0}2%{opacity:1}20%{opacity:1}23%,100%{stroke-dashoffset:-96;opacity:0}}
+  .am-eco .nd{animation:ecoCard 6s ease-out infinite var(--d)}@keyframes ecoCard{0%,30%,100%{stroke:var(--line-dark)}5%,14%{stroke:var(--cyan)}}
+  .am-eco .cg{animation:ecoCore 6s ease-out infinite 1.9s}@keyframes ecoCore{0%{opacity:0;transform:scale(1)}4%{opacity:.9}26%,100%{opacity:0;transform:scale(1.36)}}
+  .am-eco .gd{animation:ecoGuard 6s ease-in-out infinite 1.9s}@keyframes ecoGuard{0%,30%,100%{stroke:color-mix(in srgb,var(--blue) 55%,var(--navy))}8%,18%{stroke:var(--cyan)}}
+}
+@media (max-width:760px){.eco-clip{margin-inline:-.6rem;padding-bottom:2.2rem}.am-eco text.b:has(+text.s){transform:translateY(8px)}}
+/* end governed */
