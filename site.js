@@ -126,15 +126,13 @@
     var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>', PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
     var apply = function (c) {
       var v = c.querySelector('video'), go = moving && c._seen;
-      c.classList.toggle('is-still', !go);
+      c.classList.toggle('is-still', !go); c.classList.toggle('is-on', !!go);
       if (v) { if (go) { var p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay refused: the still picture stays */ }); } else v.pause(); }
-      if (c._btn) { c._btn.innerHTML = moving ? PAUSE : PLAY; c._btn.setAttribute('aria-label', moving ? 'Pause animations' : 'Play animations'); }
+      if (c._btn) { c._btn.innerHTML = moving ? PAUSE : PLAY + '<span>Play</span>'; c._btn.classList.toggle('go', !moving); c._btn.setAttribute('aria-label', moving ? 'Pause animations' : 'Play animations'); }
     };
     clips.forEach(function (c) {
-      if (c.querySelector('video') || !reduce) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'clip-btn'; c.appendChild(b); c._btn = b;
         b.addEventListener('click', function () { moving = !moving; try { localStorage.setItem('sd-motion', moving ? 'on' : 'off'); } catch (e) { /* storage blocked */ } clips.forEach(apply); });
-      }
       c._seen = !('IntersectionObserver' in window); apply(c);
     });
     if ('IntersectionObserver' in window) {
