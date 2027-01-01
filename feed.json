@@ -7,6 +7,22 @@
   "language": "en",
   "items": [
     {
+      "id": "https://www.sdadvisory.in/insights/enterprise-mcp-security-governing-ai-tools-and-data-access.html",
+      "url": "https://www.sdadvisory.in/insights/enterprise-mcp-security-governing-ai-tools-and-data-access.html",
+      "title": "Enterprise MCP Security: Governing AI Tools, Access and Audit",
+      "summary": "A practical enterprise playbook for securing MCP deployments with approved registries, gateways, tool-level authorisation, supply-chain controls, monitoring and incident response.",
+      "content_text": "A practical enterprise playbook for securing MCP deployments with approved registries, gateways, tool-level authorisation, supply-chain controls, monitoring and incident response.",
+      "date_published": "2027-01-01T09:00:00Z",
+      "tags": [
+        "AI Governance & Resilience"
+      ],
+      "authors": [
+        {
+          "name": "Siddharth Dutt"
+        }
+      ]
+    },
+    {
       "id": "https://www.sdadvisory.in/insights/does-the-dpdp-act-apply-to-your-ai-tools.html",
       "url": "https://www.sdadvisory.in/insights/does-the-dpdp-act-apply-to-your-ai-tools.html",
       "title": "Does the DPDP Act Apply to Your AI Tools?",
