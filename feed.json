@@ -203,9 +203,10 @@
       "id": "https://www.sdadvisory.in/insights/rag-for-knowledge-base-automation.html",
       "url": "https://www.sdadvisory.in/insights/rag-for-knowledge-base-automation.html",
       "title": "RAG for Knowledge Base Automation",
-      "summary": "Retrieval-Augmented Generation can turn your ServiceNow knowledge base into an intelligent self-service engine. Here's the architecture I recommend for enterprise ITSM knowledge automation.",
-      "content_text": "Retrieval-Augmented Generation can turn your ServiceNow knowledge base into an intelligent self-service engine. Here's the architecture I recommend for enterprise ITSM knowledge automation.",
+      "summary": "A practical enterprise RAG architecture for ITSM: secure ingestion, permission-aware retrieval, grounded answers, evaluation, governance and measurable service outcomes.",
+      "content_text": "A practical enterprise RAG architecture for ITSM: secure ingestion, permission-aware retrieval, grounded answers, evaluation, governance and measurable service outcomes.",
       "date_published": "2026-01-01T09:00:00Z",
+      "date_modified": "2027-01-01T00:00:00Z",
       "tags": [
         "AI Architecture & Engineering"
       ],
