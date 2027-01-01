@@ -155,8 +155,8 @@
       "id": "https://www.sdadvisory.in/insights/prompt-engineering-for-itsm-teams.html",
       "url": "https://www.sdadvisory.in/insights/prompt-engineering-for-itsm-teams.html",
       "title": "Prompt Engineering for ITSM Teams",
-      "summary": "Most service desk teams are sitting on untapped potential. With the right prompt architecture, Claude or ChatGPT can triage tickets, generate incident summaries, draft RCA reports, and coach L1 agents — all without replacing your team.",
-      "content_text": "Most service desk teams are sitting on untapped potential. With the right prompt architecture, Claude or ChatGPT can triage tickets, generate incident summaries, draft RCA reports, and coach L1 agents — all without replacing your team.",
+      "summary": "Production prompt engineering for ITSM: structured outputs, context boundaries, evaluation, prompt-injection resistance, tool-use controls and human approval.",
+      "content_text": "Production prompt engineering for ITSM: structured outputs, context boundaries, evaluation, prompt-injection resistance, tool-use controls and human approval.",
       "date_published": "2026-05-01T09:00:00Z",
       "tags": [
         "AI + ITSM"
@@ -165,7 +165,8 @@
         {
           "name": "Siddharth Dutt"
         }
-      ]
+      ],
+      "date_modified": "2027-01-01T00:00:00Z"
     },
     {
       "id": "https://www.sdadvisory.in/insights/n8n-claude-the-itsm-power-combo.html",
