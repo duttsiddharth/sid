@@ -109,7 +109,7 @@
       <guid isPermaLink="true">https://www.sdadvisory.in/insights/rag-for-knowledge-base-automation.html</guid>
       <category>AI Architecture &amp; Engineering</category>
       <pubDate>Thu, 01 Jan 2026 09:00:00 +0000</pubDate>
-      <description>Retrieval-Augmented Generation can turn your ServiceNow knowledge base into an intelligent self-service engine. Here&#x27;s the architecture I recommend for enterprise ITSM knowledge automation.</description>
+      <description>A practical enterprise RAG architecture for ITSM: secure ingestion, permission-aware retrieval, grounded answers, evaluation, governance and measurable service outcomes.</description>
     </item>
     <item>
       <title>Observability vs. Monitoring — Why Your Splunk Dashboard Isn&#x27;t Enough</title>
