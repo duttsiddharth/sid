@@ -434,3 +434,92 @@ body:has(main.ax)>nav{top:0!important;background:#fff!important}
   .ax .ax-hero .ax-by img{margin:0}
   .ax .ax-hero h1{max-width:15ch}
 }
+
+
+/* Final hero refinement: keep the product mark separate from its descriptor. */
+@media (min-width:1081px){
+  .ax .ax-hero .ax-by{
+    display:flex;
+    width:fit-content;
+    max-width:100%;
+    align-items:center;
+    justify-content:flex-start;
+    gap:1rem;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    letter-spacing:normal;
+    text-align:left;
+  }
+  .ax .ax-hero .ax-by::before{display:none}
+  .ax .ax-hero .ax-by img{
+    display:block;
+    flex:0 0 250px;
+    width:250px;
+    height:60px;
+    margin:0;
+    padding:12px 14px;
+    box-sizing:border-box;
+    border:1px solid rgba(169,199,255,.28);
+    border-radius:999px;
+    background:rgba(169,199,255,.08);
+    object-fit:contain;
+  }
+  .ax .ax-hero .ax-by span{
+    display:block;
+    flex:0 1 15rem;
+    max-width:15rem;
+    margin:0;
+    padding:0;
+    color:#A9C7FF;
+    font-size:1rem;
+    font-weight:650;
+    line-height:1.35;
+    text-align:left;
+  }
+}
+@media (max-width:1080px){
+  .ax .ax-hero .ax-by{
+    display:flex;
+    width:fit-content;
+    max-width:100%;
+    align-items:center;
+    justify-content:flex-start;
+    gap:.9rem;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    text-align:left;
+  }
+  .ax .ax-hero .ax-by::before{display:none}
+  .ax .ax-hero .ax-by img{
+    flex:0 0 auto;
+    width:min(250px,48vw);
+    height:56px;
+    margin:0;
+    padding:11px 13px;
+    box-sizing:border-box;
+    border:1px solid rgba(169,199,255,.28);
+    border-radius:999px;
+    background:rgba(169,199,255,.08);
+    object-fit:contain;
+  }
+  .ax .ax-hero .ax-by span{
+    display:block;
+    max-width:18rem;
+    margin:0;
+    padding:0;
+    color:#A9C7FF;
+    font-size:1rem;
+    font-weight:650;
+    line-height:1.35;
+    text-align:left;
+  }
+}
+@media (max-width:560px){
+  .ax .ax-hero .ax-by{align-items:flex-start;flex-wrap:wrap;gap:.65rem}
+  .ax .ax-hero .ax-by img{width:min(250px,72vw);height:52px}
+  .ax .ax-hero .ax-by span{flex-basis:100%;max-width:24rem}
+}
