@@ -50,6 +50,7 @@
     }
   },
   "datePublished": "2025-07",
+  "dateModified": "2027-01-01",
   "articleSection": "Enterprise Automation",
   "image": "https://www.sdadvisory.in/img/og/api-integrations-in-servicenow-a-security-first-checklist.jpg",
   "mainEntityOfPage": "https://www.sdadvisory.in/insights/api-integrations-in-servicenow-a-security-first-checklist.html",
@@ -130,7 +131,7 @@
       <h3>4. Rollback plan</h3>
       <p>Can this integration be disabled instantly without breaking the underlying ServiceNow workflow it touches? Integrations that become silently load-bearing — where disabling them breaks something unrelated — are a sign the architecture wasn't cleanly separated to begin with.</p>
 
-      <div class="callout">
+      <h3>5. API access policies and rate limits</h3>\n      <p>Use ServiceNow API access policies to constrain inbound access by authentication profile and applicable role, group or network criteria. Configure inbound REST rate limits for users, roles or resources. CORS is relevant to browser-based clients but is not an authentication or authorisation control.</p>\n\n      <h3>6. Resilience, logging and secrets</h3>\n      <p>Store credentials in an approved vault, rotate them and never write tokens or unnecessary personal data to logs. Use bounded retries with backoff, respect rate limits, set timeouts, and prevent duplicate writes through idempotency or reconciliation where appropriate. Log the integration identity, endpoint, correlation ID, response class and outcome.</p>\n\n      <h3>7. Change control and containment</h3>\n      <p>Test negative ACL cases, expired credentials, malformed payloads, throttling, duplicate delivery and partial failures. Keep a named owner, dependency map, rollback plan and tested way to revoke credentials or disable the integration safely.</p>\n\n      <div class="callout">
         <strong>Key Takeaway</strong>
         <p>Every API integration deserves the same security review as a new application, even though ServiceNow makes it easy to skip that step. The platform's governance strength is not automatically inherited by what you build on top of it.</p>
       </div>
