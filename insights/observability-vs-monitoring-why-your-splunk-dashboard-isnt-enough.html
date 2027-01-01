@@ -50,6 +50,7 @@
     }
   },
   "datePublished": "2025-12",
+  "dateModified": "2027-01-01",
   "articleSection": "AIOps & Observability",
   "image": "https://www.sdadvisory.in/img/og/observability-vs-monitoring-why-your-splunk-dashboard-isnt-enough.jpg",
   "mainEntityOfPage": "https://www.sdadvisory.in/insights/observability-vs-monitoring-why-your-splunk-dashboard-isnt-enough.html",
@@ -124,7 +125,7 @@
 
       <blockquote>"A dashboard full of green checkmarks tells you nothing about the failure mode you haven't seen yet."</blockquote>
 
-      <h2 id="where-this-bit-us-and-how-we-fixed-it">Where this bit us — and how we fixed it</h2>
+      <p>Modern observability correlates metrics, logs and distributed traces, with profiling where useful. OpenTelemetry provides vendor-neutral APIs, SDKs, collectors and semantic conventions. Propagate trace context across HTTP, messaging and asynchronous boundaries, attach stable service, environment and deployment attributes, and link logs to trace and span IDs. Manage metric cardinality, sampling, retention and sensitive-data redaction deliberately.</p>\n\n      <h2 id="where-this-bit-us-and-how-we-fixed-it">Where this bit us — and how we fixed it</h2>
       <p>On one enterprise managed services account, we had textbook monitoring: clean dashboards, sensible thresholds, solid alerting. And we still missed a slow-burning degradation that didn't trip any single threshold but was visible the moment we correlated trace data across three services. Once we instrumented proper distributed tracing alongside the existing Splunk metrics and logs, mean-time-to-detect on that class of issue dropped sharply.</p>
 
       <div class="stat-row">
