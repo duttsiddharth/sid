@@ -6,7 +6,7 @@
     <atom:link href="https://www.sdadvisory.in/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical insights on AI transformation, intelligent IT operations, AI + ITSM, AI resilience and enterprise AI architecture — from someone who has run enterprise IT service delivery.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0000</lastBuildDate>
     <item>
       <title>Does the DPDP Act Apply to Your AI Tools?</title>
       <link>https://www.sdadvisory.in/insights/does-the-dpdp-act-apply-to-your-ai-tools.html</link>
@@ -54,6 +54,14 @@
       <category>Agentic AI</category>
       <pubDate>Wed, 01 Jul 2026 09:00:00 +0000</pubDate>
       <description>A practical guide to deploying enterprise agents safely: identity, least-privilege access, tool governance, runtime monitoring, human approvals and measurable IT operations outcomes.</description>
+    </item>
+    <item>
+      <title>Enterprise MCP Security: Governing AI Tools, Access and Audit</title>
+      <link>https://www.sdadvisory.in/insights/enterprise-mcp-security-governing-ai-tools-and-data-access.html</link>
+      <guid isPermaLink="true">https://www.sdadvisory.in/insights/enterprise-mcp-security-governing-ai-tools-and-data-access.html</guid>
+      <category>AI Governance &amp; Resilience</category>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0000</pubDate>
+      <description>A practical enterprise playbook for securing MCP deployments with approved registries, gateways, tool-level authorisation, supply-chain controls, monitoring and incident response.</description>
     </item>
     <item>
       <title>Digital Twins &amp; Spatial Computing for Enterprise IT</title>
