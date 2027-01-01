@@ -370,3 +370,67 @@ body:has(main.ax)>nav{top:0!important;background:#fff!important}
   .ax .ax-case,.ax .ax-lib>details{transition:none}
   .ax .ax-case:hover,.ax .ax-lib>details:hover{transform:none}
 }
+
+
+/* 2027-01-01 targeted hero alignment correction.
+   Restore the intended two-column hero; keep all other sections unchanged. */
+@media (min-width:1081px){
+  .ax .ax-hero-in{
+    grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+    align-items:start;
+  }
+  .ax .ax-hero-in>.ax-hero{
+    min-width:0;
+  }
+  .ax .ax-hero h1{
+    max-width:none;
+    margin:1.2rem 0 0;
+    font-size:clamp(2.45rem,4.1vw,3.65rem);
+    line-height:1.05;
+    text-align:left;
+  }
+  .ax .ax-hero .ax-sub{
+    margin:1.3rem 0 0;
+    max-width:32em;
+    text-align:left;
+  }
+  .ax .ax-hero .ax-stage{
+    align-self:start;
+    margin:0;
+    min-width:0;
+  }
+  .ax .ax-hero .ax-tabs{
+    margin:0 0 .9rem;
+  }
+  .ax .ax-hero .ax-by{
+    display:inline-flex;
+    align-items:center;
+    gap:1rem;
+    max-width:100%;
+    padding:.55rem 1rem;
+  }
+  .ax .ax-hero .ax-by img{
+    flex:0 0 250px;
+    width:250px;
+    height:36px;
+    margin:0;
+  }
+  .ax .ax-hero .ax-by span{
+    display:block;
+    max-width:15rem;
+    line-height:1.35;
+    text-align:left;
+  }
+}
+@media (max-width:1080px){
+  .ax .ax-hero-in{grid-template-columns:minmax(0,1fr);align-items:start}
+  .ax .ax-hero h1{max-width:18ch;margin:1.2rem 0 0;text-align:left}
+  .ax .ax-hero .ax-stage{margin:2rem 0 0}
+  .ax .ax-hero .ax-by{max-width:100%;flex-wrap:wrap}
+  .ax .ax-hero .ax-by span{max-width:22rem}
+}
+@media (max-width:640px){
+  .ax .ax-hero .ax-by{gap:.45rem .7rem}
+  .ax .ax-hero .ax-by img{margin:0}
+  .ax .ax-hero h1{max-width:15ch}
+}
