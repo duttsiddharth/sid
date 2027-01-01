@@ -90,9 +90,10 @@
       "id": "https://www.sdadvisory.in/insights/agentic-ai-from-copilots-to-autonomous-it-operations.html",
       "url": "https://www.sdadvisory.in/insights/agentic-ai-from-copilots-to-autonomous-it-operations.html",
       "title": "Agentic AI: From Copilots to Autonomous IT Operations",
-      "summary": "2026 is the year AI stopped suggesting and started doing. Agentic AI systems now plan, execute, and verify multi-step IT operations tasks — but autonomy without guardrails is an outage waiting to happen. Here's where agents genuinely help, and where humans must stay in the loop.",
-      "content_text": "2026 is the year AI stopped suggesting and started doing. Agentic AI systems now plan, execute, and verify multi-step IT operations tasks — but autonomy without guardrails is an outage waiting to happen. Here's where agents genuinely help, and where humans must stay in the loop.",
+      "summary": "A practical guide to deploying enterprise agents safely: identity, least-privilege access, tool governance, runtime monitoring, human approvals and measurable IT operations outcomes.",
+      "content_text": "A practical guide to deploying enterprise agents safely: identity, least-privilege access, tool governance, runtime monitoring, human approvals and measurable IT operations outcomes.",
       "date_published": "2026-07-01T09:00:00Z",
+      "date_modified": "2027-01-01T00:00:00Z",
       "tags": [
         "Agentic AI"
       ],
