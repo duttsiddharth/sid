@@ -24,7 +24,9 @@
       else if (c === '\n') { close(); line++; if (out.length > MAX + 1) throw new Error('The file has more than ' + say(MAX) + ' records.'); }
       else if (c !== '\r') cell += c;
     }
+    if (quoted) throw new Error('The CSV file has an opening quote without a matching closing quote.');
     if (cell || row.length) close();
+    if (out.length > MAX + 1) throw new Error('The file has more than ' + say(MAX) + ' records.');
     if (!out.length) throw new Error('The file is empty or has no heading row.');
     var head = out.shift().cells;
     if (new Set(head.map(norm)).size !== head.length) throw new Error('Two columns have the same heading, so values cannot be assigned reliably.');
@@ -58,11 +60,18 @@
     if (c.op === 'not_blank') return !empty(a);
     if (c.op === 'is_yes') return a === true;
     if (c.op === 'is_no') return a === false;
-    if (empty(a)) return c.op === 'not_equals' || c.op === 'not_in';
+    /* Missing operands are not evidence of inequality or non-membership. */
+    if (empty(a)) return false;
     b = c.parameter ? s.limits[c.parameter] : c.other_field ? r[c.other_field] : c.value;
-    if (c.op === 'in' || c.op === 'not_in') return (s.context[c.context].map(fold).indexOf(fold(a)) > -1) === (c.op === 'in');
-    if (c.op === 'older_than_days') return s.asOf - a > b;
-    if (empty(b)) return c.op === 'not_equals';
+    if (c.op === 'in' || c.op === 'not_in') {
+      if (!s.context || !Array.isArray(s.context[c.context])) throw new Error('unknown rule context ' + c.context);
+      return (s.context[c.context].map(fold).indexOf(fold(a)) > -1) === (c.op === 'in');
+    }
+    if (c.op === 'older_than_days') {
+      if (b === undefined || b === null || !Number.isFinite(Number(b))) throw new Error('missing or invalid rule parameter ' + c.parameter);
+      return s.asOf - a > b;
+    }
+    if (empty(b)) return false;
     if (c.op === 'equals') return fold(a) === fold(b);
     if (c.op === 'not_equals') return fold(a) !== fold(b);
     if (c.op === 'less_than') return a < b;
@@ -100,7 +109,8 @@
     else if (nbad) { o = 'Inconclusive'; why = say(nbad) + ' records could not be read, so the result cannot be relied on.'; }
     else if (!inScope) { o = 'Inconclusive'; why = 'The file contains no ' + label + ', so nothing was tested.'; }
     else if (s.count != null && s.count !== t.rows.length) { o = 'Inconclusive'; why = 'The file has ' + say(t.rows.length) + ' records but the source system showed ' + say(s.count) + '. Records may be missing.'; }
-    else if (s.count == null || twice) { o = 'Warning'; why = 'Nothing failed in ' + say(inScope) + ' ' + label + ', but ' + (s.count == null ? 'nobody has confirmed how many records the source system holds. Some may be missing.' : say(twice) + ' records appear more than once.'); }
+    else if (twice) { o = 'Inconclusive'; why = say(twice) + ' duplicate record references were found. The population cannot be treated as unique, so a clean result cannot be confirmed.'; }
+    else if (s.count == null) { o = 'Warning'; why = 'Nothing failed in ' + say(inScope) + ' ' + label + ', but nobody has confirmed how many records the source system holds. Some may be missing.'; }
     else { o = 'Pass'; why = 'Nothing failed in ' + say(inScope) + ' ' + label + ', and the record count agrees with the source system.'; }
     return { outcome: o, reason: why, records: t.rows.length, population: inScope, exceptions: n, counts: counts, fails: fails, problems: bad, figures: m, head: t.head };
   }
