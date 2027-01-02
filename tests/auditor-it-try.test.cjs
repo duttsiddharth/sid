@@ -107,7 +107,7 @@ test('rejects duplicate rule codes', () => {
 
 test('all shipped executable audit specifications validate and execute against a minimal fixture', () => {
   const specs = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'auditor-it-try.json'), 'utf8'));
-  assert.deepEqual(Object.keys(specs).sort(), ['HUM-01', 'JML-01', 'PAM-01', 'SLA-01']);
+  assert.deepEqual(Object.keys(specs).sort(), ['HUM-01', 'JML-01', 'JML-02', 'PAM-01', 'SLA-01']);
   for (const [id, entry] of Object.entries(specs)) {
     const columns = entry.spec.input.columns;
     const header = columns.map(c => c.name).join(',');
