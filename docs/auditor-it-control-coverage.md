@@ -4,9 +4,9 @@
 
 ## Executive finding
 
-The human-readable catalogue contains **47 controls**. The browser execution specification contains **3 controls**: PAM-01, SLA-01 and HUM-01. Therefore, **3/47 (6.4%)** of catalogue controls currently have executable specifications, while **44/47 (93.6%)** are catalogue-only and are not run by the current browser audit engine.
+The human-readable catalogue The human-readable catalogue contains **47 controls**. The browser execution specification now contains **4 controls**: PAM-01, SLA-01, HUM-01 and JML-01. Therefore, **4/47 (8.5%)** of catalogue controls have executable specifications, while **43/47 (91.5%)** remain catalogue-only and are not run by the current browser audit engine.
 
-This is a coverage inventory, not evidence that the three executable controls have been independently validated against production systems. The engine's regression tests exercise parser and specification safety; the existing fixture test verifies that each of the three shipped specifications can execute against a minimal synthetic input.
+This is a coverage inventory, not evidence that the three executable controls have been independently validated against production systems. The engine's regression tests exercise parser and specification safety. Each shipped specification is checked against a minimal synthetic input; JML-01 also has control-specific positive and negative acceptance tests for its five rules.
 
 ## Executable controls
 
@@ -15,14 +15,14 @@ This is a coverage inventory, not evidence that the three executable controls ha
 | PAM-01 | pam-01 | Executable | Privileged account review |
 | SLA-01 | sla-01 | Executable | Service level reporting |
 | HUM-01 | hum-01 | Executable | Human approval of AI actions |
+| JML-01 | jml-01 | Executable | Joiner and mover access provisioning |
 
 ## Catalogue-only controls
 
-The following 44 controls are documented in `auditor-it-tests.json` but do not have corresponding executable specifications in `auditor-it-try.json`:
+The following 43 controls are documented in `auditor-it-tests.json` but do not have corresponding executable specifications in `auditor-it-try.json`:
 
 | Control | Control | Status |
 |---|---|---|
-| JML-01 | Catalogue specification only | Not executable |
 | JML-02 | Catalogue specification only | Not executable |
 | REV-01 | Catalogue specification only | Not executable |
 | SOD-01 | Catalogue specification only | Not executable |
@@ -69,7 +69,7 @@ The following 44 controls are documented in `auditor-it-tests.json` but do not h
 
 ## Recommended implementation sequence
 
-1. **Identity and access lifecycle:** JML-01, JML-02, REV-01, SOD-01, VEN-01, LPR-01.
+1. **Identity and access lifecycle:** JML-01 is now executable. Next: JML-02, REV-01, SOD-01, VEN-01 and LPR-01.
 2. **Change and release governance:** CHG-01 through CHG-04, CAB-01, STD-01, CMD-01.
 3. **IT service operations:** INC-01, PRB-01, BCK-01, DRT-01, MAJ-01, REQ-01, KNO-01, REP-01, RCA-01, PRI-01.
 4. **Infrastructure and security:** VUL-01, PAT-01, CFG-01, LOG-01.
@@ -82,4 +82,4 @@ Before implementing each control, confirm source-system fields, population defin
 - No production connectors or live-system evidence were exercised in this inventory.
 - No claim is made that the catalogue's 47 controls are independently aligned to a particular audit framework.
 - Control coverage is measured by exact control ID correspondence between the two JSON files.
-- The current demo's three executable controls are a small subset; the remaining 44 require specification and implementation work.
+- The current demo's four executable controls are a small subset; the remaining 43 require specification and implementation work.
