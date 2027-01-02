@@ -79,6 +79,61 @@
     throw new Error('unknown rule ' + c.op);
   }
 
+  function validateSpec(spec) {
+    function invalid(message) { throw new Error('Invalid audit specification: ' + message + '.'); }
+    if (!spec || !spec.input || !Array.isArray(spec.input.columns) || !spec.input.columns.length) invalid('input.columns must be a non-empty array');
+    var columns = Object.create(null), parameters = Object.create(null), rules = Object.create(null);
+    spec.input.columns.forEach(function (c) {
+      if (!c || typeof c.name !== 'string' || !/^[a-z][a-z0-9_]*$/i.test(c.name)) invalid('every column needs a valid name');
+      if (columns[c.name]) invalid('duplicate column ' + c.name);
+      if (['text', 'number', 'date', 'yes_no'].indexOf(c.type) < 0) invalid('unsupported type for column ' + c.name);
+      if (c.values && (!Array.isArray(c.values) || c.values.some(function (v) { return typeof v !== 'string'; }))) invalid('values for ' + c.name + ' must be strings');
+      columns[c.name] = true;
+    });
+    if (!columns[spec.input.record_key]) invalid('record_key must name a declared column');
+    (spec.parameters || []).forEach(function (p) {
+      if (!p || typeof p.name !== 'string' || parameters[p.name]) invalid('parameter names must be present and unique');
+      if (![p.default, p.minimum, p.maximum].every(Number.isFinite) || p.minimum > p.maximum || p.default < p.minimum || p.default > p.maximum) invalid('invalid bounds or default for parameter ' + p.name);
+      parameters[p.name] = true;
+    });
+    function condition(c, path) {
+      if (!c || typeof c !== 'object' || Array.isArray(c)) invalid(path + ' must be a condition object');
+      var groups = ['all', 'any', 'none'].filter(function (k) { return Object.prototype.hasOwnProperty.call(c, k); });
+      if (groups.length) {
+        if (groups.length !== 1 || !Array.isArray(c[groups[0]]) || !c[groups[0]].length) invalid(path + ' must contain one non-empty all/any/none group');
+        c[groups[0]].forEach(function (x, i) { condition(x, path + '.' + groups[0] + '[' + i + ']'); });
+        return;
+      }
+      if (typeof c.field !== 'string' || !columns[c.field]) invalid(path + ' references unknown field ' + c.field);
+      var simple = ['blank', 'not_blank', 'is_yes', 'is_no'];
+      var compare = ['equals', 'not_equals', 'less_than', 'greater_than'];
+      if (simple.indexOf(c.op) > -1) return;
+      if (compare.indexOf(c.op) < 0 && ['older_than_days', 'in', 'not_in'].indexOf(c.op) < 0) invalid(path + ' uses unknown operator ' + c.op);
+      var sources = ['value', 'other_field', 'parameter'].filter(function (k) { return Object.prototype.hasOwnProperty.call(c, k); });
+      if (c.op === 'in' || c.op === 'not_in') {
+        if (typeof c.context !== 'string' || !spec.context || !Array.isArray(spec.context[c.context])) invalid(path + ' references an unknown context ' + c.context);
+        return;
+      }
+      if (sources.length !== 1) invalid(path + ' must have exactly one comparison value, other_field or parameter');
+      if (c.other_field && !columns[c.other_field]) invalid(path + ' references unknown field ' + c.other_field);
+      if (c.parameter && !parameters[c.parameter]) invalid(path + ' references unknown parameter ' + c.parameter);
+      if (c.op === 'older_than_days' && !c.parameter) invalid(path + ' older_than_days requires a parameter');
+    }
+    if (spec.population && spec.population.where) condition(spec.population.where, 'population.where');
+    if (!Array.isArray(spec.rules)) invalid('rules must be an array');
+    spec.rules.forEach(function (r, i) {
+      if (!r || typeof r.code !== 'string' || rules[r.code]) invalid('rule codes must be present and unique');
+      if (['Critical', 'High', 'Medium', 'Low', 'Observation'].indexOf(r.severity) < 0) invalid('unsupported severity for rule ' + r.code);
+      rules[r.code] = true;
+      condition(r.when, 'rules[' + i + '].when');
+    });
+    (spec.measures || []).forEach(function (m, i) {
+      if (!m || !m.where) invalid('measures[' + i + '] needs a where condition');
+      condition(m.where, 'measures[' + i + '].where');
+      if (m.of) condition(m.of, 'measures[' + i + '].of');
+    });
+  }
+
   /* s: {asOf, limits, format, count, columns: {expected: heading in the file}} */
   function run(spec, text, s) {
     var t = table(text), by = {}, at = {}, missing = [];
