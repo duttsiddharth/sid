@@ -1190,5 +1190,178 @@
         }
       ]
     }
+  },
+  "SOD-01": {
+    "ask": "Do user permissions create conflicts between incompatible duties?",
+    "file": "segregation_of_duties_export.csv",
+    "asOf": "2026-11-30",
+    "count": 0,
+    "spec": {
+      "name": "Segregation of duties conflicts",
+      "input": {
+        "record_key": "user_id",
+        "record_label": "user access profile",
+        "columns": [
+          {
+            "name": "user_id",
+            "type": "text",
+            "description": "Unique user identifier"
+          },
+          {
+            "name": "system",
+            "type": "text",
+            "description": "System or application"
+          },
+          {
+            "name": "create_supplier",
+            "type": "yes_no",
+            "description": "Can create supplier records"
+          },
+          {
+            "name": "create_payment",
+            "type": "yes_no",
+            "description": "Can create payment transactions"
+          },
+          {
+            "name": "approve_payment",
+            "type": "yes_no",
+            "description": "Can approve payment transactions"
+          },
+          {
+            "name": "develop_code",
+            "type": "yes_no",
+            "description": "Can develop or modify application code"
+          },
+          {
+            "name": "deploy_code",
+            "type": "yes_no",
+            "description": "Can deploy application code to a controlled environment"
+          },
+          {
+            "name": "exception_approved_by",
+            "type": "text",
+            "description": "Independent approver of a documented SoD exception"
+          },
+          {
+            "name": "exception_expires_on",
+            "type": "date",
+            "description": "Expiry date of the approved SoD exception"
+          }
+        ]
+      },
+      "population": {
+        "label": "user access profiles"
+      },
+      "rules": [
+        {
+          "code": "S1",
+          "title": "User can create and approve payments without an approved exception",
+          "severity": "Critical",
+          "when": {
+            "all": [
+              {
+                "field": "create_payment",
+                "op": "is_yes"
+              },
+              {
+                "field": "approve_payment",
+                "op": "is_yes"
+              },
+              {
+                "field": "exception_approved_by",
+                "op": "blank"
+              }
+            ]
+          }
+        },
+        {
+          "code": "S2",
+          "title": "User can create suppliers and approve payments without an approved exception",
+          "severity": "High",
+          "when": {
+            "all": [
+              {
+                "field": "create_supplier",
+                "op": "is_yes"
+              },
+              {
+                "field": "approve_payment",
+                "op": "is_yes"
+              },
+              {
+                "field": "exception_approved_by",
+                "op": "blank"
+              }
+            ]
+          }
+        },
+        {
+          "code": "S3",
+          "title": "User can develop and deploy code without an approved exception",
+          "severity": "High",
+          "when": {
+            "all": [
+              {
+                "field": "develop_code",
+                "op": "is_yes"
+              },
+              {
+                "field": "deploy_code",
+                "op": "is_yes"
+              },
+              {
+                "field": "exception_approved_by",
+                "op": "blank"
+              }
+            ]
+          }
+        },
+        {
+          "code": "S4",
+          "title": "User approved their own segregation-of-duties exception",
+          "severity": "High",
+          "when": {
+            "all": [
+              {
+                "field": "exception_approved_by",
+                "op": "not_blank"
+              },
+              {
+                "field": "user_id",
+                "op": "equals",
+                "other_field": "exception_approved_by"
+              }
+            ]
+          }
+        },
+        {
+          "code": "S5",
+          "title": "Approved segregation-of-duties exception has expired",
+          "severity": "Medium",
+          "when": {
+            "all": [
+              {
+                "field": "exception_approved_by",
+                "op": "not_blank"
+              },
+              {
+                "field": "exception_expires_on",
+                "op": "older_than_days",
+                "parameter": "exception_grace_days"
+              }
+            ]
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "exception_grace_days",
+          "label": "Days after exception expiry before it is flagged",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 30
+        }
+      ]
+    }
   }
 }
