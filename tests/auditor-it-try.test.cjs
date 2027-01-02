@@ -233,7 +233,7 @@ test('JML-02 detects a disabled account without a deactivation date', () => {
 });
 
 test('JML-02 does not flag an enabled account within the three-day grace period', () => {
-  const r = runJml2({ left_on: '2026-11-29', account_status: 'enabled', disabled_on: '' });
+  const r = runJml2({ left_on: '2026-12-30', account_status: 'enabled', disabled_on: '' });
   assert.equal(r.outcome, 'Pass');
   assert.equal(r.counts.L1, 0);
 });
@@ -281,7 +281,7 @@ test('REV-01 detects a removal decision not actioned within five days', () => {
 });
 
 test('REV-01 accepts removal exactly five calendar days after the review', () => {
-  const r = runRev1({ decision: 'remove', reviewed_on: '2026-11-25', removed_on: '2026-11-30' });
+  const r = runRev1({ decision: 'remove', reviewed_on: '2026-12-26', removed_on: '2026-12-31' });
   assert.equal(r.outcome, 'Pass');
   assert.equal(r.counts.A3, 0);
 });
