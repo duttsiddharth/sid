@@ -136,6 +136,7 @@
 
   /* s: {asOf, limits, format, count, columns: {expected: heading in the file}} */
   function run(spec, text, s) {
+    validateSpec(spec);
     var t = table(text), by = {}, at = {}, missing = [];
     t.head.forEach(function (h, i) { by[norm(h)] = i; });
     spec.input.columns.forEach(function (c) { var i = s.columns && s.columns[c.name] ? t.head.indexOf(s.columns[c.name]) : by[c.name]; if (i === undefined || i < 0) missing.push(c); else at[c.name] = i; });
