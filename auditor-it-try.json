@@ -1,1 +1,829 @@
-{"PAM-01":{"ask":"Who holds admin rights, and should they?","file":"identity_export_november.csv","asOf":"2026-11-30","count":486,"spec":{"name":"Privileged account review","input":{"record_key":"account_id","record_label":"account","columns":[{"name":"account_id","type":"text","description":"Unique account name"},{"name":"owner","type":"text","description":"Person responsible for the account"},{"name":"system","type":"text","description":"System the account belongs to"},{"name":"privileged","type":"yes_no","description":"Has administrative rights"},{"name":"account_status","type":"text","description":"Enabled or disabled","values":["enabled","disabled"]},{"name":"employment_status","type":"text","description":"Active or terminated, from HR","values":["active","terminated"]},{"name":"mfa_enabled","type":"yes_no","description":"Multi-factor authentication is on"},{"name":"created_on","type":"date","description":"Date the account was created"},{"name":"last_sign_in","type":"date","description":"Blank if never used"},{"name":"approved_by","type":"text","description":"Who approved the privileged access"},{"name":"last_reviewed_on","type":"date","description":"Date of the last access review"}]},"population":{"label":"Enabled privileged accounts","where":{"all":[{"field":"privileged","op":"is_yes"},{"field":"account_status","op":"equals","value":"enabled"}]}},"rules":[{"code":"R1","title":"Privileged account belongs to a leaver","severity":"Critical","when":{"field":"employment_status","op":"equals","value":"terminated"}},{"code":"R2","title":"No recorded approval","severity":"High","when":{"field":"approved_by","op":"blank"}},{"code":"R3","title":"Owner approved their own access","severity":"High","when":{"field":"approved_by","op":"equals","other_field":"owner"}},{"code":"R4","title":"Multi-factor authentication is off","severity":"High","when":{"none":[{"field":"mfa_enabled","op":"is_yes"}]}},{"code":"R5","title":"Dormant privileged account","severity":"Medium","when":{"any":[{"field":"last_sign_in","op":"older_than_days","parameter":"max_idle_days"},{"all":[{"field":"last_sign_in","op":"blank"},{"field":"created_on","op":"older_than_days","parameter":"max_idle_days"}]}]}},{"code":"R6","title":"Access review overdue","severity":"Medium","when":{"any":[{"field":"last_reviewed_on","op":"older_than_days","parameter":"review_days"},{"all":[{"field":"last_reviewed_on","op":"blank"},{"field":"created_on","op":"older_than_days","parameter":"review_days"}]}]}}],"parameters":[{"name":"max_idle_days","label":"Days without sign-in before an account counts as dormant","default":90,"minimum":1,"maximum":730},{"name":"review_days","label":"Longest allowed gap between access reviews, in days","default":92,"minimum":1,"maximum":730}]}},"SLA-01":{"ask":"When the report says “on time”, was it?","file":"service_levels.csv","asOf":"2026-11-30","count":900,"spec":{"name":"Service level reporting","input":{"record_key":"ticket_id","record_label":"ticket","columns":[{"name":"ticket_id","type":"text","description":"Unique ticket number"},{"name":"target_minutes","type":"number","description":"Time allowed, in minutes"},{"name":"taken_minutes","type":"number","description":"Time taken, in minutes, without pauses"},{"name":"reported_as","type":"text","description":"What the report says: met or missed","values":["met","missed"]},{"name":"paused_minutes","type":"number","description":"Minutes the clock was stopped, for example while waiting for the user"},{"name":"pause_reason","type":"text","description":"Why it was stopped"},{"name":"missed_reason","type":"text","description":"Why the target was missed"}]},"population":{"label":"Tickets"},"rules":[{"code":"Y1","title":"Reported as met, but it was missed","severity":"Critical","when":{"all":[{"field":"reported_as","op":"equals","value":"met"},{"field":"taken_minutes","op":"greater_than","other_field":"target_minutes"}]}},{"code":"Y2","title":"Clock stopped without a reason","severity":"High","when":{"all":[{"field":"paused_minutes","op":"greater_than","value":0},{"field":"pause_reason","op":"blank"}]}},{"code":"Y3","title":"Missed without a reason","severity":"Medium","when":{"all":[{"field":"reported_as","op":"equals","value":"missed"},{"field":"missed_reason","op":"blank"}]}},{"code":"Y4","title":"No target set","severity":"Medium","when":{"field":"target_minutes","op":"blank"}},{"code":"Y5","title":"Reported as missed, but it was met","severity":"Low","when":{"all":[{"field":"reported_as","op":"equals","value":"missed"},{"field":"taken_minutes","op":"not_blank"},{"none":[{"field":"taken_minutes","op":"greater_than","other_field":"target_minutes"}]},{"field":"target_minutes","op":"not_blank"}]}},{"code":"Y6","title":"Paused for longer than the target","severity":"Observation","when":{"all":[{"field":"pause_reason","op":"not_blank"},{"field":"paused_minutes","op":"greater_than","other_field":"target_minutes"}]}}],"measures":[{"label":"On time, as reported","where":{"field":"reported_as","op":"equals","value":"met"}},{"label":"On time, recalculated from the tickets","where":{"all":[{"field":"target_minutes","op":"not_blank"},{"field":"taken_minutes","op":"not_blank"},{"none":[{"field":"taken_minutes","op":"greater_than","other_field":"target_minutes"}]}]}}]}},"HUM-01":{"ask":"Did a person really decide, or just press yes?","file":"ai_approvals.csv","asOf":"2026-11-30","count":860,"spec":{"name":"Human approval of AI actions","input":{"record_key":"action_id","record_label":"action","columns":[{"name":"action_id","type":"text","description":"Unique action reference"},{"name":"system","type":"text","description":"AI system it belongs to"},{"name":"agent_id","type":"text","description":"AI agent that asked"},{"name":"action","type":"text","description":"What it wanted to do"},{"name":"approver","type":"text","description":"Person who decided"},{"name":"decision","type":"text","description":"Approved, rejected or expired","values":["approved","rejected","expired"]},{"name":"seconds_to_decide","type":"number","description":"Seconds between opening the request and deciding"},{"name":"action_done","type":"yes_no","description":"The action was carried out"},{"name":"reason","type":"text","description":"Reason given by the person"}]},"population":{"label":"Sensitive actions asked for by AI"},"rules":[{"code":"HY1","title":"Done without a yes","severity":"Critical","when":{"all":[{"field":"action_done","op":"is_yes"},{"none":[{"field":"decision","op":"equals","value":"approved"}]}]}},{"code":"HY2","title":"The AI approved itself","severity":"Critical","when":{"field":"approver","op":"equals","other_field":"agent_id"}},{"code":"HY3","title":"No named person","severity":"High","when":{"all":[{"field":"decision","op":"equals","value":"approved"},{"field":"approver","op":"blank"}]}},{"code":"HY4","title":"Decided too quickly to have read it","severity":"Medium","when":{"all":[{"field":"approver","op":"not_blank"},{"field":"seconds_to_decide","op":"less_than","parameter":"minimum_seconds"}]}},{"code":"HY5","title":"Rejected with no reason","severity":"Low","when":{"all":[{"field":"decision","op":"equals","value":"rejected"},{"field":"reason","op":"blank"}]}}],"parameters":[{"name":"minimum_seconds","label":"Fewest seconds a real decision takes","default":5,"minimum":1,"maximum":600}],"measures":[{"label":"Sensitive actions done with a person's yes","where":{"all":[{"field":"decision","op":"equals","value":"approved"},{"field":"approver","op":"not_blank"},{"field":"approver","op":"not_equals","other_field":"agent_id"}]},"of":{"field":"action_done","op":"is_yes"}},{"label":"Decisions that took long enough to read","where":{"none":[{"field":"seconds_to_decide","op":"less_than","parameter":"minimum_seconds"}]},"of":{"all":[{"field":"approver","op":"not_blank"},{"field":"seconds_to_decide","op":"not_blank"}]}}]}}}
+{
+  "PAM-01": {
+    "ask": "Who holds admin rights, and should they?",
+    "file": "identity_export_november.csv",
+    "asOf": "2026-11-30",
+    "count": 486,
+    "spec": {
+      "name": "Privileged account review",
+      "input": {
+        "record_key": "account_id",
+        "record_label": "account",
+        "columns": [
+          {
+            "name": "account_id",
+            "type": "text",
+            "description": "Unique account name"
+          },
+          {
+            "name": "owner",
+            "type": "text",
+            "description": "Person responsible for the account"
+          },
+          {
+            "name": "system",
+            "type": "text",
+            "description": "System the account belongs to"
+          },
+          {
+            "name": "privileged",
+            "type": "yes_no",
+            "description": "Has administrative rights"
+          },
+          {
+            "name": "account_status",
+            "type": "text",
+            "description": "Enabled or disabled",
+            "values": [
+              "enabled",
+              "disabled"
+            ]
+          },
+          {
+            "name": "employment_status",
+            "type": "text",
+            "description": "Active or terminated, from HR",
+            "values": [
+              "active",
+              "terminated"
+            ]
+          },
+          {
+            "name": "mfa_enabled",
+            "type": "yes_no",
+            "description": "Multi-factor authentication is on"
+          },
+          {
+            "name": "created_on",
+            "type": "date",
+            "description": "Date the account was created"
+          },
+          {
+            "name": "last_sign_in",
+            "type": "date",
+            "description": "Blank if never used"
+          },
+          {
+            "name": "approved_by",
+            "type": "text",
+            "description": "Who approved the privileged access"
+          },
+          {
+            "name": "last_reviewed_on",
+            "type": "date",
+            "description": "Date of the last access review"
+          }
+        ]
+      },
+      "population": {
+        "label": "Enabled privileged accounts",
+        "where": {
+          "all": [
+            {
+              "field": "privileged",
+              "op": "is_yes"
+            },
+            {
+              "field": "account_status",
+              "op": "equals",
+              "value": "enabled"
+            }
+          ]
+        }
+      },
+      "rules": [
+        {
+          "code": "R1",
+          "title": "Privileged account belongs to a leaver",
+          "severity": "Critical",
+          "when": {
+            "field": "employment_status",
+            "op": "equals",
+            "value": "terminated"
+          }
+        },
+        {
+          "code": "R2",
+          "title": "No recorded approval",
+          "severity": "High",
+          "when": {
+            "field": "approved_by",
+            "op": "blank"
+          }
+        },
+        {
+          "code": "R3",
+          "title": "Owner approved their own access",
+          "severity": "High",
+          "when": {
+            "field": "approved_by",
+            "op": "equals",
+            "other_field": "owner"
+          }
+        },
+        {
+          "code": "R4",
+          "title": "Multi-factor authentication is off",
+          "severity": "High",
+          "when": {
+            "none": [
+              {
+                "field": "mfa_enabled",
+                "op": "is_yes"
+              }
+            ]
+          }
+        },
+        {
+          "code": "R5",
+          "title": "Dormant privileged account",
+          "severity": "Medium",
+          "when": {
+            "any": [
+              {
+                "field": "last_sign_in",
+                "op": "older_than_days",
+                "parameter": "max_idle_days"
+              },
+              {
+                "all": [
+                  {
+                    "field": "last_sign_in",
+                    "op": "blank"
+                  },
+                  {
+                    "field": "created_on",
+                    "op": "older_than_days",
+                    "parameter": "max_idle_days"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "code": "R6",
+          "title": "Access review overdue",
+          "severity": "Medium",
+          "when": {
+            "any": [
+              {
+                "field": "last_reviewed_on",
+                "op": "older_than_days",
+                "parameter": "review_days"
+              },
+              {
+                "all": [
+                  {
+                    "field": "last_reviewed_on",
+                    "op": "blank"
+                  },
+                  {
+                    "field": "created_on",
+                    "op": "older_than_days",
+                    "parameter": "review_days"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "max_idle_days",
+          "label": "Days without sign-in before an account counts as dormant",
+          "default": 90,
+          "minimum": 1,
+          "maximum": 730
+        },
+        {
+          "name": "review_days",
+          "label": "Longest allowed gap between access reviews, in days",
+          "default": 92,
+          "minimum": 1,
+          "maximum": 730
+        }
+      ]
+    }
+  },
+  "SLA-01": {
+    "ask": "When the report says “on time”, was it?",
+    "file": "service_levels.csv",
+    "asOf": "2026-11-30",
+    "count": 900,
+    "spec": {
+      "name": "Service level reporting",
+      "input": {
+        "record_key": "ticket_id",
+        "record_label": "ticket",
+        "columns": [
+          {
+            "name": "ticket_id",
+            "type": "text",
+            "description": "Unique ticket number"
+          },
+          {
+            "name": "target_minutes",
+            "type": "number",
+            "description": "Time allowed, in minutes"
+          },
+          {
+            "name": "taken_minutes",
+            "type": "number",
+            "description": "Time taken, in minutes, without pauses"
+          },
+          {
+            "name": "reported_as",
+            "type": "text",
+            "description": "What the report says: met or missed",
+            "values": [
+              "met",
+              "missed"
+            ]
+          },
+          {
+            "name": "paused_minutes",
+            "type": "number",
+            "description": "Minutes the clock was stopped, for example while waiting for the user"
+          },
+          {
+            "name": "pause_reason",
+            "type": "text",
+            "description": "Why it was stopped"
+          },
+          {
+            "name": "missed_reason",
+            "type": "text",
+            "description": "Why the target was missed"
+          }
+        ]
+      },
+      "population": {
+        "label": "Tickets"
+      },
+      "rules": [
+        {
+          "code": "Y1",
+          "title": "Reported as met, but it was missed",
+          "severity": "Critical",
+          "when": {
+            "all": [
+              {
+                "field": "reported_as",
+                "op": "equals",
+                "value": "met"
+              },
+              {
+                "field": "taken_minutes",
+                "op": "greater_than",
+                "other_field": "target_minutes"
+              }
+            ]
+          }
+        },
+        {
+          "code": "Y2",
+          "title": "Clock stopped without a reason",
+          "severity": "High",
+          "when": {
+            "all": [
+              {
+                "field": "paused_minutes",
+                "op": "greater_than",
+                "value": 0
+              },
+              {
+                "field": "pause_reason",
+                "op": "blank"
+              }
+            ]
+          }
+        },
+        {
+          "code": "Y3",
+          "title": "Missed without a reason",
+          "severity": "Medium",
+          "when": {
+            "all": [
+              {
+                "field": "reported_as",
+                "op": "equals",
+                "value": "missed"
+              },
+              {
+                "field": "missed_reason",
+                "op": "blank"
+              }
+            ]
+          }
+        },
+        {
+          "code": "Y4",
+          "title": "No target set",
+          "severity": "Medium",
+          "when": {
+            "field": "target_minutes",
+            "op": "blank"
+          }
+        },
+        {
+          "code": "Y5",
+          "title": "Reported as missed, but it was met",
+          "severity": "Low",
+          "when": {
+            "all": [
+              {
+                "field": "reported_as",
+                "op": "equals",
+                "value": "missed"
+              },
+              {
+                "field": "taken_minutes",
+                "op": "not_blank"
+              },
+              {
+                "none": [
+                  {
+                    "field": "taken_minutes",
+                    "op": "greater_than",
+                    "other_field": "target_minutes"
+                  }
+                ]
+              },
+              {
+                "field": "target_minutes",
+                "op": "not_blank"
+              }
+            ]
+          }
+        },
+        {
+          "code": "Y6",
+          "title": "Paused for longer than the target",
+          "severity": "Observation",
+          "when": {
+            "all": [
+              {
+                "field": "pause_reason",
+                "op": "not_blank"
+              },
+              {
+                "field": "paused_minutes",
+                "op": "greater_than",
+                "other_field": "target_minutes"
+              }
+            ]
+          }
+        }
+      ],
+      "measures": [
+        {
+          "label": "On time, as reported",
+          "where": {
+            "field": "reported_as",
+            "op": "equals",
+            "value": "met"
+          }
+        },
+        {
+          "label": "On time, recalculated from the tickets",
+          "where": {
+            "all": [
+              {
+                "field": "target_minutes",
+                "op": "not_blank"
+              },
+              {
+                "field": "taken_minutes",
+                "op": "not_blank"
+              },
+              {
+                "none": [
+                  {
+                    "field": "taken_minutes",
+                    "op": "greater_than",
+                    "other_field": "target_minutes"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "HUM-01": {
+    "ask": "Did a person really decide, or just press yes?",
+    "file": "ai_approvals.csv",
+    "asOf": "2026-11-30",
+    "count": 860,
+    "spec": {
+      "name": "Human approval of AI actions",
+      "input": {
+        "record_key": "action_id",
+        "record_label": "action",
+        "columns": [
+          {
+            "name": "action_id",
+            "type": "text",
+            "description": "Unique action reference"
+          },
+          {
+            "name": "system",
+            "type": "text",
+            "description": "AI system it belongs to"
+          },
+          {
+            "name": "agent_id",
+            "type": "text",
+            "description": "AI agent that asked"
+          },
+          {
+            "name": "action",
+            "type": "text",
+            "description": "What it wanted to do"
+          },
+          {
+            "name": "approver",
+            "type": "text",
+            "description": "Person who decided"
+          },
+          {
+            "name": "decision",
+            "type": "text",
+            "description": "Approved, rejected or expired",
+            "values": [
+              "approved",
+              "rejected",
+              "expired"
+            ]
+          },
+          {
+            "name": "seconds_to_decide",
+            "type": "number",
+            "description": "Seconds between opening the request and deciding"
+          },
+          {
+            "name": "action_done",
+            "type": "yes_no",
+            "description": "The action was carried out"
+          },
+          {
+            "name": "reason",
+            "type": "text",
+            "description": "Reason given by the person"
+          }
+        ]
+      },
+      "population": {
+        "label": "Sensitive actions asked for by AI"
+      },
+      "rules": [
+        {
+          "code": "HY1",
+          "title": "Done without a yes",
+          "severity": "Critical",
+          "when": {
+            "all": [
+              {
+                "field": "action_done",
+                "op": "is_yes"
+              },
+              {
+                "none": [
+                  {
+                    "field": "decision",
+                    "op": "equals",
+                    "value": "approved"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "code": "HY2",
+          "title": "The AI approved itself",
+          "severity": "Critical",
+          "when": {
+            "field": "approver",
+            "op": "equals",
+            "other_field": "agent_id"
+          }
+        },
+        {
+          "code": "HY3",
+          "title": "No named person",
+          "severity": "High",
+          "when": {
+            "all": [
+              {
+                "field": "decision",
+                "op": "equals",
+                "value": "approved"
+              },
+              {
+                "field": "approver",
+                "op": "blank"
+              }
+            ]
+          }
+        },
+        {
+          "code": "HY4",
+          "title": "Decided too quickly to have read it",
+          "severity": "Medium",
+          "when": {
+            "all": [
+              {
+                "field": "approver",
+                "op": "not_blank"
+              },
+              {
+                "field": "seconds_to_decide",
+                "op": "less_than",
+                "parameter": "minimum_seconds"
+              }
+            ]
+          }
+        },
+        {
+          "code": "HY5",
+          "title": "Rejected with no reason",
+          "severity": "Low",
+          "when": {
+            "all": [
+              {
+                "field": "decision",
+                "op": "equals",
+                "value": "rejected"
+              },
+              {
+                "field": "reason",
+                "op": "blank"
+              }
+            ]
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "minimum_seconds",
+          "label": "Fewest seconds a real decision takes",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 600
+        }
+      ],
+      "measures": [
+        {
+          "label": "Sensitive actions done with a person's yes",
+          "where": {
+            "all": [
+              {
+                "field": "decision",
+                "op": "equals",
+                "value": "approved"
+              },
+              {
+                "field": "approver",
+                "op": "not_blank"
+              },
+              {
+                "field": "approver",
+                "op": "not_equals",
+                "other_field": "agent_id"
+              }
+            ]
+          },
+          "of": {
+            "field": "action_done",
+            "op": "is_yes"
+          }
+        },
+        {
+          "label": "Decisions that took long enough to read",
+          "where": {
+            "none": [
+              {
+                "field": "seconds_to_decide",
+                "op": "less_than",
+                "parameter": "minimum_seconds"
+              }
+            ]
+          },
+          "of": {
+            "all": [
+              {
+                "field": "approver",
+                "op": "not_blank"
+              },
+              {
+                "field": "seconds_to_decide",
+                "op": "not_blank"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "JML-01": {
+    "ask": "Was access requested, approved and granted correctly?",
+    "file": "joiner_mover_access.csv",
+    "asOf": "2026-11-30",
+    "count": 0,
+    "spec": {
+      "name": "Joiner and mover access provisioning",
+      "input": {
+        "record_key": "request_id",
+        "record_label": "granted access request",
+        "columns": [
+          {
+            "name": "request_id",
+            "type": "text",
+            "description": "Unique access request reference"
+          },
+          {
+            "name": "user",
+            "type": "text",
+            "description": "Person receiving access"
+          },
+          {
+            "name": "system",
+            "type": "text",
+            "description": "System or application"
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "description": "Request status",
+            "values": [
+              "pending",
+              "granted",
+              "rejected"
+            ]
+          },
+          {
+            "name": "role_requested",
+            "type": "text",
+            "description": "Role requested"
+          },
+          {
+            "name": "role_granted",
+            "type": "text",
+            "description": "Role actually granted"
+          },
+          {
+            "name": "approver",
+            "type": "text",
+            "description": "Person who approved the request"
+          },
+          {
+            "name": "approved_on",
+            "type": "date",
+            "description": "Date approval was recorded"
+          },
+          {
+            "name": "granted_by",
+            "type": "text",
+            "description": "Person who provisioned the access"
+          },
+          {
+            "name": "granted_on",
+            "type": "date",
+            "description": "Date access was provisioned"
+          }
+        ]
+      },
+      "population": {
+        "label": "granted access requests",
+        "where": {
+          "field": "status",
+          "op": "equals",
+          "value": "granted"
+        }
+      },
+      "rules": [
+        {
+          "code": "J1",
+          "title": "Granted without recorded approval",
+          "severity": "High",
+          "when": {
+            "any": [
+              {
+                "field": "approver",
+                "op": "blank"
+              },
+              {
+                "field": "approved_on",
+                "op": "blank"
+              }
+            ]
+          }
+        },
+        {
+          "code": "J2",
+          "title": "User approved their own access",
+          "severity": "High",
+          "when": {
+            "all": [
+              {
+                "field": "approver",
+                "op": "not_blank"
+              },
+              {
+                "field": "user",
+                "op": "not_blank"
+              },
+              {
+                "field": "approver",
+                "op": "equals",
+                "other_field": "user"
+              }
+            ]
+          }
+        },
+        {
+          "code": "J3",
+          "title": "Access granted before approval",
+          "severity": "High",
+          "when": {
+            "all": [
+              {
+                "field": "approved_on",
+                "op": "not_blank"
+              },
+              {
+                "field": "granted_on",
+                "op": "not_blank"
+              },
+              {
+                "field": "granted_on",
+                "op": "less_than",
+                "other_field": "approved_on"
+              }
+            ]
+          }
+        },
+        {
+          "code": "J4",
+          "title": "Granted role differs from requested role",
+          "severity": "High",
+          "when": {
+            "any": [
+              {
+                "field": "role_requested",
+                "op": "blank"
+              },
+              {
+                "field": "role_granted",
+                "op": "blank"
+              },
+              {
+                "all": [
+                  {
+                    "field": "role_requested",
+                    "op": "not_blank"
+                  },
+                  {
+                    "field": "role_granted",
+                    "op": "not_blank"
+                  },
+                  {
+                    "field": "role_granted",
+                    "op": "not_equals",
+                    "other_field": "role_requested"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "code": "J5",
+          "title": "Approver also provisioned the access",
+          "severity": "Medium",
+          "when": {
+            "all": [
+              {
+                "field": "approver",
+                "op": "not_blank"
+              },
+              {
+                "field": "granted_by",
+                "op": "not_blank"
+              },
+              {
+                "field": "granted_by",
+                "op": "equals",
+                "other_field": "approver"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
