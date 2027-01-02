@@ -55,7 +55,7 @@ test('does not treat a missing right operand as proof of inequality', () => {
       columns: [{ name: 'id', type: 'text' }, { name: 'status', type: 'text' }, { name: 'other', type: 'text' }]
     },
     rules: [{ code: 'R1', severity: 'High', when: { field: 'status', op: 'not_equals', other_field: 'other' } }]
-  }), 'id,status,other\\n1,open,', settings(1));
+  }), 'id,status,other\n1,open,', settings(1));
   assert.equal(r.outcome, 'Pass');
   assert.equal(r.counts.R1, 0);
 });
