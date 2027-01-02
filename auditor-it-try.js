@@ -71,6 +71,10 @@
       if (b === undefined || b === null || !Number.isFinite(Number(b))) throw new Error('missing or invalid rule parameter ' + c.parameter);
       return s.asOf - a > b;
     }
+    if (c.op === 'more_than_days_after') {
+      if (b === undefined || b === null || !Number.isFinite(Number(b))) throw new Error('missing or invalid rule parameter ' + c.parameter);
+      return a - r[c.other_field] > b;
+    }
     if (empty(b)) return false;
     if (c.op === 'equals') return fold(a) === fold(b);
     if (c.op === 'not_equals') return fold(a) !== fold(b);
@@ -106,7 +110,7 @@
       }
       if (typeof c.field !== 'string' || !columns[c.field]) invalid(path + ' references unknown field ' + c.field);
       var simple = ['blank', 'not_blank', 'is_yes', 'is_no'];
-      var compare = ['equals', 'not_equals', 'less_than', 'greater_than'];
+      var compare = ['equals', 'not_equals', 'less_than', 'greater_than', 'more_than_days_after'];
       if (simple.indexOf(c.op) > -1) return;
       if (compare.indexOf(c.op) < 0 && ['older_than_days', 'in', 'not_in'].indexOf(c.op) < 0) invalid(path + ' uses unknown operator ' + c.op);
       var sources = ['value', 'other_field', 'parameter'].filter(function (k) { return Object.prototype.hasOwnProperty.call(c, k); });
@@ -118,6 +122,7 @@
       if (c.other_field && !columns[c.other_field]) invalid(path + ' references unknown field ' + c.other_field);
       if (c.parameter && !parameters[c.parameter]) invalid(path + ' references unknown parameter ' + c.parameter);
       if (c.op === 'older_than_days' && !c.parameter) invalid(path + ' older_than_days requires a parameter');
+      if (c.op === 'more_than_days_after' && (!c.parameter || !c.other_field)) invalid(path + ' more_than_days_after requires an other_field and parameter');
     }
     if (spec.population && spec.population.where) condition(spec.population.where, 'population.where');
     if (!Array.isArray(spec.rules)) invalid('rules must be an array');
