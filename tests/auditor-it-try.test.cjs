@@ -23,7 +23,7 @@ function settings(count = null) {
 
 test('rejects an unterminated quoted CSV field', () => {
   assert.throws(
-    () => run(spec(), 'id,status\\n1,"open', settings()),
+    () => run(spec(), 'id,status\n1,"open', settings()),
     /opening quote without a matching closing quote/
   );
 });
@@ -32,7 +32,7 @@ test('rejects a CSV exceeding the record limit when the last row has no newline'
   const rows = ['id,status'];
   for (let i = 1; i <= 200001; i++) rows.push(i + ',open');
   assert.throws(
-    () => run(spec(), rows.join('\\n'), settings()),
+    () => run(spec(), rows.join('\n'), settings()),
     /more than [\\d,]+ records/
   );
 });
@@ -40,7 +40,7 @@ test('rejects a CSV exceeding the record limit when the last row has no newline'
 test('does not treat a missing left operand as not-equal', () => {
   const r = run(spec({
     rules: [{ code: 'R1', severity: 'High', when: { field: 'status', op: 'not_equals', value: 'approved' } }]
-  }), 'id,status\\n1,', settings(1));
+  }), 'id,status\n1,', settings(1));
   assert.equal(r.outcome, 'Pass');
   assert.equal(r.counts.R1, 0);
 });
@@ -48,13 +48,13 @@ test('does not treat a missing left operand as not-equal', () => {
 test('does not treat a missing right operand as proof of inequality', () => {
   const r = run(spec({
     rules: [{ code: 'R1', severity: 'High', when: { field: 'status', op: 'not_equals', other_field: 'missing' } }]
-  }), 'id,status\\n1,open', settings(1));
+  }), 'id,status\n1,open', settings(1));
   assert.equal(r.outcome, 'Pass');
   assert.equal(r.counts.R1, 0);
 });
 
 test('duplicate record references make a clean result inconclusive', () => {
-  const r = run(spec(), 'id,status\\n1,open\\n1,open', settings(2));
+  const r = run(spec(), 'id,status\n1,open\n1,open', settings(2));
   assert.equal(r.outcome, 'Inconclusive');
   assert.match(r.reason, /duplicate record references/);
 });
@@ -62,28 +62,28 @@ test('duplicate record references make a clean result inconclusive', () => {
 test('a confirmed failure remains Fail even when duplicate references exist', () => {
   const r = run(spec({
     rules: [{ code: 'R1', severity: 'High', when: { field: 'status', op: 'equals', value: 'blocked' } }]
-  }), 'id,status\\n1,blocked\\n1,blocked', settings(2));
+  }), 'id,status\n1,blocked\n1,blocked', settings(2));
   assert.equal(r.outcome, 'Fail');
   assert.equal(r.exceptions, 2);
 });
 
 test('rejects a rule that references an undeclared field', () => {
   assert.throws(
-    () => run(spec({ rules: [{ code: 'R1', severity: 'High', when: { field: 'unknown', op: 'blank' } }] }), 'id,status\\n1,open', settings(1)),
+    () => run(spec({ rules: [{ code: 'R1', severity: 'High', when: { field: 'unknown', op: 'blank' } }] }), 'id,status\n1,open', settings(1)),
     /references unknown field/
   );
 });
 
 test('rejects an unknown comparison operator', () => {
   assert.throws(
-    () => run(spec({ rules: [{ code: 'R1', severity: 'High', when: { field: 'status', op: 'approximately', value: 'open' } }] }), 'id,status\\n1,open', settings(1)),
+    () => run(spec({ rules: [{ code: 'R1', severity: 'High', when: { field: 'status', op: 'approximately', value: 'open' } }] }), 'id,status\n1,open', settings(1)),
     /uses unknown operator/
   );
 });
 
 test('rejects a rule that references an undeclared parameter', () => {
   assert.throws(
-    () => run(spec({ rules: [{ code: 'R1', severity: 'High', when: { field: 'status', op: 'older_than_days', parameter: 'missing' } }] }), 'id,status\\n1,open', settings(1)),
+    () => run(spec({ rules: [{ code: 'R1', severity: 'High', when: { field: 'status', op: 'older_than_days', parameter: 'missing' } }] }), 'id,status\n1,open', settings(1)),
     /unknown parameter/
   );
 });
@@ -93,7 +93,7 @@ test('rejects duplicate rule codes', () => {
     () => run(spec({ rules: [
       { code: 'R1', severity: 'High', when: { field: 'status', op: 'blank' } },
       { code: 'R1', severity: 'Medium', when: { field: 'status', op: 'not_blank' } }
-    ] }), 'id,status\\n1,open', settings(1)),
+    ] }), 'id,status\n1,open', settings(1)),
     /rule codes must be present and unique/
   );
 });
