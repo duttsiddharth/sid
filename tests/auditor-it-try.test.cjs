@@ -2,6 +2,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const run = require('../auditor-it-try.js');
 
 function spec(overrides = {}) {
@@ -96,4 +98,16 @@ test('rejects duplicate rule codes', () => {
     ] }), 'id,status\n1,open', settings(1)),
     /rule codes must be present and unique/
   );
+});
+
+test('all three shipped executable audit specifications validate and execute against a minimal fixture', () => {
+  const specs = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'auditor-it-try.json'), 'utf8'));
+  assert.deepEqual(Object.keys(specs).sort(), ['HUM-01', 'PAM-01', 'SLA-01']);
+  for (const [id, entry] of Object.entries(specs)) {
+    const columns = entry.spec.input.columns;
+    const header = columns.map(c => c.name).join(',');
+    const values = columns.map(c => c.name === entry.spec.input.record_key ? 'fixture-1' : '').join(',');
+    const result = run(entry.spec, header + '\n' + values, settings(1));
+    assert.ok(['Pass', 'Fail', 'Warning', 'Inconclusive'].includes(result.outcome), id + ' should return a valid outcome');
+  }
 });
