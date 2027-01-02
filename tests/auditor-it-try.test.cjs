@@ -298,3 +298,64 @@ test('REV-01 detects a review completed after its due date', () => {
   assert.equal(r.counts.A5, 1);
 });
 
+const sod1 = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'auditor-it-try.json'), 'utf8'))['SOD-01'].spec;
+const sod1Columns = sod1.input.columns.map(c => c.name);
+const sod1Base = {
+  user_id: 'user-410',
+  system: 'ERP',
+  create_supplier: 'no',
+  create_payment: 'no',
+  approve_payment: 'no',
+  develop_code: 'no',
+  deploy_code: 'no',
+  exception_approved_by: 'control-owner',
+  exception_expires_on: '2027-01-30'
+};
+function runSod1(overrides = {}) {
+  const record = { ...sod1Base, ...overrides };
+  const csv = sod1Columns.join(',') + '\n' + sod1Columns.map(k => record[k]).join(',');
+  return run(sod1, csv, { ...settings(1), limits: { exception_grace_days: 0 } });
+}
+
+test('SOD-01 passes a user profile with no conflicting duties', () => {
+  const r = runSod1();
+  assert.equal(r.outcome, 'Pass');
+  assert.deepEqual(r.counts, { S1: 0, S2: 0, S3: 0, S4: 0, S5: 0 });
+});
+
+test('SOD-01 detects the ability to create and approve payments without an exception', () => {
+  const r = runSod1({ create_payment: 'yes', approve_payment: 'yes', exception_approved_by: '' });
+  assert.equal(r.outcome, 'Fail');
+  assert.equal(r.counts.S1, 1);
+});
+
+test('SOD-01 detects supplier creation combined with payment approval', () => {
+  const r = runSod1({ create_supplier: 'yes', approve_payment: 'yes', exception_approved_by: '' });
+  assert.equal(r.outcome, 'Fail');
+  assert.equal(r.counts.S2, 1);
+});
+
+test('SOD-01 detects combined development and deployment rights', () => {
+  const r = runSod1({ develop_code: 'yes', deploy_code: 'yes', exception_approved_by: '' });
+  assert.equal(r.outcome, 'Fail');
+  assert.equal(r.counts.S3, 1);
+});
+
+test('SOD-01 detects a user approving their own exception', () => {
+  const r = runSod1({ exception_approved_by: 'user-410' });
+  assert.equal(r.outcome, 'Fail');
+  assert.equal(r.counts.S4, 1);
+});
+
+test('SOD-01 detects an expired approved exception', () => {
+  const r = runSod1({ exception_expires_on: '2026-12-30' });
+  assert.equal(r.outcome, 'Fail');
+  assert.equal(r.counts.S5, 1);
+});
+
+test('SOD-01 allows a conflicting role combination when a valid future-dated exception is recorded', () => {
+  const r = runSod1({ create_payment: 'yes', approve_payment: 'yes', exception_approved_by: 'independent-owner' });
+  assert.equal(r.outcome, 'Pass');
+  assert.equal(r.counts.S1, 0);
+});
+
