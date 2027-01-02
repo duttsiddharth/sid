@@ -179,3 +179,62 @@ test('JML-01 excludes pending requests from the granted-access population', () =
   assert.equal(r.population, 0);
 });
 
+const jml2 = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'auditor-it-try.json'), 'utf8'))['JML-02'].spec;
+const jml2Columns = jml2.input.columns.map(c => c.name);
+const jml2Base = {
+  account_id: 'ACC-2001',
+  person: 'Taylor',
+  system: 'Finance',
+  left_on: '2026-11-20',
+  account_status: 'disabled',
+  disabled_on: '2026-11-22',
+  last_sign_in: '2026-11-20'
+};
+function runJml2(overrides = {}) {
+  const record = { ...jml2Base, ...overrides };
+  const csv = jml2Columns.join(',') + '\n' + jml2Columns.map(k => record[k]).join(',');
+  return run(jml2, csv, settings(1));
+}
+
+test('JML-02 passes an account disabled within the allowed window with no post-exit sign-in', () => {
+  const r = runJml2();
+  assert.equal(r.outcome, 'Pass');
+  assert.deepEqual(r.counts, { L1: 0, L2: 0, L3: 0, L4: 0 });
+});
+
+test('JML-02 detects an account still enabled after the three-day window', () => {
+  const r = runJml2({ account_status: 'enabled', disabled_on: '' });
+  assert.equal(r.outcome, 'Fail');
+  assert.equal(r.counts.L1, 1);
+});
+
+test('JML-02 detects sign-in after the leaving date', () => {
+  const r = runJml2({ last_sign_in: '2026-11-21' });
+  assert.equal(r.outcome, 'Fail');
+  assert.equal(r.counts.L2, 1);
+});
+
+test('JML-02 detects deactivation more than three calendar days after leaving', () => {
+  const r = runJml2({ disabled_on: '2026-11-24' });
+  assert.equal(r.outcome, 'Fail');
+  assert.equal(r.counts.L3, 1);
+});
+
+test('JML-02 accepts deactivation exactly three calendar days after leaving', () => {
+  const r = runJml2({ disabled_on: '2026-11-23' });
+  assert.equal(r.outcome, 'Pass');
+  assert.equal(r.counts.L3, 0);
+});
+
+test('JML-02 detects a disabled account without a deactivation date', () => {
+  const r = runJml2({ disabled_on: '' });
+  assert.equal(r.outcome, 'Fail');
+  assert.equal(r.counts.L4, 1);
+});
+
+test('JML-02 does not flag an enabled account within the three-day grace period', () => {
+  const r = runJml2({ left_on: '2026-11-29', account_status: 'enabled', disabled_on: '' });
+  assert.equal(r.outcome, 'Pass');
+  assert.equal(r.counts.L1, 0);
+});
+
