@@ -238,3 +238,63 @@ test('JML-02 does not flag an enabled account within the three-day grace period'
   assert.equal(r.counts.L1, 0);
 });
 
+const rev1 = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'auditor-it-try.json'), 'utf8'))['REV-01'].spec;
+const rev1Columns = rev1.input.columns.map(c => c.name);
+const rev1Base = {
+  item_id: 'REV-3001',
+  user: 'alex',
+  system: 'Finance',
+  reviewer: 'manager',
+  due_on: '2026-11-20',
+  reviewed_on: '2026-11-19',
+  decision: 'keep',
+  removed_on: ''
+};
+function runRev1(overrides = {}) {
+  const record = { ...rev1Base, ...overrides };
+  const csv = rev1Columns.join(',') + '\n' + rev1Columns.map(k => record[k]).join(',');
+  return run(rev1, csv, settings(1));
+}
+
+test('REV-01 passes an on-time review with a valid independent decision', () => {
+  const r = runRev1();
+  assert.equal(r.outcome, 'Pass');
+  assert.deepEqual(r.counts, { A1: 0, A2: 0, A3: 0, A4: 0, A5: 0 });
+});
+
+test('REV-01 detects a review that remains incomplete after its due date', () => {
+  const r = runRev1({ reviewed_on: '', due_on: '2026-11-20' });
+  assert.equal(r.outcome, 'Fail');
+  assert.equal(r.counts.A1, 1);
+});
+
+test('REV-01 detects a reviewer reviewing their own access', () => {
+  const r = runRev1({ reviewer: 'alex' });
+  assert.equal(r.outcome, 'Fail');
+  assert.equal(r.counts.A2, 1);
+});
+
+test('REV-01 detects a removal decision not actioned within five days', () => {
+  const r = runRev1({ decision: 'remove', reviewed_on: '2026-11-20', removed_on: '' });
+  assert.equal(r.outcome, 'Fail');
+  assert.equal(r.counts.A3, 1);
+});
+
+test('REV-01 accepts removal exactly five calendar days after the review', () => {
+  const r = runRev1({ decision: 'remove', reviewed_on: '2026-11-25', removed_on: '2026-11-30' });
+  assert.equal(r.outcome, 'Pass');
+  assert.equal(r.counts.A3, 0);
+});
+
+test('REV-01 detects a completed review with no decision', () => {
+  const r = runRev1({ decision: '', reviewed_on: '2026-11-19' });
+  assert.equal(r.outcome, 'Fail');
+  assert.equal(r.counts.A4, 1);
+});
+
+test('REV-01 detects a review completed after its due date', () => {
+  const r = runRev1({ due_on: '2026-11-18', reviewed_on: '2026-11-20' });
+  assert.equal(r.outcome, 'Fail');
+  assert.equal(r.counts.A5, 1);
+});
+
