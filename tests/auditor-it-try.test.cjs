@@ -11,7 +11,7 @@ function spec(overrides = {}) {
     input: {
       record_key: 'id',
       record_label: 'record',
-      columns: [{ name: 'id', type: 'text' }, { name: 'status', type: 'text' }]
+      columns: [{ name: 'id', type: 'text' }, { name: 'status', type: 'text' }, { name: 'other', type: 'text' }]
     },
     population: { label: 'Records' },
     rules: [],
@@ -49,7 +49,7 @@ test('does not treat a missing left operand as not-equal', () => {
 
 test('does not treat a missing right operand as proof of inequality', () => {
   const r = run(spec({
-    rules: [{ code: 'R1', severity: 'High', when: { field: 'status', op: 'not_equals', other_field: 'missing' } }]
+    rules: [{ code: 'R1', severity: 'High', when: { field: 'status', op: 'not_equals', other_field: 'other' } }]
   }), 'id,status\n1,open', settings(1));
   assert.equal(r.outcome, 'Pass');
   assert.equal(r.counts.R1, 0);
