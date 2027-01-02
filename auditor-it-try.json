@@ -825,5 +825,170 @@
         }
       ]
     }
+  },
+  "JML-02": {
+    "ask": "Were leaver accounts disabled promptly and did they stop being used?",
+    "file": "leaver_account_export.csv",
+    "asOf": "2026-11-30",
+    "count": 0,
+    "spec": {
+      "name": "Leaver account deactivation",
+      "input": {
+        "record_key": "account_id",
+        "record_label": "leaver account",
+        "columns": [
+          {
+            "name": "account_id",
+            "type": "text",
+            "description": "Unique account reference"
+          },
+          {
+            "name": "person",
+            "type": "text",
+            "description": "Person who left"
+          },
+          {
+            "name": "system",
+            "type": "text",
+            "description": "System or application"
+          },
+          {
+            "name": "left_on",
+            "type": "date",
+            "description": "Employment end date"
+          },
+          {
+            "name": "account_status",
+            "type": "text",
+            "description": "Current account state",
+            "values": [
+              "enabled",
+              "disabled",
+              "deleted"
+            ]
+          },
+          {
+            "name": "disabled_on",
+            "type": "date",
+            "description": "Date account was disabled or deleted"
+          },
+          {
+            "name": "last_sign_in",
+            "type": "date",
+            "description": "Most recent sign-in date"
+          }
+        ]
+      },
+      "population": {
+        "label": "leaver accounts"
+      },
+      "rules": [
+        {
+          "code": "L1",
+          "title": "Account remains enabled after the deactivation window",
+          "severity": "Critical",
+          "when": {
+            "all": [
+              {
+                "field": "left_on",
+                "op": "older_than_days",
+                "parameter": "disable_days"
+              },
+              {
+                "field": "account_status",
+                "op": "not_equals",
+                "value": "disabled"
+              },
+              {
+                "field": "account_status",
+                "op": "not_equals",
+                "value": "deleted"
+              }
+            ]
+          }
+        },
+        {
+          "code": "L2",
+          "title": "Account was used after the person left",
+          "severity": "Critical",
+          "when": {
+            "all": [
+              {
+                "field": "last_sign_in",
+                "op": "not_blank"
+              },
+              {
+                "field": "left_on",
+                "op": "not_blank"
+              },
+              {
+                "field": "last_sign_in",
+                "op": "greater_than",
+                "other_field": "left_on"
+              }
+            ]
+          }
+        },
+        {
+          "code": "L3",
+          "title": "Account was disabled more than the allowed days after leaving",
+          "severity": "High",
+          "when": {
+            "all": [
+              {
+                "field": "disabled_on",
+                "op": "not_blank"
+              },
+              {
+                "field": "left_on",
+                "op": "not_blank"
+              },
+              {
+                "field": "disabled_on",
+                "op": "more_than_days_after",
+                "other_field": "left_on",
+                "parameter": "disable_days"
+              }
+            ]
+          }
+        },
+        {
+          "code": "L4",
+          "title": "Disabled or deleted account has no deactivation date",
+          "severity": "Medium",
+          "when": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "field": "account_status",
+                    "op": "equals",
+                    "value": "disabled"
+                  },
+                  {
+                    "field": "account_status",
+                    "op": "equals",
+                    "value": "deleted"
+                  }
+                ]
+              },
+              {
+                "field": "disabled_on",
+                "op": "blank"
+              }
+            ]
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "disable_days",
+          "label": "Calendar days allowed after the leaving date to disable access",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 30
+        }
+      ]
+    }
   }
 }
