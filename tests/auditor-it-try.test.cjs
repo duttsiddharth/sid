@@ -66,3 +66,34 @@ test('a confirmed failure remains Fail even when duplicate references exist', ()
   assert.equal(r.outcome, 'Fail');
   assert.equal(r.exceptions, 2);
 });
+
+test('rejects a rule that references an undeclared field', () => {
+  assert.throws(
+    () => run(spec({ rules: [{ code: 'R1', severity: 'High', when: { field: 'unknown', op: 'blank' } }] }), 'id,status\\n1,open', settings(1)),
+    /references unknown field/
+  );
+});
+
+test('rejects an unknown comparison operator', () => {
+  assert.throws(
+    () => run(spec({ rules: [{ code: 'R1', severity: 'High', when: { field: 'status', op: 'approximately', value: 'open' } }] }), 'id,status\\n1,open', settings(1)),
+    /uses unknown operator/
+  );
+});
+
+test('rejects a rule that references an undeclared parameter', () => {
+  assert.throws(
+    () => run(spec({ rules: [{ code: 'R1', severity: 'High', when: { field: 'status', op: 'older_than_days', parameter: 'missing' } }] }), 'id,status\\n1,open', settings(1)),
+    /unknown parameter/
+  );
+});
+
+test('rejects duplicate rule codes', () => {
+  assert.throws(
+    () => run(spec({ rules: [
+      { code: 'R1', severity: 'High', when: { field: 'status', op: 'blank' } },
+      { code: 'R1', severity: 'Medium', when: { field: 'status', op: 'not_blank' } }
+    ] }), 'id,status\\n1,open', settings(1)),
+    /rule codes must be present and unique/
+  );
+});
