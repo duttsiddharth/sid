@@ -11,7 +11,7 @@ function spec(overrides = {}) {
     input: {
       record_key: 'id',
       record_label: 'record',
-      columns: [{ name: 'id', type: 'text' }, { name: 'status', type: 'text' }, { name: 'other', type: 'text' }]
+      columns: [{ name: 'id', type: 'text' }, { name: 'status', type: 'text' }]
     },
     population: { label: 'Records' },
     rules: [],
@@ -35,7 +35,7 @@ test('rejects a CSV exceeding the record limit when the last row has no newline'
   for (let i = 1; i <= 200001; i++) rows.push(i + ',open');
   assert.throws(
     () => run(spec(), rows.join('\n'), settings()),
-    /more than [\\d,]+ records/
+    /more than .* records/
   );
 });
 
