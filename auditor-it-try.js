@@ -24,7 +24,9 @@
       else if (c === '\n') { close(); line++; if (out.length > MAX + 1) throw new Error('The file has more than ' + say(MAX) + ' records.'); }
       else if (c !== '\r') cell += c;
     }
+    if (quoted) throw new Error('The CSV file has an opening quote without a matching closing quote.');
     if (cell || row.length) close();
+    if (out.length > MAX + 1) throw new Error('The file has more than ' + say(MAX) + ' records.');
     if (!out.length) throw new Error('The file is empty or has no heading row.');
     var head = out.shift().cells;
     if (new Set(head.map(norm)).size !== head.length) throw new Error('Two columns have the same heading, so values cannot be assigned reliably.');
@@ -58,11 +60,22 @@
     if (c.op === 'not_blank') return !empty(a);
     if (c.op === 'is_yes') return a === true;
     if (c.op === 'is_no') return a === false;
-    if (empty(a)) return c.op === 'not_equals' || c.op === 'not_in';
+    /* Missing operands are not evidence of inequality or non-membership. */
+    if (empty(a)) return false;
     b = c.parameter ? s.limits[c.parameter] : c.other_field ? r[c.other_field] : c.value;
-    if (c.op === 'in' || c.op === 'not_in') return (s.context[c.context].map(fold).indexOf(fold(a)) > -1) === (c.op === 'in');
-    if (c.op === 'older_than_days') return s.asOf - a > b;
-    if (empty(b)) return c.op === 'not_equals';
+    if (c.op === 'in' || c.op === 'not_in') {
+      if (!s.context || !Array.isArray(s.context[c.context])) throw new Error('unknown rule context ' + c.context);
+      return (s.context[c.context].map(fold).indexOf(fold(a)) > -1) === (c.op === 'in');
+    }
+    if (c.op === 'older_than_days') {
+      if (b === undefined || b === null || !Number.isFinite(Number(b))) throw new Error('missing or invalid rule parameter ' + c.parameter);
+      return s.asOf - a > b;
+    }
+    if (c.op === 'more_than_days_after') {
+      if (b === undefined || b === null || !Number.isFinite(Number(b))) throw new Error('missing or invalid rule parameter ' + c.parameter);
+      return a - r[c.other_field] > b;
+    }
+    if (empty(b)) return false;
     if (c.op === 'equals') return fold(a) === fold(b);
     if (c.op === 'not_equals') return fold(a) !== fold(b);
     if (c.op === 'less_than') return a < b;
@@ -70,8 +83,69 @@
     throw new Error('unknown rule ' + c.op);
   }
 
+  function validateSpec(spec) {
+    function invalid(message) { throw new Error('Invalid audit specification: ' + message + '.'); }
+    if (!spec || !spec.input || !Array.isArray(spec.input.columns) || !spec.input.columns.length) invalid('input.columns must be a non-empty array');
+    var columns = Object.create(null), parameters = Object.create(null), rules = Object.create(null);
+    spec.input.columns.forEach(function (c) {
+      if (!c || typeof c.name !== 'string' || !/^[a-z][a-z0-9_]*$/i.test(c.name)) invalid('every column needs a valid name');
+      if (columns[c.name]) invalid('duplicate column ' + c.name);
+      if (['text', 'number', 'date', 'yes_no'].indexOf(c.type) < 0) invalid('unsupported type for column ' + c.name);
+      if (c.values && (!Array.isArray(c.values) || c.values.some(function (v) { return typeof v !== 'string'; }))) invalid('values for ' + c.name + ' must be strings');
+      columns[c.name] = true;
+    });
+    if (!columns[spec.input.record_key]) invalid('record_key must name a declared column');
+    (spec.parameters || []).forEach(function (p) {
+      if (!p || typeof p.name !== 'string' || parameters[p.name]) invalid('parameter names must be present and unique');
+      if (![p.default, p.minimum, p.maximum].every(Number.isFinite) || p.minimum > p.maximum || p.default < p.minimum || p.default > p.maximum) invalid('invalid bounds or default for parameter ' + p.name);
+      parameters[p.name] = true;
+    });
+    function condition(c, path) {
+      if (!c || typeof c !== 'object' || Array.isArray(c)) invalid(path + ' must be a condition object');
+      var groups = ['all', 'any', 'none'].filter(function (k) { return Object.prototype.hasOwnProperty.call(c, k); });
+      if (groups.length) {
+        if (groups.length !== 1 || !Array.isArray(c[groups[0]]) || !c[groups[0]].length) invalid(path + ' must contain one non-empty all/any/none group');
+        c[groups[0]].forEach(function (x, i) { condition(x, path + '.' + groups[0] + '[' + i + ']'); });
+        return;
+      }
+      if (typeof c.field !== 'string' || !columns[c.field]) invalid(path + ' references unknown field ' + c.field);
+      var simple = ['blank', 'not_blank', 'is_yes', 'is_no'];
+      var compare = ['equals', 'not_equals', 'less_than', 'greater_than', 'more_than_days_after'];
+      if (simple.indexOf(c.op) > -1) return;
+      if (compare.indexOf(c.op) < 0 && ['older_than_days', 'in', 'not_in'].indexOf(c.op) < 0) invalid(path + ' uses unknown operator ' + c.op);
+      var sources = ['value', 'other_field', 'parameter'].filter(function (k) { return Object.prototype.hasOwnProperty.call(c, k); });
+      if (c.op === 'more_than_days_after') {
+        if (!c.parameter || !parameters[c.parameter] || !c.other_field || !columns[c.other_field]) invalid(path + ' more_than_days_after requires a declared other_field and parameter');
+        return;
+      }
+      if (c.op === 'in' || c.op === 'not_in') {
+        if (typeof c.context !== 'string' || !spec.context || !Array.isArray(spec.context[c.context])) invalid(path + ' references an unknown context ' + c.context);
+        return;
+      }
+      if (sources.length !== 1) invalid(path + ' must have exactly one comparison value, other_field or parameter');
+      if (c.other_field && !columns[c.other_field]) invalid(path + ' references unknown field ' + c.other_field);
+      if (c.parameter && !parameters[c.parameter]) invalid(path + ' references unknown parameter ' + c.parameter);
+      if (c.op === 'older_than_days' && !c.parameter) invalid(path + ' older_than_days requires a parameter');
+      if (c.op === 'more_than_days_after' && (!c.parameter || !c.other_field)) invalid(path + ' more_than_days_after requires an other_field and parameter');
+    }
+    if (spec.population && spec.population.where) condition(spec.population.where, 'population.where');
+    if (!Array.isArray(spec.rules)) invalid('rules must be an array');
+    spec.rules.forEach(function (r, i) {
+      if (!r || typeof r.code !== 'string' || rules[r.code]) invalid('rule codes must be present and unique');
+      if (['Critical', 'High', 'Medium', 'Low', 'Observation'].indexOf(r.severity) < 0) invalid('unsupported severity for rule ' + r.code);
+      rules[r.code] = true;
+      condition(r.when, 'rules[' + i + '].when');
+    });
+    (spec.measures || []).forEach(function (m, i) {
+      if (!m || !m.where) invalid('measures[' + i + '] needs a where condition');
+      condition(m.where, 'measures[' + i + '].where');
+      if (m.of) condition(m.of, 'measures[' + i + '].of');
+    });
+  }
+
   /* s: {asOf, limits, format, count, columns: {expected: heading in the file}} */
   function run(spec, text, s) {
+    validateSpec(spec);
     var t = table(text), by = {}, at = {}, missing = [];
     t.head.forEach(function (h, i) { by[norm(h)] = i; });
     spec.input.columns.forEach(function (c) { var i = s.columns && s.columns[c.name] ? t.head.indexOf(s.columns[c.name]) : by[c.name]; if (i === undefined || i < 0) missing.push(c); else at[c.name] = i; });
@@ -100,7 +174,8 @@
     else if (nbad) { o = 'Inconclusive'; why = say(nbad) + ' records could not be read, so the result cannot be relied on.'; }
     else if (!inScope) { o = 'Inconclusive'; why = 'The file contains no ' + label + ', so nothing was tested.'; }
     else if (s.count != null && s.count !== t.rows.length) { o = 'Inconclusive'; why = 'The file has ' + say(t.rows.length) + ' records but the source system showed ' + say(s.count) + '. Records may be missing.'; }
-    else if (s.count == null || twice) { o = 'Warning'; why = 'Nothing failed in ' + say(inScope) + ' ' + label + ', but ' + (s.count == null ? 'nobody has confirmed how many records the source system holds. Some may be missing.' : say(twice) + ' records appear more than once.'); }
+    else if (twice) { o = 'Inconclusive'; why = say(twice) + ' duplicate record references were found. The population cannot be treated as unique, so a clean result cannot be confirmed.'; }
+    else if (s.count == null) { o = 'Warning'; why = 'Nothing failed in ' + say(inScope) + ' ' + label + ', but nobody has confirmed how many records the source system holds. Some may be missing.'; }
     else { o = 'Pass'; why = 'Nothing failed in ' + say(inScope) + ' ' + label + ', and the record count agrees with the source system.'; }
     return { outcome: o, reason: why, records: t.rows.length, population: inScope, exceptions: n, counts: counts, fails: fails, problems: bad, figures: m, head: t.head };
   }
