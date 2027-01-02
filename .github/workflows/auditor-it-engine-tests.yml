@@ -1,0 +1,32 @@
+name: AUDITOR-IT engine regression tests
+
+on:
+  pull_request:
+    paths:
+      - 'auditor-it-try.js'
+      - 'tests/**'
+      - '.github/workflows/auditor-it-engine-tests.yml'
+  push:
+    branches:
+      - main
+      - 'auditor-it/**'
+    paths:
+      - 'auditor-it-try.js'
+      - 'tests/**'
+      - '.github/workflows/auditor-it-engine-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  engine-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run engine regression tests
+        run: node --test tests/auditor-it-try.test.cjs
