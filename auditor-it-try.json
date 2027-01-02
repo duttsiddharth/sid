@@ -990,5 +990,205 @@
         }
       ]
     }
+  },
+  "REV-01": {
+    "ask": "Were access rights reviewed on time and were removal decisions actioned?",
+    "file": "access_review_export.csv",
+    "asOf": "2026-11-30",
+    "count": 0,
+    "spec": {
+      "name": "Periodic access review",
+      "input": {
+        "record_key": "item_id",
+        "record_label": "access review item",
+        "columns": [
+          {
+            "name": "item_id",
+            "type": "text",
+            "description": "Unique access review item"
+          },
+          {
+            "name": "user",
+            "type": "text",
+            "description": "Person holding access"
+          },
+          {
+            "name": "system",
+            "type": "text",
+            "description": "System or application"
+          },
+          {
+            "name": "reviewer",
+            "type": "text",
+            "description": "Person responsible for review"
+          },
+          {
+            "name": "due_on",
+            "type": "date",
+            "description": "Review due date"
+          },
+          {
+            "name": "reviewed_on",
+            "type": "date",
+            "description": "Date the review was completed"
+          },
+          {
+            "name": "decision",
+            "type": "text",
+            "description": "Access decision",
+            "values": [
+              "keep",
+              "remove"
+            ]
+          },
+          {
+            "name": "removed_on",
+            "type": "date",
+            "description": "Date access was removed"
+          }
+        ]
+      },
+      "population": {
+        "label": "access review items"
+      },
+      "rules": [
+        {
+          "code": "A1",
+          "title": "Review not completed by the deadline",
+          "severity": "High",
+          "when": {
+            "all": [
+              {
+                "field": "reviewed_on",
+                "op": "blank"
+              },
+              {
+                "field": "due_on",
+                "op": "older_than_days",
+                "parameter": "overdue_days"
+              }
+            ]
+          }
+        },
+        {
+          "code": "A2",
+          "title": "Reviewer reviewed their own access",
+          "severity": "High",
+          "when": {
+            "all": [
+              {
+                "field": "reviewer",
+                "op": "not_blank"
+              },
+              {
+                "field": "user",
+                "op": "not_blank"
+              },
+              {
+                "field": "reviewer",
+                "op": "equals",
+                "other_field": "user"
+              }
+            ]
+          }
+        },
+        {
+          "code": "A3",
+          "title": "Removal decision not actioned within the allowed period",
+          "severity": "High",
+          "when": {
+            "all": [
+              {
+                "field": "decision",
+                "op": "equals",
+                "value": "remove"
+              },
+              {
+                "field": "removed_on",
+                "op": "blank"
+              },
+              {
+                "field": "reviewed_on",
+                "op": "older_than_days",
+                "parameter": "removal_days"
+              }
+            ]
+          }
+        },
+        {
+          "code": "A4",
+          "title": "Completed review has no valid decision",
+          "severity": "Medium",
+          "when": {
+            "all": [
+              {
+                "field": "reviewed_on",
+                "op": "not_blank"
+              },
+              {
+                "any": [
+                  {
+                    "field": "decision",
+                    "op": "blank"
+                  },
+                  {
+                    "all": [
+                      {
+                        "field": "decision",
+                        "op": "not_equals",
+                        "value": "keep"
+                      },
+                      {
+                        "field": "decision",
+                        "op": "not_equals",
+                        "value": "remove"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "code": "A5",
+          "title": "Review completed after its due date",
+          "severity": "Medium",
+          "when": {
+            "all": [
+              {
+                "field": "reviewed_on",
+                "op": "not_blank"
+              },
+              {
+                "field": "due_on",
+                "op": "not_blank"
+              },
+              {
+                "field": "reviewed_on",
+                "op": "greater_than",
+                "other_field": "due_on"
+              }
+            ]
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "overdue_days",
+          "label": "Calendar days after due date before a review is overdue",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 90
+        },
+        {
+          "name": "removal_days",
+          "label": "Calendar days allowed to remove access after review decision",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 90
+        }
+      ]
+    }
   }
 }
