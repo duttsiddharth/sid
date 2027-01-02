@@ -114,6 +114,10 @@
       if (simple.indexOf(c.op) > -1) return;
       if (compare.indexOf(c.op) < 0 && ['older_than_days', 'in', 'not_in'].indexOf(c.op) < 0) invalid(path + ' uses unknown operator ' + c.op);
       var sources = ['value', 'other_field', 'parameter'].filter(function (k) { return Object.prototype.hasOwnProperty.call(c, k); });
+      if (c.op === 'more_than_days_after') {
+        if (!c.parameter || !parameters[c.parameter] || !c.other_field || !columns[c.other_field]) invalid(path + ' more_than_days_after requires a declared other_field and parameter');
+        return;
+      }
       if (c.op === 'in' || c.op === 'not_in') {
         if (typeof c.context !== 'string' || !spec.context || !Array.isArray(spec.context[c.context])) invalid(path + ' references an unknown context ' + c.context);
         return;
