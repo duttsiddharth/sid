@@ -193,7 +193,7 @@ const jml2Base = {
 function runJml2(overrides = {}) {
   const record = { ...jml2Base, ...overrides };
   const csv = jml2Columns.join(',') + '\n' + jml2Columns.map(k => record[k]).join(',');
-  return run(jml2, csv, settings(1));
+  return run(jml2, csv, { ...settings(1), limits: { disable_days: 3 } });
 }
 
 test('JML-02 passes an account disabled within the allowed window with no post-exit sign-in', () => {
@@ -253,7 +253,7 @@ const rev1Base = {
 function runRev1(overrides = {}) {
   const record = { ...rev1Base, ...overrides };
   const csv = rev1Columns.join(',') + '\n' + rev1Columns.map(k => record[k]).join(',');
-  return run(rev1, csv, settings(1));
+  return run(rev1, csv, { ...settings(1), limits: { overdue_days: 0, removal_days: 5 } });
 }
 
 test('REV-01 passes an on-time review with a valid independent decision', () => {
